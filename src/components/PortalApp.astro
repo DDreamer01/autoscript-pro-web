@@ -193,6 +193,26 @@ const t = translations[lang];
     el?.classList.add('hidden');
   }
 
+  async function copyText(val: string): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(val);
+      return true;
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = val;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch {}
+      ta.remove();
+      return ok;
+    }
+  }
+
   async function apiFetch(path: string, opts: RequestInit = {}) {
     const res = await fetch(`${API_BASE}${path}`, {
       credentials: 'include',
@@ -449,7 +469,7 @@ const t = translations[lang];
     container.querySelectorAll('.copy-dns-btn').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const val = (btn as HTMLElement).dataset.copy || '';
-        await navigator.clipboard.writeText(val);
+        await copyText(val);
         const badge = btn.querySelector('.copy-feedback');
         badge?.classList.remove('hidden');
         if (portalCopyStatus) portalCopyStatus.textContent = 'Copied';
@@ -515,7 +535,7 @@ const t = translations[lang];
   document.querySelectorAll('.copy-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const val = (btn as HTMLElement).dataset.copy || '';
-      await navigator.clipboard.writeText(val);
+      await copyText(val);
       const prev = btn.textContent;
       btn.textContent = 'Copied';
       if (portalCopyStatus) portalCopyStatus.textContent = 'Copied';
