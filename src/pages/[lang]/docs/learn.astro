@@ -1,0 +1,62 @@
+---
+import DocsShell from '../../../components/DocsShell.astro';
+import { LOCALES, translations, type Locale } from '../../../i18n/translations';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const t = translations[lang];
+const docsBase = `/${lang}/docs`;
+---
+
+<DocsShell lang={lang} activeSection="learn" pageTitle={t.docs.sidebarLearn}>
+  <div class="space-y-12">
+    <section id="what-is-vpn" class="scroll-mt-24 space-y-3">
+      <h2 class="t-h2">{t.docs.learnContent.whatIsVpnTitle}</h2>
+      <p class="t-body text-[#A1A1AA]">{t.docs.learnContent.whatIsVpnBody}</p>
+    </section>
+
+    <section id="self-hosting" class="scroll-mt-24 space-y-3 pt-8 border-t border-[#222229]">
+      <h2 class="t-h2">{t.docs.learnContent.selfHostingTitle}</h2>
+      <p class="t-body text-[#A1A1AA]">{t.docs.learnContent.selfHostingBody}</p>
+    </section>
+
+    <section id="what-is-vps" class="scroll-mt-24 space-y-5 pt-8 border-t border-[#222229]">
+      <h2 class="t-h2">{t.docs.learnContent.vpsTitle}</h2>
+      <p class="t-body text-[#A1A1AA]">{t.docs.learnContent.vpsBody}</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {t.docs.learnContent.providers.map((p) => (
+          <div class="hairline-card rounded-xl p-5">
+            <h3 class="text-[16px] font-bold text-[#F4F4F5]">{p.name}</h3>
+            <p class="mt-1.5 t-sm text-[#A1A1AA]">{p.note}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="domains-dns" class="scroll-mt-24 space-y-3 pt-8 border-t border-[#222229]">
+      <h2 class="t-h2">{t.docs.learnContent.dnsTitle}</h2>
+      <p class="t-body text-[#A1A1AA]">{t.docs.learnContent.dnsBody}</p>
+    </section>
+
+    <section id="protocols-guide" class="scroll-mt-24 space-y-5 pt-8 border-t border-[#222229]">
+      <h2 class="t-h2">{t.docs.learnContent.protoTitle}</h2>
+      <div class="divide-y divide-[#222229] rounded-xl border border-[#222229] bg-[#111114]">
+        {t.docs.learnContent.protoList.map((pr) => (
+          <div class="p-5">
+            <h3 class="font-mono text-[15px] font-semibold text-[#38BDF8]">{pr.name}</h3>
+            <p class="mt-1.5 t-body text-[#A1A1AA]">{pr.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div class="pt-6 border-t border-[#222229] flex justify-end">
+      <a href={`${docsBase}/deployment/`} class="btn-primary px-5 py-2.5 rounded-lg text-[14px]">
+        {t.docs.sidebarGuides} &rarr;
+      </a>
+    </div>
+  </div>
+</DocsShell>

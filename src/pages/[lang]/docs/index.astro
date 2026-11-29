@@ -1,0 +1,53 @@
+---
+import DocsShell from '../../../components/DocsShell.astro';
+import { LOCALES, translations, type Locale } from '../../../i18n/translations';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const t = translations[lang];
+const docsBase = `/${lang}/docs`;
+---
+
+<DocsShell lang={lang} activeSection="overview" pageTitle={t.docs.overviewTitle}>
+  <p class="t-body text-[#A1A1AA] max-w-2xl">{t.docs.overviewSub}</p>
+
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+    {t.docs.navCards.map((card) => (
+      <a
+        href={`${docsBase}/${card.slug}/`}
+        class="doc-section-btn hairline-card rounded-xl p-6 flex flex-col justify-between group"
+      >
+        <div>
+          <h2 class="text-[19px] font-bold text-[#F4F4F5] group-hover:text-[#10B981] transition-colors duration-150">
+            {card.title}
+          </h2>
+          <p class="mt-2.5 t-sm text-[#A1A1AA]">{card.desc}</p>
+        </div>
+        <span class="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#10B981]">
+          Open &rarr;
+        </span>
+      </a>
+    ))}
+  </div>
+
+  <section class="rounded-xl border border-[#222229] bg-[#111114] p-6 space-y-3">
+    <h2 class="text-[18px] font-bold text-[#F4F4F5]">{t.docs.guidesContent.deployTitle}</h2>
+    <div class="flex items-center justify-between gap-3 rounded-lg bg-[#09090B] border border-[#222229] px-4 py-3">
+      <code class="no-scrollbar font-mono text-[13px] sm:text-[14px] text-[#38BDF8] overflow-x-auto whitespace-nowrap">
+        bash &lt;(curl -sL https://vpn.imagitech.online/install.sh)
+      </code>
+      <button
+        type="button"
+        data-copy="bash <(curl -sL https://vpn.imagitech.online/install.sh)"
+        data-copy-label={t.docs.copyCmd}
+        data-copied-label={t.docs.copiedCmd}
+        class="docs-copy-btn shrink-0 px-3 py-1.5 rounded-lg bg-[#1F2937] text-[13px] font-medium text-[#F4F4F5] hover:bg-[#374151] cursor-pointer"
+      >
+        {t.docs.copyCmd}
+      </button>
+    </div>
+  </section>
+</DocsShell>

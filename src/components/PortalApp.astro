@@ -57,13 +57,17 @@ const t = translations[lang];
         <label for="otp-email" class="block text-[14px] font-medium text-[#F4F4F5] mb-1.5">{t.portal.emailLabel}</label>
         <div class="flex flex-col sm:flex-row gap-2.5">
           <input id="otp-email" type="email" required autocomplete="email" class="flex-1 rounded-lg bg-[#09090B] border border-[#222229] px-3.5 py-2.5 text-[15px] text-[#F4F4F5] focus:outline-none focus:border-[#10B981]" placeholder="you@example.com" />
-          <button id="btn-send-otp" type="button" class="px-4 py-2.5 rounded-lg border border-[#32323D] bg-[#0D0E12] text-[14px] font-medium text-[#38BDF8] hover:border-[#38BDF8] cursor-pointer whitespace-nowrap">
+          <button id="btn-send-otp" type="button" class="btn-primary px-5 py-2.5 rounded-lg text-[14px] cursor-pointer whitespace-nowrap">
             {t.portal.sendOtpBtn}
           </button>
         </div>
       </div>
 
       <div id="otp-step-2" class="hidden space-y-4 pt-2 border-t border-[#222229]">
+        <div id="nickname-group">
+          <label for="otp-nickname" class="block text-[14px] font-medium text-[#F4F4F5] mb-1.5">{t.portal.nicknameLabel}</label>
+          <input id="otp-nickname" type="text" maxlength="32" autocomplete="nickname" class="w-full rounded-lg bg-[#09090B] border border-[#222229] px-3.5 py-2.5 text-[15px] text-[#F4F4F5] focus:outline-none focus:border-[#10B981]" placeholder="Xoxo" />
+        </div>
         <div>
           <label for="otp-code" class="block text-[14px] font-medium text-[#F4F4F5] mb-1.5">{t.portal.otpLabel}</label>
           <input id="otp-code" type="text" inputmode="numeric" maxlength="6" pattern="\d{6}" required class="w-full rounded-lg bg-[#09090B] border border-[#222229] px-3.5 py-2.5 font-mono text-[16px] tracking-widest text-[#38BDF8] focus:outline-none focus:border-[#10B981]" placeholder="123456" />
@@ -83,8 +87,9 @@ const t = translations[lang];
   <section id="portal-dashboard" class="hidden space-y-8">
     <div class="rounded-xl border border-[#222229] bg-[#111114] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
-        <p id="dash-user-email" class="font-mono text-[15px] text-[#F4F4F5] font-semibold"></p>
-        <p id="dash-quota-text" class="text-[14px] text-[#10B981] mt-1 tabular-nums"></p>
+        <h2 id="dash-user-welcome" class="text-[20px] font-bold text-[#F4F4F5]"></h2>
+        <p id="dash-user-email" class="font-mono text-[13px] text-[#A1A1AA] mt-0.5"></p>
+        <p id="dash-quota-text" class="text-[14px] text-[#10B981] mt-1.5 tabular-nums"></p>
       </div>
       <button id="btn-logout" type="button" class="px-4 py-2 rounded-lg border border-[#32323D] bg-[#09090B] text-[14px] text-[#A1A1AA] hover:text-[#F4F4F5] cursor-pointer self-start sm:self-auto">
         {t.portal.logoutBtn}
@@ -112,7 +117,7 @@ const t = translations[lang];
         <div class="mt-6 pt-5 border-t border-[#222229]">
           <p class="text-[14px] font-medium text-[#F4F4F5] mb-2">{t.portal.installBoxTitle}</p>
           <div class="flex items-center justify-between gap-2 rounded-lg bg-[#09090B] border border-[#222229] px-3 py-2.5">
-            <code class="font-mono text-[13px] text-[#38BDF8] overflow-x-auto whitespace-nowrap">bash &lt;(curl -sL https://vpn.imagitech.online/install.sh)</code>
+            <code class="no-scrollbar font-mono text-[13px] text-[#38BDF8] overflow-x-auto whitespace-nowrap">bash &lt;(curl -sL https://vpn.imagitech.online/install.sh)</code>
             <button type="button" data-copy="bash <(curl -sL https://vpn.imagitech.online/install.sh)" class="copy-btn shrink-0 px-2.5 py-1 rounded bg-[#1F2937] text-[13px] text-[#F4F4F5] hover:bg-[#374151] cursor-pointer">
               Copy
             </button>
@@ -201,6 +206,9 @@ const t = translations[lang];
       const loginForm = document.getElementById('form-login');
       const otpForm = document.getElementById('form-otp');
       const step2 = document.getElementById('otp-step-2');
+      const nickGroup = document.getElementById('nickname-group');
+      const nickInput = document.getElementById('otp-nickname') as HTMLInputElement | null;
+
       if (currentAuthMode === 'login') {
         loginForm?.classList.remove('hidden');
         otpForm?.classList.add('hidden');
@@ -208,11 +216,14 @@ const t = translations[lang];
         loginForm?.classList.add('hidden');
         otpForm?.classList.remove('hidden');
         step2?.classList.add('hidden');
+        const isSignup = currentAuthMode === 'signup';
+        nickGroup?.classList.toggle('hidden', !isSignup);
+        if (nickInput) nickInput.required = isSignup;
       }
     });
   });
 
-  // Send 6-digit OTP
+  // Continue -> Send 6-digit OTP
   document.getElementById('btn-send-otp')?.addEventListener('click', async () => {
     playClick(1.1);
     hideAlert(authAlert);
@@ -230,18 +241,19 @@ const t = translations[lang];
     document.getElementById('otp-step-2')?.classList.remove('hidden');
   });
 
-  // Verify OTP + set password
+  // Verify OTP + collect nickname + set password
   document.getElementById('form-otp')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     playClick(1.15);
     hideAlert(authAlert);
     const email = (document.getElementById('otp-email') as HTMLInputElement).value.trim();
+    const nickname = (document.getElementById('otp-nickname') as HTMLInputElement)?.value.trim() || '';
     const otp = (document.getElementById('otp-code') as HTMLInputElement).value.trim();
     const password = (document.getElementById('otp-password') as HTMLInputElement).value;
 
     const { ok, data } = await apiFetch('/auth/verify-otp', {
       method: 'POST',
-      body: JSON.stringify({ email, otp, password, lang }),
+      body: JSON.stringify({ email, nickname, otp, password, lang }),
     });
 
     if (!ok) return showAlert(authAlert, data.message || 'Verification failed.', true);
@@ -284,7 +296,11 @@ const t = translations[lang];
 
     authBox?.classList.add('hidden');
     dashBox?.classList.remove('hidden');
+    const welcomeEl = document.getElementById('dash-user-welcome');
     const emailEl = document.getElementById('dash-user-email');
+    const displayName = me.data.user.nickname || me.data.user.email;
+    const prefix = i18n.welcomePrefix || 'Welcome';
+    if (welcomeEl) welcomeEl.textContent = `${prefix} ${displayName}!`;
     if (emailEl) emailEl.textContent = me.data.user.email;
 
     const ipsRes = await apiFetch('/portal/ips');

@@ -4,13 +4,14 @@ import { LOCALES, LOCALE_NAMES, translations } from '../i18n/translations';
 
 interface Props {
   lang: Locale;
-  currentPath: string; // e.g. '', 'docs', 'protocols', 'portal', 'support'
+  currentPath: string; // e.g. '', 'docs', 'docs/learn', 'protocols', 'portal', 'support'
 }
 
 const { lang, currentPath } = Astro.props;
 const t = translations[lang];
 const base = `/${lang}`;
 const subPath = currentPath ? `/${currentPath}` : '';
+const isDocs = currentPath === 'docs' || currentPath.startsWith('docs/');
 ---
 
 <header
@@ -31,7 +32,7 @@ const subPath = currentPath ? `/${currentPath}` : '';
     </a>
 
     <nav class="hidden md:flex items-center gap-7 text-[14px] font-medium" aria-label="Main navigation">
-      <a href={`${base}/docs/`} class="nav-link" aria-current={currentPath === 'docs' ? 'page' : undefined}>
+      <a href={`${base}/docs/`} class="nav-link" aria-current={isDocs ? 'page' : undefined}>
         {t.nav.docs}
       </a>
       <a href={`${base}/protocols/`} class="nav-link" aria-current={currentPath === 'protocols' ? 'page' : undefined}>
@@ -61,16 +62,38 @@ const subPath = currentPath ? `/${currentPath}` : '';
         <span class="sound-label">{t.nav.soundOn}</span>
       </button>
 
-      <label class="sr-only" for="lang-select-desktop">Language</label>
-      <select
-        id="lang-select-desktop"
-        data-subpath={subPath}
-        class="lang-switcher bg-[#111114] text-[#F4F4F5] text-[13px] px-2.5 py-1.5 rounded-lg border border-[#222229] hover:border-[#32323D] cursor-pointer focus:outline-none focus:border-[#10B981]"
-      >
-        {LOCALES.map((loc) => (
-          <option value={loc} selected={loc === lang}>{LOCALE_NAMES[loc]}</option>
-        ))}
-      </select>
+      <!-- Custom Language Dropdown (Zero native OS/browser select popup) -->
+      <div class="relative lang-dropdown">
+        <button
+          type="button"
+          aria-haspopup="true"
+          aria-expanded="false"
+          class="lang-dd-btn inline-flex items-center gap-2 bg-[#111114] text-[#F4F4F5] text-[13px] px-3 py-1.5 rounded-lg border border-[#222229] hover:border-[#32323D] cursor-pointer transition-[border-color] duration-150 whitespace-nowrap"
+        >
+          <svg class="w-3.5 h-3.5 text-[#A1A1AA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+          </svg>
+          <span>{LOCALE_NAMES[lang]}</span>
+          <svg class="w-3.5 h-3.5 text-[#A1A1AA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+
+        <div class="lang-dd-menu hidden absolute right-0 mt-2 w-36 rounded-xl border border-[#222229] bg-[#111114] shadow-2xl py-1 z-50">
+          {LOCALES.map((loc) => (
+            <a
+              href={`/${loc}${subPath}/`}
+              class={`lang-dd-item flex items-center justify-between px-3.5 py-2 text-[13px] transition-colors duration-150 ${
+                loc === lang ? 'text-[#10B981] font-semibold bg-[#09090B]/60' : 'text-[#A1A1AA] hover:text-[#F4F4F5] hover:bg-[#09090B]/40'
+              }`}
+            >
+              <span>{LOCALE_NAMES[loc]}</span>
+              {loc === lang && <span class="text-[#10B981]">✓</span>}
+            </a>
+          ))}
+        </div>
+      </div>
 
       <a
         href={`${base}/portal/`}
@@ -92,7 +115,7 @@ const subPath = currentPath ? `/${currentPath}` : '';
         type="button"
         aria-expanded="false"
         aria-controls="mobile-menu"
-        class="p-2 rounded-lg border border-[#222229] bg-[#111114] text-[#F4F4F5]"
+        class="p-2 rounded-lg border border-[#222229] bg-[#111114] text-[#F4F4F5] cursor-pointer"
       >
         <span class="sr-only">{t.nav.menu}</span>
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -114,18 +137,39 @@ const subPath = currentPath ? `/${currentPath}` : '';
     <div class="flex items-center justify-between pt-2 gap-3">
       <button
         type="button"
-        class="sound-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] text-[#A1A1AA] border border-[#222229] bg-[#111114]"
+        class="sound-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] text-[#A1A1AA] border border-[#222229] bg-[#111114] cursor-pointer"
       >
         <span class="sound-label">{t.nav.soundOn}</span>
       </button>
-      <select
-        data-subpath={subPath}
-        class="lang-switcher bg-[#111114] text-[#F4F4F5] text-[13px] px-3 py-1.5 rounded-lg border border-[#222229]"
-      >
-        {LOCALES.map((loc) => (
-          <option value={loc} selected={loc === lang}>{LOCALE_NAMES[loc]}</option>
-        ))}
-      </select>
+
+      <!-- Custom Mobile Language Dropdown -->
+      <div class="relative lang-dropdown">
+        <button
+          type="button"
+          aria-haspopup="true"
+          aria-expanded="false"
+          class="lang-dd-btn inline-flex items-center gap-2 bg-[#111114] text-[#F4F4F5] text-[13px] px-3 py-1.5 rounded-lg border border-[#222229] cursor-pointer whitespace-nowrap"
+        >
+          <span>{LOCALE_NAMES[lang]}</span>
+          <svg class="w-3.5 h-3.5 text-[#A1A1AA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+
+        <div class="lang-dd-menu hidden absolute right-0 mt-2 w-36 rounded-xl border border-[#222229] bg-[#111114] shadow-2xl py-1 z-50">
+          {LOCALES.map((loc) => (
+            <a
+              href={`/${loc}${subPath}/`}
+              class={`lang-dd-item flex items-center justify-between px-3.5 py-2 text-[13px] ${
+                loc === lang ? 'text-[#10B981] font-semibold bg-[#09090B]/60' : 'text-[#A1A1AA] hover:text-[#F4F4F5]'
+              }`}
+            >
+              <span>{LOCALE_NAMES[loc]}</span>
+              {loc === lang && <span class="text-[#10B981]">✓</span>}
+            </a>
+          ))}
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -180,13 +224,33 @@ const subPath = currentPath ? `/${currentPath}` : '';
     });
   });
 
-  document.querySelectorAll('.lang-switcher').forEach((sel) => {
-    sel.addEventListener('change', (e) => {
-      playClick(1.0);
-      const target = e.target;
-      const nextLang = target.value;
-      const sub = target.dataset.subpath || '';
-      window.location.href = `/${nextLang}${sub}/`;
+  // Custom dropdown toggle (desktop + mobile)
+  function closeAllLangDropdowns() {
+    document.querySelectorAll('.lang-dd-menu').forEach((m) => m.classList.add('hidden'));
+    document.querySelectorAll('.lang-dd-btn').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  }
+
+  document.querySelectorAll('.lang-dropdown').forEach((wrap) => {
+    const btn = wrap.querySelector('.lang-dd-btn');
+    const menu = wrap.querySelector('.lang-dd-menu');
+    btn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playClick(1.05);
+      const isHidden = menu?.classList.contains('hidden');
+      closeAllLangDropdowns();
+      if (isHidden) {
+        menu?.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      }
     });
+  });
+
+  document.querySelectorAll('.lang-dd-item').forEach((item) => {
+    item.addEventListener('click', () => playClick(1.0));
+  });
+
+  document.addEventListener('click', () => closeAllLangDropdowns());
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAllLangDropdowns();
   });
 </script>

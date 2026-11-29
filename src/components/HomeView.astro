@@ -1,0 +1,161 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TerminalHud from './TerminalHud.astro';
+import NetworkFlow from './NetworkFlow.astro';
+import { translations, type Locale } from '../i18n/translations';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+const base = `/${lang}`;
+---
+
+<Layout lang={lang} currentPath="">
+  <!-- Hero Section (bleeds to y = 0) -->
+  <section
+    class="relative pt-24 sm:pt-28 pb-14 sm:pb-20 px-4 sm:px-6"
+    style="background: radial-gradient(75% 50% at 50% 0%, rgba(16, 185, 129, 0.12) 0%, rgba(9, 9, 11, 0) 100%);"
+  >
+    <div class="max-w-5xl mx-auto text-center">
+      <h1
+        class="font-extrabold tracking-tight text-[#F4F4F5]"
+        style="font-size: clamp(2.5rem, 6.2vw, 4.75rem); line-height: 0.98;"
+      >
+        {t.home.heroTitle}
+      </h1>
+
+      <p class="mt-4 max-w-2xl mx-auto text-[16px] sm:text-[17px] text-[#A1A1AA] leading-relaxed">
+        {t.home.heroSub}
+      </p>
+
+      <div class="mt-6 flex flex-col items-center gap-3.5">
+        <a
+          href={`${base}/portal/`}
+          class="btn-primary inline-flex items-center justify-center px-6 py-2.5 rounded-lg text-[15px] cursor-pointer"
+        >
+          {t.home.heroCta}
+        </a>
+
+        <!-- Coolify-style 1-line CLI copy bar -->
+        <div class="w-full max-w-2xl rounded-xl border border-[#222229] bg-[#111114] px-4 py-2.5 flex items-center justify-between gap-3">
+          <code class="no-scrollbar font-mono text-[13px] sm:text-[14px] text-[#38BDF8] overflow-x-auto whitespace-nowrap">
+            bash &lt;(curl -sL https://vpn.imagitech.online/install.sh)
+          </code>
+          <button
+            id="hero-copy-btn"
+            type="button"
+            data-copy-label={t.home.copyCmd}
+            data-copied-label={t.home.copied}
+            class="shrink-0 px-3 py-1.5 rounded-lg border border-[#32323D] bg-[#0D0E12] text-[13px] font-medium text-[#F4F4F5] hover:border-[#10B981] cursor-pointer transition-[border-color] duration-150"
+          >
+            {t.home.copyCmd}
+          </button>
+        </div>
+
+        <p class="text-[13px] text-[#A1A1AA]">
+          <span class="text-[#F59E0B] font-medium">{t.home.promoBanner}</span>
+          {' '}
+          <a href={`${base}/portal/`} class="text-[#10B981] hover:underline">{t.home.promoAction}</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Wide Interactive Warp/Ghostty Terminal HUD Stage -->
+    <div class="mt-8 max-w-5xl mx-auto">
+      <TerminalHud lang={lang} />
+    </div>
+  </section>
+
+  <!-- Tailscale-style Visual Network Flow -->
+  <section class="py-16 sm:py-20 px-4 sm:px-6 border-t border-[#222229]">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-2xl mb-8">
+        <h2 class="t-h2">{t.home.flowTitle}</h2>
+        <p class="mt-3 t-body text-[#A1A1AA]">{t.home.flowSub}</p>
+      </div>
+      <NetworkFlow lang={lang} />
+    </div>
+  </section>
+
+  <!-- Automatic Host & NS Domain Spotlight -->
+  <section class="py-16 sm:py-20 px-4 sm:px-6 border-t border-[#222229]">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-6">
+        <h2 class="t-h2">{t.home.dnsTitle}</h2>
+        <p class="mt-4 t-body text-[#A1A1AA]">{t.home.dnsBody}</p>
+      </div>
+      <div class="lg:col-span-6 rounded-xl border border-[#222229] bg-[#111114] divide-y divide-[#222229]">
+        <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span class="t-sm text-[#A1A1AA]">{t.home.dnsHostLabel}</span>
+          <code class="font-mono text-[14px] text-[#38BDF8]">xox412.imagitech.online</code>
+        </div>
+        <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span class="t-sm text-[#A1A1AA]">{t.home.dnsNsLabel}</span>
+          <code class="font-mono text-[14px] text-[#10B981]">ns-xox412.imagitech.online</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Infrastructure Capabilities -->
+  <section class="py-16 sm:py-20 px-4 sm:px-6 border-t border-[#222229]">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="t-h2 mb-10">{t.home.featuresTitle}</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {t.home.features.map((feat) => (
+          <div class="hairline-card rounded-xl p-6">
+            <h3 class="text-[17px] font-bold text-[#F4F4F5]">{feat.title}</h3>
+            <p class="mt-2 t-body text-[#A1A1AA]">{feat.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing & January Transition -->
+  <section class="py-16 sm:py-20 px-4 sm:px-6 border-t border-[#222229]">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <h2 class="t-h2">{t.home.pricingTitle}</h2>
+          <p class="mt-3 t-body text-[#A1A1AA]">{t.home.pricingBody}</p>
+        </div>
+        <a href={`${base}/portal/`} class="btn-primary px-5 py-2.5 rounded-lg text-[14px] self-start md:self-auto whitespace-nowrap">
+          {t.home.pricingCta}
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {t.home.plans.map((plan) => (
+          <div class="hairline-card rounded-xl p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="text-[17px] font-bold text-[#F4F4F5]">{plan.name}</h3>
+              <p class="mt-3 text-[24px] font-bold text-[#10B981] tabular-nums">{plan.price}</p>
+              <p class="t-sm text-[#71717A]">{plan.period}</p>
+              <p class="mt-3 t-sm text-[#A1A1AA]">{plan.detail}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { playClick } from '../lib/audio';
+
+  const copyBtn = document.getElementById('hero-copy-btn');
+  copyBtn?.addEventListener('click', async () => {
+    playClick(1.2);
+    await navigator.clipboard.writeText('bash <(curl -sL https://vpn.imagitech.online/install.sh)');
+    const defaultText = copyBtn.dataset.copyLabel || 'Copy command';
+    const copiedText = copyBtn.dataset.copiedLabel || 'Copied';
+    copyBtn.textContent = copiedText;
+    setTimeout(() => {
+      copyBtn.textContent = defaultText;
+    }, 1800);
+  });
+</script>

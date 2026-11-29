@@ -1,0 +1,67 @@
+---
+import DocsShell from '../../../components/DocsShell.astro';
+import { LOCALES, translations, type Locale } from '../../../i18n/translations';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const t = translations[lang];
+const docsBase = `/${lang}/docs`;
+---
+
+<DocsShell lang={lang} activeSection="clients" pageTitle={t.docs.sidebarClients}>
+  <div class="space-y-12">
+    <section id="recommended-clients" class="scroll-mt-24 space-y-4">
+      <h2 class="t-h2">{t.docs.clientsTitle}</h2>
+      <p class="t-body text-[#A1A1AA]">{t.docs.clientsSub}</p>
+      <div class="rounded-xl border border-[#222229] bg-[#111114] overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[540px]">
+          <thead>
+            <tr class="border-b border-[#222229] text-[14px] text-[#F4F4F5]">
+              <th class="p-4 font-semibold">Platform</th>
+              <th class="p-4 font-semibold">Recommended apps</th>
+              <th class="p-4 font-semibold">Supported protocols</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222229] text-[14px]">
+            {t.docs.clients.map((c) => (
+              <tr>
+                <td class="p-4 font-semibold text-[#10B981] whitespace-nowrap">{c.os}</td>
+                <td class="p-4 font-mono text-[#F4F4F5]">{c.apps}</td>
+                <td class="p-4 text-[#A1A1AA]">{c.support}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="video-demos" class="scroll-mt-24 space-y-4 pt-8 border-t border-[#222229]">
+      <h2 class="t-h2">{t.docs.videosTitle}</h2>
+      <p class="t-body text-[#A1A1AA]">{t.docs.videosSub}</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {t.docs.videoSlots.map((slot) => (
+          <div class="hairline-card rounded-xl p-5 flex flex-col justify-between min-h-[150px]">
+            <div class="w-10 h-10 rounded-lg bg-[#09090B] border border-[#222229] flex items-center justify-center text-[#38BDF8]">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+            <div class="mt-4">
+              <h3 class="text-[15px] font-semibold text-[#F4F4F5]">{slot.title}</h3>
+              <p class="mt-1 t-sm text-[#71717A]">{slot.status}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div class="pt-6 border-t border-[#222229] flex justify-start">
+      <a href={`${docsBase}/deployment/`} class="px-4 py-2.5 rounded-lg border border-[#222229] bg-[#111114] text-[14px] text-[#F4F4F5] hover:border-[#32323D]">
+        &larr; {t.docs.sidebarGuides}
+      </a>
+    </div>
+  </div>
+</DocsShell>

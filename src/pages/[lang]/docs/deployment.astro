@@ -1,0 +1,79 @@
+---
+import DocsShell from '../../../components/DocsShell.astro';
+import { LOCALES, translations, type Locale } from '../../../i18n/translations';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const t = translations[lang];
+const docsBase = `/${lang}/docs`;
+---
+
+<DocsShell lang={lang} activeSection="deployment" pageTitle={t.docs.sidebarGuides}>
+  <div class="space-y-12">
+    <section id="deploy-guide" class="scroll-mt-24 space-y-4">
+      <h2 class="t-h2">{t.docs.guidesContent.deployTitle}</h2>
+      <ol class="list-decimal pl-5 space-y-2.5 t-body text-[#A1A1AA]">
+        {t.docs.guidesContent.deploySteps.map((step) => (
+          <li>{step}</li>
+        ))}
+      </ol>
+
+      <div class="flex items-center justify-between gap-3 rounded-xl border border-[#222229] bg-[#0D0E12] px-4 py-3">
+        <code class="no-scrollbar font-mono text-[13px] sm:text-[14px] text-[#38BDF8] overflow-x-auto whitespace-nowrap">
+          bash &lt;(curl -sL https://vpn.imagitech.online/install.sh)
+        </code>
+        <button
+          type="button"
+          data-copy="bash <(curl -sL https://vpn.imagitech.online/install.sh)"
+          data-copy-label={t.docs.copyCmd}
+          data-copied-label={t.docs.copiedCmd}
+          class="docs-copy-btn shrink-0 px-3 py-1.5 rounded-lg border border-[#32323D] bg-[#111114] text-[13px] font-medium text-[#F4F4F5] hover:border-[#10B981] cursor-pointer"
+        >
+          {t.docs.copyCmd}
+        </button>
+      </div>
+    </section>
+
+    <section id="sni-reality" class="scroll-mt-24 space-y-3 pt-8 border-t border-[#222229]">
+      <h2 class="t-h2">{t.docs.guidesContent.sniTitle}</h2>
+      <p class="t-body text-[#A1A1AA]">{t.docs.guidesContent.sniBody}</p>
+    </section>
+
+    <section id="telegram-bot" class="scroll-mt-24 space-y-3 pt-8 border-t border-[#222229]">
+      <h2 class="t-h2">{t.docs.guidesContent.tgTitle}</h2>
+      <p class="t-body text-[#A1A1AA]">{t.docs.guidesContent.tgBody}</p>
+    </section>
+
+    <section id="backup-restore" class="scroll-mt-24 space-y-4 pt-8 border-t border-[#222229]">
+      <h2 class="t-h2">{t.docs.guidesContent.backupTitle}</h2>
+      <p class="t-body text-[#A1A1AA]">{t.docs.guidesContent.backupBody}</p>
+
+      <div class="flex items-center justify-between gap-3 rounded-xl border border-[#222229] bg-[#0D0E12] px-4 py-3">
+        <code class="no-scrollbar font-mono text-[13px] sm:text-[14px] text-[#10B981] overflow-x-auto whitespace-nowrap">
+          imagitech sys backup
+        </code>
+        <button
+          type="button"
+          data-copy="imagitech sys backup"
+          data-copy-label={t.docs.copyCmd}
+          data-copied-label={t.docs.copiedCmd}
+          class="docs-copy-btn shrink-0 px-3 py-1.5 rounded-lg border border-[#32323D] bg-[#111114] text-[13px] font-medium text-[#F4F4F5] hover:border-[#10B981] cursor-pointer"
+        >
+          {t.docs.copyCmd}
+        </button>
+      </div>
+    </section>
+
+    <div class="pt-6 border-t border-[#222229] flex flex-wrap items-center justify-between gap-4">
+      <a href={`${docsBase}/learn/`} class="px-4 py-2.5 rounded-lg border border-[#222229] bg-[#111114] text-[14px] text-[#F4F4F5] hover:border-[#32323D]">
+        &larr; {t.docs.sidebarLearn}
+      </a>
+      <a href={`${docsBase}/clients/`} class="btn-primary px-5 py-2.5 rounded-lg text-[14px]">
+        {t.docs.sidebarClients} &rarr;
+      </a>
+    </div>
+  </div>
+</DocsShell>
