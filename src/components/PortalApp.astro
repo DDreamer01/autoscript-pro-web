@@ -425,23 +425,22 @@ const t = translations[lang];
           <span class="font-mono text-[13px] font-medium ${lic.status === 'active' ? 'text-[var(--accent-ok)]' : 'text-[var(--badge-err-text)]'}">${lic.status}</span>
         </div>
         <div class="space-y-1.5 text-[13px]">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[var(--ink-muted)]">${i18n.hostLabel || 'Host'}: <code class="text-[var(--accent-cobalt)] font-medium break-all">${lic.domain || 'N/A'}</code></span>
-            ${lic.domain ? `<button type="button" data-copy="${lic.domain}" class="copy-dns-btn px-2 py-0.5 rounded border border-[var(--border-rule)] bg-[var(--bg-card)] text-[12px] text-[var(--ink-primary)] hover:border-[var(--border-strong)] cursor-pointer">Copy</button>` : ''}
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[var(--ink-muted)]">${i18n.hostLabel || 'Host'}:</span>
+            ${lic.domain
+              ? `<button type="button" data-copy="${lic.domain}" title="Click to copy" class="copy-dns-btn inline-flex items-center gap-1.5 font-mono text-[var(--accent-cobalt)] font-medium hover:underline cursor-pointer break-all text-left"><span>${lic.domain}</span><span class="copy-feedback hidden text-[11px] font-sans text-[var(--accent-ok)] no-underline">Copied</span></button>`
+              : `<span class="font-mono text-[var(--ink-muted)]">N/A</span>`}
           </div>
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[var(--ink-muted)]">${i18n.nsLabel || 'NS'}: <code class="text-[var(--accent-cobalt)] font-medium break-all">${lic.ns_domain || 'N/A'}</code></span>
-            ${lic.ns_domain ? `<button type="button" data-copy="${lic.ns_domain}" class="copy-dns-btn px-2 py-0.5 rounded border border-[var(--border-rule)] bg-[var(--bg-card)] text-[12px] text-[var(--ink-primary)] hover:border-[var(--border-strong)] cursor-pointer">Copy</button>` : ''}
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[var(--ink-muted)]">${i18n.nsLabel || 'NS'}:</span>
+            ${lic.ns_domain
+              ? `<button type="button" data-copy="${lic.ns_domain}" title="Click to copy" class="copy-dns-btn inline-flex items-center gap-1.5 font-mono text-[var(--accent-cobalt)] font-medium hover:underline cursor-pointer break-all text-left"><span>${lic.ns_domain}</span><span class="copy-feedback hidden text-[11px] font-sans text-[var(--accent-ok)] no-underline">Copied</span></button>`
+              : `<span class="font-mono text-[var(--ink-muted)]">N/A</span>`}
           </div>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-[var(--border-rule)] text-[13px]">
           <span class="text-[var(--ink-muted)] tabular-nums">${i18n.expiresLabel || 'Expires'}: ${String(lic.expires_at).split('T')[0]}</span>
-          <div class="flex items-center gap-2">
-            <button type="button" data-swap-ip="${lic.ip_address}" class="swap-ip-btn px-2.5 py-1 rounded-md border border-[var(--border-rule)] bg-[var(--bg-card)] text-[var(--accent-cobalt)] text-[12.5px] font-medium hover:border-[var(--border-strong)] cursor-pointer">${i18n.swapBtn || 'Swap IP'}</button>
-            ${lic.removable === true || (lic.removable !== false && ['december_promo', 'december_free', 'trial', 'trial_3d'].includes(String(lic.plan || '').toLowerCase()))
-              ? `<button type="button" data-del-ip="${lic.ip_address}" data-del-domain="${lic.domain || ''}" class="del-ip-btn px-2.5 py-1 rounded-md border border-[var(--badge-err-border)] bg-[var(--badge-err-bg)] text-[var(--badge-err-text)] text-[12.5px] font-medium cursor-pointer">${i18n.deleteBtn || 'Remove'}</button>`
-              : ''}
-          </div>
+          <button type="button" data-swap-ip="${lic.ip_address}" class="swap-ip-btn px-3 py-1 rounded-md border border-[var(--border-rule)] bg-[var(--bg-card)] text-[var(--accent-cobalt)] text-[12.5px] font-medium hover:border-[var(--border-strong)] cursor-pointer">${i18n.swapBtn || 'Swap IP'}</button>
         </div>
       </div>`
       )
@@ -451,45 +450,13 @@ const t = translations[lang];
       btn.addEventListener('click', async () => {
         const val = (btn as HTMLElement).dataset.copy || '';
         await navigator.clipboard.writeText(val);
-        btn.textContent = 'Copied';
+        const badge = btn.querySelector('.copy-feedback');
+        badge?.classList.remove('hidden');
         if (portalCopyStatus) portalCopyStatus.textContent = 'Copied';
         setTimeout(() => {
-          btn.textContent = 'Copy';
+          badge?.classList.add('hidden');
           if (portalCopyStatus) portalCopyStatus.textContent = '';
-        }, 1600);
-      });
-    });
-
-    container.querySelectorAll('.del-ip-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const el = btn as HTMLElement;
-        const ip = el.dataset.delIp;
-        const domain = el.dataset.delDomain;
-        const card = btn.closest('.rounded-lg');
-        if (!card || !ip) return;
-        card.querySelector('.inline-swap-form')?.remove();
-        const existingConfirm = card.querySelector('.inline-del-confirm');
-        if (existingConfirm) {
-          existingConfirm.remove();
-          return;
-        }
-        const box = document.createElement('div');
-        box.className = 'inline-del-confirm rounded-md border border-[var(--badge-err-border)] bg-[var(--badge-err-bg)] p-3 space-y-2.5 text-[13px]';
-        box.innerHTML = `
-          <p class="text-[var(--badge-err-text)] font-medium">Remove <code>${ip}</code>${domain ? ` and delete DNS records for <code>${domain}</code>` : ''}?</p>
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" class="confirm-del-yes px-3 py-1 rounded bg-[#B91C1C] text-white text-[12.5px] font-semibold cursor-pointer">Confirm removal</button>
-            <button type="button" class="confirm-del-no px-3 py-1 rounded border border-[var(--border-rule)] bg-[var(--bg-card)] text-[var(--ink-primary)] text-[12.5px] cursor-pointer">Cancel</button>
-          </div>
-        `;
-        box.querySelector('.confirm-del-no')?.addEventListener('click', () => box.remove());
-        box.querySelector('.confirm-del-yes')?.addEventListener('click', async () => {
-          const res = await apiFetch(`/portal/ips/${encodeURIComponent(ip)}`, { method: 'DELETE' });
-          if (!res.ok) return showAlert(dashAlert, res.data.message || 'Failed to remove IP.', true);
-          showAlert(dashAlert, res.data.message || 'License removed.');
-          await loadSessionAndIps();
-        });
-        card.appendChild(box);
+        }, 1400);
       });
     });
 
@@ -498,7 +465,6 @@ const t = translations[lang];
         const oldIp = (btn as HTMLElement).dataset.swapIp;
         const card = btn.closest('.rounded-lg');
         if (!card || !oldIp) return;
-        card.querySelector('.inline-del-confirm')?.remove();
         const existingForm = card.querySelector('.inline-swap-form');
         if (existingForm) {
           existingForm.remove();
