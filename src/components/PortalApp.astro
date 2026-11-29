@@ -150,6 +150,128 @@ const t = translations[lang];
         </div>
       </div>
     </div>
+
+    <div id="paid-checkout-section" class="paper-card rounded-xl p-6 space-y-6">
+      <div class="border-b border-[var(--border-rule)] pb-4">
+        <h2 class="text-[18px] font-bold text-[var(--ink-primary)]">{t.portal.checkoutTitle}</h2>
+        <p class="mt-1 text-[14px] text-[var(--ink-muted)]">{t.portal.checkoutSub}</p>
+      </div>
+
+      <div id="checkout-alert" class="hidden rounded-lg px-4 py-3 text-[14px]" role="status" aria-live="polite"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-4">
+          <div id="checkout-plans" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" data-plan="monthly" data-max-ips="1" data-usd="3.00" data-ngn="3,000" class="plan-card text-left rounded-lg border-2 border-[var(--accent-signal)] bg-[var(--bg-paper)] p-3.5 cursor-pointer">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-[14px] text-[var(--ink-primary)]">Monthly · 1 IP</span>
+                <span class="font-mono text-[12.5px] text-[var(--ink-muted)]">30d</span>
+              </div>
+              <div class="mt-1.5 font-mono text-[14px] font-semibold text-[var(--accent-signal)]">$3 / ₦3,000</div>
+            </button>
+
+            <button type="button" data-plan="bundle_3ip" data-max-ips="3" data-usd="7.50" data-ngn="7,500" class="plan-card text-left rounded-lg border border-[var(--border-rule)] bg-[var(--bg-paper)] p-3.5 cursor-pointer">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-[14px] text-[var(--ink-primary)]">3-IP Bundle</span>
+                <span class="font-mono text-[12.5px] text-[var(--ink-muted)]">3 IPs / 30d</span>
+              </div>
+              <div class="mt-1.5 font-mono text-[14px] font-semibold text-[var(--ink-primary)]">$7.50 / ₦7,500</div>
+            </button>
+
+            <button type="button" data-plan="quarterly" data-max-ips="1" data-usd="7.50" data-ngn="7,500" class="plan-card text-left rounded-lg border border-[var(--border-rule)] bg-[var(--bg-paper)] p-3.5 cursor-pointer">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-[14px] text-[var(--ink-primary)]">Quarterly · 1 IP</span>
+                <span class="font-mono text-[12.5px] text-[var(--ink-muted)]">90d</span>
+              </div>
+              <div class="mt-1.5 font-mono text-[14px] font-semibold text-[var(--ink-primary)]">$7.50 / ₦7,500</div>
+            </button>
+
+            <button type="button" data-plan="yearly" data-max-ips="1" data-usd="30.00" data-ngn="30,000" class="plan-card text-left rounded-lg border border-[var(--border-rule)] bg-[var(--bg-paper)] p-3.5 cursor-pointer">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-[14px] text-[var(--ink-primary)]">Yearly · 1 IP</span>
+                <span class="font-mono text-[12.5px] text-[var(--ink-muted)]">365d</span>
+              </div>
+              <div class="mt-1.5 font-mono text-[14px] font-semibold text-[var(--ink-primary)]">$30 / ₦30,000</div>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-8">
+              <label for="checkout-ips" class="block text-[13px] font-medium text-[var(--ink-primary)] mb-1">Target VPS IPv4</label>
+              <input id="checkout-ips" type="text" class="w-full rounded-lg bg-[var(--bg-paper)] border border-[var(--border-rule)] px-3.5 py-2.5 font-mono text-[14px] text-[var(--ink-primary)] focus:border-[var(--border-strong)]" placeholder="203.0.113.10" />
+              <p id="checkout-ip-hint" class="hidden mt-1 text-[12px] text-[var(--ink-muted)]">Enter 1 to 3 public IPv4 addresses separated by commas.</p>
+            </div>
+            <div class="sm:col-span-4">
+              <label for="checkout-name" class="block text-[13px] font-medium text-[var(--ink-primary)] mb-1">Optional label</label>
+              <input id="checkout-name" type="text" maxlength="20" class="w-full rounded-lg bg-[var(--bg-paper)] border border-[var(--border-rule)] px-3.5 py-2.5 text-[14px] text-[var(--ink-primary)] focus:border-[var(--border-strong)]" placeholder="node01" />
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-lg border border-[var(--border-rule)] bg-[var(--bg-paper)] p-5 space-y-4">
+          <div role="tablist" class="no-scrollbar inline-flex rounded-lg border border-[var(--border-rule)] bg-[var(--bg-card)] p-1 max-w-full overflow-x-auto">
+            <button type="button" data-pay-rail="paystack" class="pay-rail-tab tab-pill is-active px-3 py-1.5 rounded-md text-[12.5px] font-medium cursor-pointer whitespace-nowrap">
+              {t.portal.paystackTab}
+            </button>
+            <button type="button" data-pay-rail="usdt" class="pay-rail-tab tab-pill px-3 py-1.5 rounded-md text-[12.5px] font-medium cursor-pointer whitespace-nowrap">
+              {t.portal.usdtTab}
+            </button>
+          </div>
+
+          <div id="rail-paystack" class="space-y-4">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-[13px] text-[var(--ink-muted)]">Currency</span>
+              <div class="inline-flex rounded-md border border-[var(--border-rule)] bg-[var(--bg-card)] p-0.5">
+                <button type="button" data-currency="NGN" class="cur-btn px-2.5 py-1 rounded text-[12.5px] font-mono font-semibold bg-[var(--ink-primary)] text-[var(--ink-inverse)] cursor-pointer">NGN (₦)</button>
+                <button type="button" data-currency="USD" class="cur-btn px-2.5 py-1 rounded text-[12.5px] font-mono text-[var(--ink-muted)] cursor-pointer">USD ($)</button>
+              </div>
+            </div>
+            <div class="flex items-baseline justify-between pt-2 border-t border-[var(--border-rule)]">
+              <span class="text-[13.5px] text-[var(--ink-muted)]">Total</span>
+              <span id="paystack-total-label" class="font-mono text-[18px] font-bold text-[var(--ink-primary)] tabular-nums">₦3,000</span>
+            </div>
+            <button id="btn-pay-paystack" type="button" class="btn-signal w-full px-4 py-2.5 rounded-lg text-[14px] cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed">
+              {t.portal.paystackBtn}
+            </button>
+          </div>
+
+          <div id="rail-usdt" class="hidden space-y-4">
+            <div class="flex items-baseline justify-between">
+              <span class="text-[13.5px] text-[var(--ink-muted)]">Total (USDT)</span>
+              <span id="usdt-total-label" class="font-mono text-[18px] font-bold text-[var(--ink-primary)] tabular-nums">$3.00 USDT</span>
+            </div>
+            <button id="btn-usdt-order" type="button" class="btn-signal w-full px-4 py-2.5 rounded-lg text-[14px] cursor-pointer">
+              {t.portal.usdtBtn}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="usdt-instruction-box" class="hidden rounded-lg border border-[var(--border-rule)] bg-[var(--bg-paper)] p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-[15px] font-bold text-[var(--ink-primary)]">Manual USDT payment instructions (TRC20 / BEP20)</h3>
+          <code id="usdt-ref-badge" class="font-mono text-[12.5px] px-2 py-0.5 rounded bg-[var(--bg-subtle)] border border-[var(--border-rule)] text-[var(--accent-cobalt)]"></code>
+        </div>
+        <ol class="list-decimal pl-5 space-y-1.5 text-[13.5px] text-[var(--ink-muted)]">
+          <li>Request the current TRC20 or BEP20 deposit address from <strong class="text-[var(--ink-primary)]">@DR34_M3R</strong> on Telegram or <strong class="text-[var(--ink-primary)]">vpn@imagitech.online</strong> using the order details below.</li>
+          <li>Send the exact USDT amount covering network fees and share your transaction hash (TxID).</li>
+          <li>Your VPS IP(s) and <code class="text-[var(--accent-cobalt)]">*.imagitech.online</code> Host/NS records are activated right after confirmation.</li>
+        </ol>
+        <div id="usdt-wallet-lines" class="hidden space-y-1 text-[13px] font-mono text-[var(--ink-primary)]"></div>
+        <pre id="usdt-order-summary" class="rounded-lg bg-[var(--bg-terminal)] border border-[var(--border-terminal)] p-3.5 font-mono text-[12.5px] text-[#E6E4DD] whitespace-pre-wrap break-all"></pre>
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="btn-copy-usdt-order" type="button" class="px-3.5 py-2 rounded-lg border border-[var(--border-rule)] bg-[var(--bg-card)] text-[13px] font-medium text-[var(--ink-primary)] hover:border-[var(--border-strong)] cursor-pointer">
+            Copy order details
+          </button>
+          <a id="usdt-tg-link" href="https://t.me/DR34_M3R" target="_blank" rel="noopener noreferrer" class="btn-signal px-4 py-2 rounded-lg text-[13px]">
+            Send order to @DR34_M3R
+          </a>
+          <a id="usdt-mail-link" href="mailto:vpn@imagitech.online" class="px-3.5 py-2 rounded-lg border border-[var(--border-rule)] bg-[var(--bg-card)] text-[13px] font-medium text-[var(--ink-primary)] hover:border-[var(--border-strong)]">
+            Email vpn@imagitech.online
+          </a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="paper-card rounded-xl p-6">
@@ -417,6 +539,20 @@ const t = translations[lang];
     const prefix = i18n.welcomePrefix || 'Welcome';
     if (welcomeEl) welcomeEl.textContent = `${prefix} ${displayName}!`;
     if (emailEl) emailEl.textContent = me.data.user.email;
+    currentUserEmail = me.data.user.email || '';
+
+    const params = new URLSearchParams(window.location.search);
+    const payRef = params.get('reference') || params.get('trxref');
+    if (payRef) {
+      const verifyRes = await apiFetch(`/portal/checkout/verify?reference=${encodeURIComponent(payRef)}`);
+      window.history.replaceState({}, '', window.location.pathname);
+      if (verifyRes.ok) {
+        const list = (verifyRes.data.licenses || []).map((x: any) => `${x.ip_address} (${x.domain || 'DNS ready'})`).join(', ');
+        showAlert(dashAlert, list ? `Payment confirmed! Activated: ${list}` : 'Payment confirmed and license updated.');
+      } else {
+        showAlert(dashAlert, verifyRes.data.message || 'Could not confirm Paystack payment reference.', true);
+      }
+    }
 
     const ipsRes = await apiFetch('/portal/ips');
     if (ipsRes.ok) {
@@ -578,6 +714,179 @@ const t = translations[lang];
         <div>Expires: <span class="tabular-nums">${String(l.expires_at).split('T')[0]}</span></div>
       </div>
     `;
+  });
+
+  let currentUserEmail = '';
+  let selectedPlan = 'monthly';
+  let selectedMaxIps = 1;
+  let selectedUsd = '3.00';
+  let selectedNgn = '3,000';
+  let selectedCurrency: 'NGN' | 'USD' = 'NGN';
+  let usdtWalletConfig: { trc20?: string | null; bep20?: string | null } = {};
+
+  const checkoutAlert = document.getElementById('checkout-alert');
+  const checkoutIpsInput = document.getElementById('checkout-ips') as HTMLInputElement | null;
+  const checkoutIpHint = document.getElementById('checkout-ip-hint');
+  const paystackTotalEl = document.getElementById('paystack-total-label');
+  const usdtTotalEl = document.getElementById('usdt-total-label');
+
+  function parseCheckoutIps(): string[] {
+    const raw = (checkoutIpsInput?.value || '').trim();
+    if (!raw) return [];
+    return Array.from(new Set(raw.split(/[\s,;]+/).map((s) => s.trim()).filter(Boolean)));
+  }
+
+  function updateCheckoutTotals() {
+    if (paystackTotalEl) {
+      paystackTotalEl.textContent = selectedCurrency === 'USD' ? `$${selectedUsd}` : `₦${selectedNgn}`;
+    }
+    if (usdtTotalEl) {
+      usdtTotalEl.textContent = `$${selectedUsd} USDT`;
+    }
+    if (checkoutIpsInput) {
+      checkoutIpsInput.placeholder = selectedMaxIps > 1 ? '203.0.113.10, 203.0.113.11' : '203.0.113.10';
+    }
+    checkoutIpHint?.classList.toggle('hidden', selectedMaxIps <= 1);
+  }
+
+  document.querySelectorAll('.plan-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      hideAlert(checkoutAlert);
+      const el = card as HTMLElement;
+      selectedPlan = el.dataset.plan || 'monthly';
+      selectedMaxIps = Number(el.dataset.maxIps || '1');
+      selectedUsd = el.dataset.usd || '3.00';
+      selectedNgn = el.dataset.ngn || '3,000';
+
+      document.querySelectorAll('.plan-card').forEach((c) => {
+        const active = c === card;
+        c.classList.toggle('border-2', active);
+        c.classList.toggle('border-[var(--accent-signal)]', active);
+        c.classList.toggle('border', !active);
+        c.classList.toggle('border-[var(--border-rule)]', !active);
+      });
+      updateCheckoutTotals();
+    });
+  });
+
+  document.querySelectorAll('.pay-rail-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      hideAlert(checkoutAlert);
+      const rail = (tab as HTMLElement).dataset.payRail || 'paystack';
+      document.querySelectorAll('.pay-rail-tab').forEach((tEl) => {
+        tEl.classList.toggle('is-active', tEl === tab);
+      });
+      document.getElementById('rail-paystack')?.classList.toggle('hidden', rail !== 'paystack');
+      document.getElementById('rail-usdt')?.classList.toggle('hidden', rail !== 'usdt');
+    });
+  });
+
+  document.querySelectorAll('.cur-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedCurrency = ((btn as HTMLElement).dataset.currency === 'USD' ? 'USD' : 'NGN');
+      document.querySelectorAll('.cur-btn').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('bg-[var(--ink-primary)]', active);
+        b.classList.toggle('text-[var(--ink-inverse)]', active);
+        b.classList.toggle('font-semibold', active);
+        b.classList.toggle('text-[var(--ink-muted)]', !active);
+      });
+      updateCheckoutTotals();
+    });
+  });
+
+  const payPaystackBtn = document.getElementById('btn-pay-paystack') as HTMLButtonElement | null;
+  payPaystackBtn?.addEventListener('click', async () => {
+    hideAlert(checkoutAlert);
+    const ips = parseCheckoutIps();
+    if (!ips.length || ips.length > selectedMaxIps) {
+      return showAlert(
+        checkoutAlert,
+        selectedMaxIps > 1
+          ? `Enter 1 to ${selectedMaxIps} valid public IPv4 addresses.`
+          : 'Enter a valid public IPv4 address.',
+        true
+      );
+    }
+    const name = (document.getElementById('checkout-name') as HTMLInputElement)?.value.trim() || '';
+    const origLabel = payPaystackBtn.textContent;
+    payPaystackBtn.disabled = true;
+    payPaystackBtn.textContent = 'Redirecting to Paystack...';
+
+    const { ok, data } = await apiFetch('/portal/checkout', {
+      method: 'POST',
+      body: JSON.stringify({ ips, plan: selectedPlan, currency: selectedCurrency, name, lang }),
+    });
+
+    if (!ok || !data.checkoutUrl) {
+      payPaystackBtn.disabled = false;
+      payPaystackBtn.textContent = origLabel;
+      return showAlert(checkoutAlert, data.message || 'Unable to start Paystack checkout.', true);
+    }
+
+    window.location.href = data.checkoutUrl;
+  });
+
+  document.getElementById('btn-usdt-order')?.addEventListener('click', () => {
+    hideAlert(checkoutAlert);
+    const ips = parseCheckoutIps();
+    if (!ips.length || ips.length > selectedMaxIps) {
+      return showAlert(
+        checkoutAlert,
+        selectedMaxIps > 1
+          ? `Enter 1 to ${selectedMaxIps} valid public IPv4 addresses first.`
+          : 'Enter a valid public IPv4 address first.',
+        true
+      );
+    }
+    const name = (document.getElementById('checkout-name') as HTMLInputElement)?.value.trim() || '';
+    const ref = `USDT-${Date.now().toString(36).toUpperCase()}`;
+    const summaryLines = [
+      `Order Ref : ${ref}`,
+      `Account   : ${currentUserEmail}`,
+      `Plan      : ${selectedPlan} ($${selectedUsd} USDT)`,
+      `VPS IP(s) : ${ips.join(', ')}`,
+      name ? `Label     : ${name}` : '',
+    ].filter(Boolean);
+    const summaryText = summaryLines.join('\n');
+
+    const refBadge = document.getElementById('usdt-ref-badge');
+    const summaryEl = document.getElementById('usdt-order-summary');
+    const walletBox = document.getElementById('usdt-wallet-lines');
+    const tgLink = document.getElementById('usdt-tg-link') as HTMLAnchorElement | null;
+    const mailLink = document.getElementById('usdt-mail-link') as HTMLAnchorElement | null;
+
+    if (refBadge) refBadge.textContent = ref;
+    if (summaryEl) summaryEl.textContent = summaryText;
+    if (walletBox) {
+      const lines = [];
+      if (usdtWalletConfig.trc20) lines.push(`TRC20: ${usdtWalletConfig.trc20}`);
+      if (usdtWalletConfig.bep20) lines.push(`BEP20: ${usdtWalletConfig.bep20}`);
+      walletBox.textContent = lines.join(' | ');
+      walletBox.classList.toggle('hidden', lines.length === 0);
+    }
+    if (tgLink) tgLink.href = `https://t.me/DR34_M3R?text=${encodeURIComponent(summaryText)}`;
+    if (mailLink) {
+      mailLink.href = `mailto:vpn@imagitech.online?subject=${encodeURIComponent(`USDT Order ${ref}`)}&body=${encodeURIComponent(summaryText)}`;
+    }
+    document.getElementById('usdt-instruction-box')?.classList.remove('hidden');
+  });
+
+  document.getElementById('btn-copy-usdt-order')?.addEventListener('click', async (ev) => {
+    const btn = ev.currentTarget as HTMLButtonElement;
+    const text = document.getElementById('usdt-order-summary')?.textContent || '';
+    await copyText(text);
+    const prev = btn.textContent;
+    btn.textContent = 'Copied';
+    setTimeout(() => {
+      btn.textContent = prev;
+    }, 1500);
+  });
+
+  apiFetch('/portal/config').then((res) => {
+    if (res.ok && res.data?.usdtAddresses) {
+      usdtWalletConfig = res.data.usdtAddresses;
+    }
   });
 
   loadSessionAndIps();
