@@ -9,6 +9,10 @@ export default {
     if (url.pathname.startsWith('/api/')) {
       return env.API.fetch(request);
     }
+    if (url.pathname === '/favicon.ico') {
+      const svgUrl = new URL('/favicon.svg', url.origin);
+      return env.ASSETS.fetch(new Request(svgUrl.toString(), request));
+    }
     return env.ASSETS.fetch(request);
   },
 };

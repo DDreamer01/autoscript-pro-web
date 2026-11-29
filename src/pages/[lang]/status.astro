@@ -1,0 +1,89 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { LOCALES, translations, type Locale } from '../../i18n/translations';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const t = translations[lang];
+---
+
+<Layout lang={lang} title={t.status.title} description={t.meta.statusDesc} currentPath="status">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-24 pb-20 space-y-12">
+    <header class="border-b border-[#D6D3C9] pb-6">
+      <h1 class="text-[28px] sm:text-[36px] font-bold tracking-tight text-[#111315]">
+        {t.status.title}
+      </h1>
+      <p class="mt-2 t-body text-[#52525B]">{t.status.sub}</p>
+    </header>
+
+    <section class="paper-card divide-y divide-[#D6D3C9] rounded-xl">
+      <div class="p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-[16px] font-bold text-[#111315]">Portal &amp; Pricing Config API</h2>
+          <p class="font-mono text-[12.5px] text-[#52525B]">/api/v1/portal/config</p>
+        </div>
+        <span id="check-config" class="font-mono text-[13px] px-2.5 py-1 rounded bg-[#EFECE4] border border-[#D6D3C9] text-[#52525B]">
+          Checking...
+        </span>
+      </div>
+
+      <div class="p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-[16px] font-bold text-[#111315]">License Edge Lookup (KV + D1)</h2>
+          <p class="font-mono text-[12.5px] text-[#52525B]">/api/v1/portal/lookup</p>
+        </div>
+        <span id="check-verify" class="font-mono text-[13px] px-2.5 py-1 rounded bg-[#EFECE4] border border-[#D6D3C9] text-[#52525B]">
+          Checking...
+        </span>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="t-h2">{t.status.incidentsTitle}</h2>
+      <div class="paper-card divide-y divide-[#D6D3C9] rounded-xl">
+        {t.status.incidents.map((inc) => (
+          <article class="p-5 sm:p-6 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-[16px] font-bold text-[#111315]">{inc.title}</h3>
+              <time class="font-mono text-[13px] text-[#52525B] tabular-nums">{inc.date}</time>
+            </div>
+            <p class="t-body text-[#52525B]">{inc.detail}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  const API_BASE =
+    window.location.hostname === 'pro.imagitech.online'
+      ? '/api/v1'
+      : 'https://imagitech-api.imagitech.workers.dev/api/v1';
+
+  async function probe(id: string, path: string) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const start = performance.now();
+    try {
+      const res = await fetch(`${API_BASE}${path}`);
+      const ms = Math.round(performance.now() - start);
+      if (res.ok) {
+        el.textContent = `OPERATIONAL (${ms} ms)`;
+        el.className = 'font-mono text-[13px] px-2.5 py-1 rounded bg-[#ECFDF5] border border-[#86EFAC] text-[#15803D] font-semibold';
+      } else {
+        el.textContent = `DEGRADED (${res.status})`;
+        el.className = 'font-mono text-[13px] px-2.5 py-1 rounded bg-[#FEF2F2] border border-[#FCA5A5] text-[#991B1B] font-semibold';
+      }
+    } catch {
+      el.textContent = 'UNREACHABLE';
+      el.className = 'font-mono text-[13px] px-2.5 py-1 rounded bg-[#FEF2F2] border border-[#FCA5A5] text-[#991B1B] font-semibold';
+    }
+  }
+
+  probe('check-config', '/portal/config');
+  probe('check-verify', '/portal/lookup?ip=158.23.48.0');
+</script>

@@ -6,9 +6,10 @@ interface Props {
   lang: Locale;
   activeSection: 'overview' | 'learn' | 'deployment' | 'clients';
   pageTitle: string;
+  description?: string;
 }
 
-const { lang, activeSection, pageTitle } = Astro.props;
+const { lang, activeSection, pageTitle, description } = Astro.props;
 const t = translations[lang];
 const docsBase = `/${lang}/docs`;
 const currentPath = activeSection === 'overview' ? 'docs' : `docs/${activeSection}`;
@@ -21,16 +22,15 @@ const sections = [
 ] as const;
 ---
 
-<Layout lang={lang} title={pageTitle} currentPath={currentPath}>
+<Layout lang={lang} title={pageTitle} description={description || t.meta.docsDesc} currentPath={currentPath}>
   <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-20">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-      <!-- Desktop Sidebar -->
-      <aside class="hidden lg:block lg:col-span-3 lg:sticky lg:top-24 lg:self-start space-y-6 lg:border-r border-[#222229] lg:pr-6">
+      <aside class="hidden lg:block lg:col-span-3 lg:sticky lg:top-24 lg:self-start space-y-6 lg:border-r border-[#D6D3C9] lg:pr-6">
         <div>
           <a
             href={`${docsBase}/`}
             class={`block py-1.5 text-[14px] font-bold transition-colors duration-150 ${
-              activeSection === 'overview' ? 'text-[#10B981]' : 'text-[#F4F4F5] hover:text-[#10B981]'
+              activeSection === 'overview' ? 'text-[#D94E28]' : 'text-[#111315] hover:text-[#D94E28]'
             }`}
           >
             {t.docs.sidebarOverview}
@@ -41,7 +41,7 @@ const sections = [
           <a
             href={`${docsBase}/learn/`}
             class={`block text-[14px] font-bold mb-2 transition-colors duration-150 ${
-              activeSection === 'learn' ? 'text-[#10B981]' : 'text-[#F4F4F5] hover:text-[#10B981]'
+              activeSection === 'learn' ? 'text-[#D94E28]' : 'text-[#111315] hover:text-[#D94E28]'
             }`}
           >
             {t.docs.sidebarLearn}
@@ -49,7 +49,7 @@ const sections = [
           <ul class="space-y-1.5 text-[14px]">
             {t.docs.learnItems.map((item) => (
               <li>
-                <a href={`${docsBase}/learn/#${item.id}`} class="doc-nav-link block py-1 text-[#A1A1AA] hover:text-[#10B981] transition-colors duration-150">
+                <a href={`${docsBase}/learn/#${item.id}`} class="doc-nav-link block py-1 text-[#52525B] hover:text-[#111315] transition-colors duration-150">
                   {item.label}
                 </a>
               </li>
@@ -61,7 +61,7 @@ const sections = [
           <a
             href={`${docsBase}/deployment/`}
             class={`block text-[14px] font-bold mb-2 transition-colors duration-150 ${
-              activeSection === 'deployment' ? 'text-[#10B981]' : 'text-[#F4F4F5] hover:text-[#10B981]'
+              activeSection === 'deployment' ? 'text-[#D94E28]' : 'text-[#111315] hover:text-[#D94E28]'
             }`}
           >
             {t.docs.sidebarGuides}
@@ -69,7 +69,7 @@ const sections = [
           <ul class="space-y-1.5 text-[14px]">
             {t.docs.guideItems.map((item) => (
               <li>
-                <a href={`${docsBase}/deployment/#${item.id}`} class="doc-nav-link block py-1 text-[#A1A1AA] hover:text-[#10B981] transition-colors duration-150">
+                <a href={`${docsBase}/deployment/#${item.id}`} class="doc-nav-link block py-1 text-[#52525B] hover:text-[#111315] transition-colors duration-150">
                   {item.label}
                 </a>
               </li>
@@ -81,7 +81,7 @@ const sections = [
           <a
             href={`${docsBase}/clients/`}
             class={`block text-[14px] font-bold mb-2 transition-colors duration-150 ${
-              activeSection === 'clients' ? 'text-[#10B981]' : 'text-[#F4F4F5] hover:text-[#10B981]'
+              activeSection === 'clients' ? 'text-[#D94E28]' : 'text-[#111315] hover:text-[#D94E28]'
             }`}
           >
             {t.docs.sidebarClients}
@@ -89,7 +89,7 @@ const sections = [
           <ul class="space-y-1.5 text-[14px]">
             {t.docs.clientItems.map((item) => (
               <li>
-                <a href={`${docsBase}/clients/#${item.id}`} class="doc-nav-link block py-1 text-[#A1A1AA] hover:text-[#10B981] transition-colors duration-150">
+                <a href={`${docsBase}/clients/#${item.id}`} class="doc-nav-link block py-1 text-[#52525B] hover:text-[#111315] transition-colors duration-150">
                   {item.label}
                 </a>
               </li>
@@ -98,14 +98,12 @@ const sections = [
         </div>
       </aside>
 
-      <!-- Main Docs Content -->
       <article class="lg:col-span-9 space-y-10 min-w-0">
-        <header class="border-b border-[#222229] pb-6 space-y-5">
-          <h1 class="text-[30px] sm:text-[38px] font-extrabold tracking-tight text-[#F4F4F5]">
+        <header class="border-b border-[#D6D3C9] pb-6 space-y-5">
+          <h1 class="text-[28px] sm:text-[36px] font-bold tracking-tight text-[#111315]">
             {pageTitle}
           </h1>
 
-          <!-- Section Switching Buttons (Mobile + Desktop quick switch) -->
           <nav aria-label="Documentation sections" class="flex flex-wrap gap-2">
             {sections.map((sec) => {
               const isActive = sec.id === activeSection;
@@ -114,8 +112,8 @@ const sections = [
                   href={sec.href}
                   class={`doc-section-btn px-4 py-2 rounded-lg text-[14px] font-medium border transition-[background-color,border-color,color] duration-150 ${
                     isActive
-                      ? 'bg-[#10B981] text-[#052E16] border-[#10B981] font-semibold'
-                      : 'bg-[#111114] text-[#F4F4F5] border-[#222229] hover:border-[#32323D]'
+                      ? 'bg-[#D94E28] text-white border-[#D94E28] font-semibold'
+                      : 'bg-white text-[#111315] border-[#D6D3C9] hover:border-[#111315]'
                   }`}
                 >
                   {sec.label}
@@ -126,29 +124,37 @@ const sections = [
         </header>
 
         <slot />
+
+        <span id="docs-copy-status" class="sr-only" aria-live="polite"></span>
+
+        <footer class="pt-6 border-t border-[#D6D3C9] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13px] text-[#52525B]">
+          <span>{t.docs.lastUpdated}</span>
+          <span>
+            {t.docs.feedbackText}{' '}
+            <a href="mailto:vpn@imagitech.online?subject=Docs%20feedback" class="text-[#1D4ED8] hover:underline font-medium">
+              {t.docs.feedbackAction} (vpn@imagitech.online)
+            </a>
+          </span>
+        </footer>
       </article>
     </div>
   </div>
 </Layout>
 
 <script>
-  import { playClick } from '../lib/audio';
-
-  document.querySelectorAll('.doc-nav-link, .doc-section-btn').forEach((link) => {
-    link.addEventListener('click', () => playClick(1.0));
-  });
-
+  const statusEl = document.getElementById('docs-copy-status');
   document.querySelectorAll('.docs-copy-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      playClick(1.2);
       const el = btn as HTMLElement;
       const val = el.dataset.copy || '';
       await navigator.clipboard.writeText(val);
       const orig = el.dataset.copyLabel || 'Copy';
       const copied = el.dataset.copiedLabel || 'Copied';
       el.textContent = copied;
+      if (statusEl) statusEl.textContent = copied;
       setTimeout(() => {
         el.textContent = orig;
+        if (statusEl) statusEl.textContent = '';
       }, 1700);
     });
   });

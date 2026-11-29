@@ -1,0 +1,79 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { LOCALES, translations, type Locale } from '../../i18n/translations';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const t = translations[lang];
+---
+
+<Layout lang={lang} title={t.quickstart.title} description={t.meta.quickstartDesc} currentPath="quickstart">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-24 pb-20 space-y-12">
+    <header class="border-b border-[#D6D3C9] pb-6">
+      <h1 class="text-[28px] sm:text-[36px] font-bold tracking-tight text-[#111315]">
+        {t.quickstart.title}
+      </h1>
+      <p class="mt-2 t-body text-[#52525B]">{t.quickstart.sub}</p>
+    </header>
+
+    <section class="space-y-6">
+      {t.quickstart.steps.map((step) => (
+        <div class="paper-card rounded-xl p-6 space-y-3">
+          <h2 class="text-[18px] font-bold text-[#111315]">{step.title}</h2>
+          <p class="t-body text-[#52525B]">{step.body}</p>
+          {step.cmd && (
+            <div class="flex items-center justify-between gap-3 rounded-lg bg-[#14171A] border border-[#2D3239] px-4 py-3">
+              <code class="no-scrollbar font-mono text-[13px] sm:text-[14px] text-[#7DD3FC] overflow-x-auto whitespace-nowrap">
+                {step.cmd}
+              </code>
+              <button
+                type="button"
+                data-copy={step.cmd}
+                data-copy-label={t.docs.copyCmd}
+                data-copied-label={t.docs.copiedCmd}
+                class="qs-copy-btn shrink-0 px-3 py-1.5 rounded-md bg-[#1D2227] border border-[#3B424B] text-[13px] font-medium text-[#F6F4EF] hover:border-[#D94E28] cursor-pointer transition-[border-color] duration-150"
+              >
+                {t.docs.copyCmd}
+              </button>
+            </div>
+          )}
+        </div>
+      ))}
+      <span id="qs-copy-status" class="sr-only" aria-live="polite"></span>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="t-h2">{t.quickstart.failTitle}</h2>
+      <div class="paper-card divide-y divide-[#D6D3C9] rounded-xl">
+        {t.quickstart.failures.map((item) => (
+          <div class="p-5 sm:p-6 space-y-1.5">
+            <h3 class="font-mono text-[14.5px] font-semibold text-[#D94E28]">{item.err}</h3>
+            <p class="t-body text-[#52525B]">{item.fix}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  const statusEl = document.getElementById('qs-copy-status');
+  document.querySelectorAll('.qs-copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const el = btn as HTMLElement;
+      const val = el.dataset.copy || '';
+      await navigator.clipboard.writeText(val);
+      const orig = el.dataset.copyLabel || 'Copy';
+      const copied = el.dataset.copiedLabel || 'Copied';
+      el.textContent = copied;
+      if (statusEl) statusEl.textContent = copied;
+      setTimeout(() => {
+        el.textContent = orig;
+        if (statusEl) statusEl.textContent = '';
+      }, 1600);
+    });
+  });
+</script>

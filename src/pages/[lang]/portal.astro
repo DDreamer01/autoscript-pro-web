@@ -11,13 +11,13 @@ const { lang } = Astro.params as { lang: Locale };
 const t = translations[lang];
 ---
 
-<Layout lang={lang} title={t.portal.title} currentPath="portal">
+<Layout lang={lang} title={t.portal.title} description={t.meta.portalDesc} currentPath="portal">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-20 space-y-8">
-    <header class="border-b border-[#222229] pb-6">
-      <h1 class="text-[30px] sm:text-[38px] font-extrabold tracking-tight text-[#F4F4F5]">
+    <header class="border-b border-[#D6D3C9] pb-6">
+      <h1 class="text-[28px] sm:text-[36px] font-bold tracking-tight text-[#111315]">
         {t.portal.title}
       </h1>
-      <p class="mt-2 t-body text-[#A1A1AA]">{t.portal.sub}</p>
+      <p class="mt-2 t-body text-[#52525B]">{t.portal.sub}</p>
     </header>
 
     <PortalApp lang={lang} />

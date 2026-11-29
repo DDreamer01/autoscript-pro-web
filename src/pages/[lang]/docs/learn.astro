@@ -11,51 +11,46 @@ const t = translations[lang];
 const docsBase = `/${lang}/docs`;
 ---
 
-<DocsShell lang={lang} activeSection="learn" pageTitle={t.docs.sidebarLearn}>
+<DocsShell lang={lang} activeSection="learn" pageTitle={t.docs.sidebarLearn} description={t.meta.docsDesc}>
   <div class="space-y-12">
     <section id="what-is-vpn" class="scroll-mt-24 space-y-3">
       <h2 class="t-h2">{t.docs.learnContent.whatIsVpnTitle}</h2>
-      <p class="t-body text-[#A1A1AA]">{t.docs.learnContent.whatIsVpnBody}</p>
+      <p class="t-body text-[#52525B]">{t.docs.learnContent.whatIsVpnBody}</p>
     </section>
 
-    <section id="self-hosting" class="scroll-mt-24 space-y-3 pt-8 border-t border-[#222229]">
-      <h2 class="t-h2">{t.docs.learnContent.selfHostingTitle}</h2>
-      <p class="t-body text-[#A1A1AA]">{t.docs.learnContent.selfHostingBody}</p>
-    </section>
-
-    <section id="what-is-vps" class="scroll-mt-24 space-y-5 pt-8 border-t border-[#222229]">
+    <section id="what-is-vps" class="scroll-mt-24 space-y-5 pt-8 border-t border-[#D6D3C9]">
       <h2 class="t-h2">{t.docs.learnContent.vpsTitle}</h2>
-      <p class="t-body text-[#A1A1AA]">{t.docs.learnContent.vpsBody}</p>
+      <p class="t-body text-[#52525B]">{t.docs.learnContent.vpsBody}</p>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {t.docs.learnContent.providers.map((p) => (
-          <div class="hairline-card rounded-xl p-5">
-            <h3 class="text-[16px] font-bold text-[#F4F4F5]">{p.name}</h3>
-            <p class="mt-1.5 t-sm text-[#A1A1AA]">{p.note}</p>
+          <div class="paper-card rounded-xl p-5">
+            <h3 class="text-[16px] font-bold text-[#111315]">{p.name}</h3>
+            <p class="mt-1.5 t-sm text-[#52525B]">{p.note}</p>
           </div>
         ))}
       </div>
     </section>
 
-    <section id="domains-dns" class="scroll-mt-24 space-y-3 pt-8 border-t border-[#222229]">
+    <section id="domains-dns" class="scroll-mt-24 space-y-3 pt-8 border-t border-[#D6D3C9]">
       <h2 class="t-h2">{t.docs.learnContent.dnsTitle}</h2>
-      <p class="t-body text-[#A1A1AA]">{t.docs.learnContent.dnsBody}</p>
+      <p class="t-body text-[#52525B]">{t.docs.learnContent.dnsBody}</p>
     </section>
 
-    <section id="protocols-guide" class="scroll-mt-24 space-y-5 pt-8 border-t border-[#222229]">
+    <section id="protocols-guide" class="scroll-mt-24 space-y-5 pt-8 border-t border-[#D6D3C9]">
       <h2 class="t-h2">{t.docs.learnContent.protoTitle}</h2>
-      <div class="divide-y divide-[#222229] rounded-xl border border-[#222229] bg-[#111114]">
+      <div class="paper-card divide-y divide-[#D6D3C9] rounded-xl">
         {t.docs.learnContent.protoList.map((pr) => (
           <div class="p-5">
-            <h3 class="font-mono text-[15px] font-semibold text-[#38BDF8]">{pr.name}</h3>
-            <p class="mt-1.5 t-body text-[#A1A1AA]">{pr.desc}</p>
+            <h3 class="font-mono text-[15px] font-semibold text-[#D94E28]">{pr.name}</h3>
+            <p class="mt-1.5 t-body text-[#52525B]">{pr.desc}</p>
           </div>
         ))}
       </div>
     </section>
 
-    <div class="pt-6 border-t border-[#222229] flex justify-end">
-      <a href={`${docsBase}/deployment/`} class="btn-primary px-5 py-2.5 rounded-lg text-[14px]">
-        {t.docs.sidebarGuides} &rarr;
+    <div class="pt-6 border-t border-[#D6D3C9] flex justify-end">
+      <a href={`${docsBase}/deployment/`} class="btn-signal px-5 py-2.5 rounded-lg text-[14px]">
+        {t.docs.sidebarGuides} -&gt;
       </a>
     </div>
   </div>

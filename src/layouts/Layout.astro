@@ -1,4 +1,10 @@
 ---
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/600.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/ibm-plex-mono/600.css';
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
@@ -8,14 +14,15 @@ import { translations } from '../i18n/translations';
 interface Props {
   lang: Locale;
   title?: string;
-  description?: string;
+  description: string;
   currentPath: string;
 }
 
 const { lang, title, description, currentPath } = Astro.props;
 const t = translations[lang];
 const pageTitle = title ? `${title} · ${t.meta.siteTitle}` : t.meta.siteTitle;
-const pageDesc = description || t.meta.homeDesc;
+const canonicalPath = currentPath ? `/${lang}/${currentPath}/` : lang === 'en' && Astro.url.pathname === '/' ? '/' : `/${lang}/`;
+const canonicalUrl = `https://pro.imagitech.online${canonicalPath}`;
 ---
 
 <!doctype html>
@@ -24,15 +31,17 @@ const pageDesc = description || t.meta.homeDesc;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
-    <meta name="description" content={pageDesc} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F6F4EF" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content="https://pro.imagitech.online/og-image.svg" />
   </head>
-  <body class="bg-[#09090B] text-[#F4F4F5] antialiased flex flex-col min-h-dvh">
+  <body class="bg-[#F6F4EF] text-[#111315] antialiased flex flex-col min-h-dvh">
     <Navbar lang={lang} currentPath={currentPath} />
     <main class="flex-1">
       <slot />

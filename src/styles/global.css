@@ -1,29 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #09090b;
-  --bg-surface: #111114;
-  --bg-terminal: #0d0e12;
-  --border-hairline: #222229;
-  --border-strong: #32323d;
-  --accent-emerald: #10b981;
-  --accent-cyan: #38bdf8;
-  --accent-amber: #f59e0b;
-  --text-primary: #f4f4f5;
-  --text-muted: #a1a1aa;
-  --text-dim: #71717a;
+  --bg-paper: #f6f4ef;
+  --bg-card: #ffffff;
+  --bg-subtle: #edeae2;
+  --bg-terminal: #14171a;
+  --border-rule: #d6d3c9;
+  --border-strong: #b8b4a6;
+  --ink-primary: #111315;
+  --ink-muted: #52525b;
+  --ink-dim: #71717a;
+  --accent-signal: #d94e28;
+  --accent-signal-hover: #b93c1a;
+  --accent-cobalt: #1d4ed8;
+  --accent-ok: #15803d;
 
-  /* 3-step body scale */
-  --text-h2: clamp(1.625rem, 2.4vw, 2.25rem);
+  --text-h2: clamp(1.5rem, 2.2vw, 2.125rem);
   --text-body: 1rem;
   --text-sm: 0.875rem;
 }
 
 @layer base {
   html {
-    background-color: var(--bg-canvas);
-    color: var(--text-primary);
-    font-family: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    font-family: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
   }
@@ -32,14 +33,23 @@
     margin: 0;
     min-height: 100dvh;
     overflow-x: hidden;
-    background-color: var(--bg-canvas);
-    color: var(--text-primary);
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
     font-size: var(--text-body);
     line-height: 1.65;
   }
 
   code, pre, .font-mono {
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--accent-signal);
+    outline-offset: 2px;
   }
 }
 
@@ -48,7 +58,7 @@
   line-height: 1.15;
   letter-spacing: -0.025em;
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--ink-primary);
 }
 
 .t-body {
@@ -61,39 +71,40 @@
   line-height: 1.5;
 }
 
-.hairline-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+.paper-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-rule);
+  transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hairline-card:hover {
+.paper-card:hover {
   border-color: var(--border-strong);
 }
 
-.btn-primary {
-  background-color: var(--accent-emerald);
-  color: #052e16;
+.btn-signal {
+  background-color: var(--accent-signal);
+  color: #ffffff;
   font-weight: 600;
-  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.btn-primary:hover {
-  background-color: #34d399;
+.btn-signal:hover {
+  background-color: var(--accent-signal-hover);
 }
 
-.btn-primary:active {
+.btn-signal:active {
   transform: translateY(1px);
 }
 
 .nav-link {
-  color: var(--text-muted);
-  transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--ink-muted);
+  transition: color 140ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-link:hover,
 .nav-link[aria-current="page"] {
-  color: var(--text-primary);
+  color: var(--ink-primary);
+  font-weight: 600;
 }
 
 .tabular-nums {
