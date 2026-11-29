@@ -21,9 +21,9 @@ const isDocs = currentPath === 'docs' || currentPath.startsWith('docs/');
   <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
     <a
       href={lang === 'en' ? '/' : `${base}/`}
-      class="flex items-center gap-2.5 text-[18px] font-bold tracking-tight text-[#111315] whitespace-nowrap"
+      class="flex items-center gap-2.5 text-[18px] font-bold tracking-tight text-[var(--ink-primary)] whitespace-nowrap"
     >
-      <svg class="w-6 h-6 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <svg class="w-6 h-6 shrink-0 rounded-[7px] border border-[var(--border-rule)]" viewBox="0 0 32 32" fill="none" aria-hidden="true">
         <rect width="32" height="32" rx="7" fill="#111315" />
         <path d="M8 9.5L13.5 16L8 22.5" stroke="#F6F4EF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
         <path d="M18.5 9.5L24 16L18.5 22.5" stroke="#D94E28" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -50,26 +50,42 @@ const isDocs = currentPath === 'docs' || currentPath.startsWith('docs/');
       </a>
     </nav>
 
-    <div class="hidden md:flex items-center gap-3">
+    <div class="hidden md:flex items-center gap-2.5">
+      <button
+        type="button"
+        aria-label="Toggle dark mode"
+        class="theme-toggle-btn p-2 rounded-lg border border-[var(--border-rule)] bg-[var(--bg-card)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)] cursor-pointer transition-[border-color,color] duration-150"
+      >
+        <svg class="w-4 h-4 theme-icon-moon block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+        </svg>
+        <svg class="w-4 h-4 theme-icon-sun hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+        </svg>
+      </button>
+
       <div class="relative lang-dropdown">
         <button
           type="button"
           aria-haspopup="true"
           aria-expanded="false"
-          class="lang-dd-btn inline-flex items-center gap-1.5 bg-[#FFFFFF] text-[#111315] text-[13px] px-3 py-1.5 rounded-lg border border-[#D6D3C9] hover:border-[#B8B4A6] cursor-pointer transition-[border-color] duration-150 whitespace-nowrap"
+          class="lang-dd-btn inline-flex items-center gap-1.5 bg-[var(--bg-card)] text-[var(--ink-primary)] text-[13px] px-3 py-1.5 rounded-lg border border-[var(--border-rule)] hover:border-[var(--border-strong)] cursor-pointer transition-[border-color] duration-150 whitespace-nowrap"
         >
           <span>{LOCALE_NAMES[lang]}</span>
-          <svg class="w-3.5 h-3.5 text-[#52525B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg class="w-3.5 h-3.5 text-[var(--ink-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
           </svg>
         </button>
 
-        <div class="lang-dd-menu hidden absolute right-0 mt-2 w-36 rounded-xl border border-[#D6D3C9] bg-[#FFFFFF] shadow-lg py-1 z-50">
+        <div class="lang-dd-menu hidden absolute right-0 mt-2 w-36 rounded-xl border border-[var(--border-rule)] bg-[var(--bg-card)] shadow-lg py-1 z-50">
           {LOCALES.map((loc) => (
             <a
               href={`/${loc}${subPath}/`}
               class={`flex items-center justify-between px-3.5 py-2 text-[13px] transition-colors duration-150 ${
-                loc === lang ? 'text-[#D94E28] font-semibold bg-[#F6F4EF]' : 'text-[#52525B] hover:text-[#111315] hover:bg-[#F6F4EF]/60'
+                loc === lang
+                  ? 'text-[var(--accent-signal)] font-semibold bg-[var(--bg-paper)]'
+                  : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]'
               }`}
             >
               <span>{LOCALE_NAMES[loc]}</span>
@@ -88,6 +104,20 @@ const isDocs = currentPath === 'docs' || currentPath.startsWith('docs/');
     </div>
 
     <div class="flex md:hidden items-center gap-2">
+      <button
+        type="button"
+        aria-label="Toggle dark mode"
+        class="theme-toggle-btn p-2 rounded-lg border border-[var(--border-rule)] bg-[var(--bg-card)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer"
+      >
+        <svg class="w-4 h-4 theme-icon-moon block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+        </svg>
+        <svg class="w-4 h-4 theme-icon-sun hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+        </svg>
+      </button>
+
       <a
         href={`${base}/portal/`}
         class="btn-signal px-3 py-1.5 rounded-lg text-[13px] whitespace-nowrap"
@@ -100,7 +130,7 @@ const isDocs = currentPath === 'docs' || currentPath.startsWith('docs/');
         aria-label="Toggle navigation menu"
         aria-expanded="false"
         aria-controls="mobile-menu"
-        class="p-2 rounded-lg border border-[#D6D3C9] bg-[#FFFFFF] text-[#111315] cursor-pointer"
+        class="p-2 rounded-lg border border-[var(--border-rule)] bg-[var(--bg-card)] text-[var(--ink-primary)] cursor-pointer"
       >
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
@@ -111,39 +141,39 @@ const isDocs = currentPath === 'docs' || currentPath.startsWith('docs/');
 
   <div
     id="mobile-menu"
-    class="hidden md:hidden bg-[#F6F4EF] border-b border-[#D6D3C9] px-4 py-4 space-y-3"
+    class="hidden md:hidden bg-[var(--bg-paper)] border-b border-[var(--border-rule)] px-4 py-4 space-y-3"
   >
     <div class="flex flex-col space-y-1 text-[15px] font-medium">
-      <a href={`${base}/quickstart/`} class="py-2 text-[#111315] border-b border-[#D6D3C9]/70">{t.nav.quickstart}</a>
-      <a href={`${base}/docs/`} class="py-2 text-[#111315] border-b border-[#D6D3C9]/70">{t.nav.docs}</a>
-      <a href={`${base}/protocols/`} class="py-2 text-[#111315] border-b border-[#D6D3C9]/70">{t.nav.protocols}</a>
-      <a href={`${base}/pricing/`} class="py-2 text-[#111315] border-b border-[#D6D3C9]/70">{t.nav.pricing}</a>
-      <a href={`${base}/changelog/`} class="py-2 text-[#111315] border-b border-[#D6D3C9]/70">{t.nav.changelog}</a>
-      <a href={`${base}/status/`} class="py-2 text-[#111315] border-b border-[#D6D3C9]/70">{t.nav.status}</a>
-      <a href={`${base}/about/`} class="py-2 text-[#111315]">{t.nav.about}</a>
+      <a href={`${base}/quickstart/`} class="py-2 text-[var(--ink-primary)] border-b border-[var(--border-rule)]">{t.nav.quickstart}</a>
+      <a href={`${base}/docs/`} class="py-2 text-[var(--ink-primary)] border-b border-[var(--border-rule)]">{t.nav.docs}</a>
+      <a href={`${base}/protocols/`} class="py-2 text-[var(--ink-primary)] border-b border-[var(--border-rule)]">{t.nav.protocols}</a>
+      <a href={`${base}/pricing/`} class="py-2 text-[var(--ink-primary)] border-b border-[var(--border-rule)]">{t.nav.pricing}</a>
+      <a href={`${base}/changelog/`} class="py-2 text-[var(--ink-primary)] border-b border-[var(--border-rule)]">{t.nav.changelog}</a>
+      <a href={`${base}/status/`} class="py-2 text-[var(--ink-primary)] border-b border-[var(--border-rule)]">{t.nav.status}</a>
+      <a href={`${base}/about/`} class="py-2 text-[var(--ink-primary)]">{t.nav.about}</a>
     </div>
 
     <div class="pt-2 flex items-center justify-between gap-3">
-      <span class="text-[13px] text-[#52525B]">{t.nav.language}</span>
+      <span class="text-[13px] text-[var(--ink-muted)]">{t.nav.language}</span>
       <div class="relative lang-dropdown">
         <button
           type="button"
           aria-haspopup="true"
           aria-expanded="false"
-          class="lang-dd-btn inline-flex items-center gap-1.5 bg-[#FFFFFF] text-[#111315] text-[13px] px-3 py-1.5 rounded-lg border border-[#D6D3C9] cursor-pointer whitespace-nowrap"
+          class="lang-dd-btn inline-flex items-center gap-1.5 bg-[var(--bg-card)] text-[var(--ink-primary)] text-[13px] px-3 py-1.5 rounded-lg border border-[var(--border-rule)] cursor-pointer whitespace-nowrap"
         >
           <span>{LOCALE_NAMES[lang]}</span>
-          <svg class="w-3.5 h-3.5 text-[#52525B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg class="w-3.5 h-3.5 text-[var(--ink-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
           </svg>
         </button>
 
-        <div class="lang-dd-menu hidden absolute right-0 mt-2 w-36 rounded-xl border border-[#D6D3C9] bg-[#FFFFFF] shadow-lg py-1 z-50">
+        <div class="lang-dd-menu hidden absolute right-0 mt-2 w-36 rounded-xl border border-[var(--border-rule)] bg-[var(--bg-card)] shadow-lg py-1 z-50">
           {LOCALES.map((loc) => (
             <a
               href={`/${loc}${subPath}/`}
               class={`flex items-center justify-between px-3.5 py-2 text-[13px] ${
-                loc === lang ? 'text-[#D94E28] font-semibold bg-[#F6F4EF]' : 'text-[#52525B] hover:text-[#111315]'
+                loc === lang ? 'text-[var(--accent-signal)] font-semibold bg-[var(--bg-paper)]' : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
               }`}
             >
               <span>{LOCALE_NAMES[loc]}</span>
@@ -161,15 +191,38 @@ const isDocs = currentPath === 'docs' || currentPath.startsWith('docs/');
   const onScroll = () => {
     if (!header) return;
     if (window.scrollY > 10) {
-      header.classList.add('bg-[#F6F4EF]/95', 'backdrop-blur-md', 'border-[#D6D3C9]');
+      header.classList.add('site-header-scrolled');
       header.classList.remove('border-transparent');
     } else {
-      header.classList.remove('bg-[#F6F4EF]/95', 'backdrop-blur-md', 'border-[#D6D3C9]');
+      header.classList.remove('site-header-scrolled');
       header.classList.add('border-transparent');
     }
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  function syncThemeUI() {
+    const isDark = document.documentElement.classList.contains('dark');
+    document.querySelectorAll('.theme-toggle-btn').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(isDark));
+      btn.querySelector('.theme-icon-moon')?.classList.toggle('hidden', isDark);
+      btn.querySelector('.theme-icon-sun')?.classList.toggle('hidden', !isDark);
+    });
+    const meta = document.getElementById('meta-theme-color');
+    if (meta) meta.setAttribute('content', isDark ? '#0E1522' : '#F6F4EF');
+  }
+  syncThemeUI();
+
+  document.querySelectorAll('.theme-toggle-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextDark = !document.documentElement.classList.contains('dark');
+      document.documentElement.classList.toggle('dark', nextDark);
+      try {
+        localStorage.setItem('imagitech-theme', nextDark ? 'dark' : 'light');
+      } catch {}
+      syncThemeUI();
+    });
+  });
 
   const mobileBtn = document.getElementById('mobile-menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');

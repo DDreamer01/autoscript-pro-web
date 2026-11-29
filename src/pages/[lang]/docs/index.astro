@@ -12,21 +12,21 @@ const docsBase = `/${lang}/docs`;
 ---
 
 <DocsShell lang={lang} activeSection="overview" pageTitle={t.docs.overviewTitle} description={t.meta.docsDesc}>
-  <p class="t-body text-[#52525B] max-w-2xl">{t.docs.overviewSub}</p>
+  <p class="t-body text-[var(--ink-muted)] max-w-2xl">{t.docs.overviewSub}</p>
 
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
     {t.docs.navCards.map((card) => (
       <a
         href={`${docsBase}/${card.slug}/`}
-        class="doc-section-btn paper-card rounded-xl p-6 flex flex-col justify-between group hover:border-[#111315] transition-[border-color] duration-150"
+        class="doc-section-btn paper-card rounded-xl p-6 flex flex-col justify-between group hover:border-[var(--border-strong)] transition-[border-color] duration-150"
       >
         <div>
-          <h2 class="text-[19px] font-bold text-[#111315] group-hover:text-[#D94E28] transition-colors duration-150">
+          <h2 class="text-[19px] font-bold text-[var(--ink-primary)] group-hover:text-[var(--accent-signal)] transition-colors duration-150">
             {card.title}
           </h2>
-          <p class="mt-2.5 t-sm text-[#52525B]">{card.desc}</p>
+          <p class="mt-2.5 t-sm text-[var(--ink-muted)]">{card.desc}</p>
         </div>
-        <span class="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#1D4ED8]">
+        <span class="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[var(--accent-cobalt)]">
           Open -&gt;
         </span>
       </a>
@@ -34,8 +34,8 @@ const docsBase = `/${lang}/docs`;
   </div>
 
   <section class="paper-card rounded-xl p-6 space-y-3">
-    <h2 class="text-[18px] font-bold text-[#111315]">{t.docs.guidesContent.deployTitle}</h2>
-    <div class="flex items-center justify-between gap-3 rounded-lg bg-[#14171A] border border-[#2D3239] px-4 py-3">
+    <h2 class="text-[18px] font-bold text-[var(--ink-primary)]">{t.docs.guidesContent.deployTitle}</h2>
+    <div class="flex items-center justify-between gap-3 rounded-lg bg-[var(--bg-terminal)] border border-[var(--border-terminal)] px-4 py-3">
       <code class="no-scrollbar font-mono text-[13px] sm:text-[14px] text-[#7DD3FC] overflow-x-auto whitespace-nowrap">
         bash &lt;(curl -sL https://vpn.imagitech.online/install.sh)
       </code>
@@ -44,7 +44,7 @@ const docsBase = `/${lang}/docs`;
         data-copy="bash <(curl -sL https://vpn.imagitech.online/install.sh)"
         data-copy-label={t.docs.copyCmd}
         data-copied-label={t.docs.copiedCmd}
-        class="docs-copy-btn shrink-0 px-3 py-1.5 rounded-md bg-[#1D2227] border border-[#3B424B] text-[13px] font-medium text-[#F6F4EF] hover:border-[#D94E28] cursor-pointer transition-[border-color] duration-150"
+        class="docs-copy-btn shrink-0 px-3 py-1.5 rounded-md bg-[var(--bg-terminal-btn)] border border-[#3B424B] text-[13px] font-medium text-[#F6F4EF] hover:border-[var(--accent-signal)] cursor-pointer transition-[border-color] duration-150"
       >
         {t.docs.copyCmd}
       </button>

@@ -13,17 +13,17 @@ const base = `/${lang}`;
 ---
 
 <Layout lang={lang} description={t.meta.homeDesc} currentPath="">
-  <section class="pt-24 sm:pt-28 pb-14 sm:pb-20 px-4 sm:px-6 border-b border-[#D6D3C9]">
+  <section class="pt-24 sm:pt-28 pb-14 sm:pb-20 px-4 sm:px-6 border-b border-[var(--border-rule)]">
     <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       <div class="lg:col-span-7">
         <h1
-          class="font-bold tracking-tight text-[#111315]"
+          class="font-bold tracking-tight text-[var(--ink-primary)]"
           style="font-size: clamp(2.1rem, 4.4vw, 3.35rem); line-height: 1.06;"
         >
           {t.home.heroTitle}
         </h1>
 
-        <p class="mt-5 text-[16px] sm:text-[17px] text-[#52525B] leading-relaxed max-w-2xl">
+        <p class="mt-5 text-[16px] sm:text-[17px] text-[var(--ink-muted)] leading-relaxed max-w-2xl">
           {t.home.heroSub}
         </p>
 
@@ -36,13 +36,13 @@ const base = `/${lang}`;
           </a>
           <a
             href={`${base}/quickstart/`}
-            class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg border border-[#D6D3C9] bg-white text-[14px] font-medium text-[#111315] hover:border-[#111315] transition-[border-color] duration-150"
+            class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg border border-[var(--border-rule)] bg-[var(--bg-card)] text-[14px] font-medium text-[var(--ink-primary)] hover:border-[var(--border-strong)] transition-[border-color] duration-150"
           >
             {t.nav.quickstart}
           </a>
         </div>
 
-        <div class="mt-6 rounded-xl border border-[#2D3239] bg-[#14171A] px-4 py-3 flex items-center justify-between gap-3">
+        <div class="mt-6 rounded-xl border border-[var(--border-terminal)] bg-[var(--bg-terminal)] px-4 py-3 flex items-center justify-between gap-3">
           <code class="no-scrollbar font-mono text-[13px] sm:text-[14px] text-[#7DD3FC] overflow-x-auto whitespace-nowrap">
             bash &lt;(curl -sL https://vpn.imagitech.online/install.sh)
           </code>
@@ -51,14 +51,14 @@ const base = `/${lang}`;
             type="button"
             data-copy-label={t.home.copyCmd}
             data-copied-label={t.home.copiedCmd}
-            class="shrink-0 px-3 py-1.5 rounded-md border border-[#3B424B] bg-[#1D2227] text-[13px] font-medium text-[#F6F4EF] hover:border-[#D94E28] cursor-pointer transition-[border-color] duration-150"
+            class="shrink-0 px-3 py-1.5 rounded-md border border-[#3B424B] bg-[var(--bg-terminal-btn)] text-[13px] font-medium text-[#F6F4EF] hover:border-[var(--accent-signal)] cursor-pointer transition-[border-color] duration-150"
           >
             {t.home.copyCmd}
           </button>
         </div>
         <span id="hero-copy-status" class="sr-only" aria-live="polite"></span>
 
-        <p class="mt-3 text-[13px] text-[#52525B]">
+        <p class="mt-3 text-[13px] text-[var(--ink-muted)]">
           {t.home.promoNote}
         </p>
       </div>
@@ -68,9 +68,9 @@ const base = `/${lang}`;
           <img
             src="/images/menu-dashboard.png"
             alt="Screenshot of the ImagiTech autoscript-pro live terminal menu running on Ubuntu 20.04 showing active SSH, Dropbear, WebSocket, Xray, and bandwidth telemetry"
-            class="w-full rounded-lg border border-[#D6D3C9] h-auto"
+            class="w-full rounded-lg border border-[var(--border-rule)] h-auto"
           />
-          <figcaption class="mt-3 px-1 text-[13px] text-[#52525B] leading-snug">
+          <figcaption class="mt-3 px-1 text-[13px] text-[var(--ink-muted)] leading-snug">
             {t.home.shotCaption}
           </figcaption>
         </figure>
@@ -78,13 +78,13 @@ const base = `/${lang}`;
     </div>
   </section>
 
-  <section class="py-14 sm:py-16 px-4 sm:px-6 border-b border-[#D6D3C9]">
+  <section class="py-14 sm:py-16 px-4 sm:px-6 border-b border-[var(--border-rule)]">
     <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <div class="lg:col-span-4">
         <h2 class="t-h2">{t.home.proofHeading}</h2>
-        <p class="mt-3 t-body text-[#52525B]">{t.home.proofSub}</p>
+        <p class="mt-3 t-body text-[var(--ink-muted)]">{t.home.proofSub}</p>
       </div>
-      <div class="lg:col-span-8 rounded-xl border border-[#2D3239] bg-[#14171A] p-4 sm:p-5 overflow-x-auto">
+      <div class="lg:col-span-8 rounded-xl border border-[var(--border-terminal)] bg-[var(--bg-terminal)] p-4 sm:p-5 overflow-x-auto">
         <pre class="font-mono text-[12px] sm:text-[13px] text-[#E6E4DD] leading-relaxed whitespace-pre">root@datalix-vm:~# bash &lt;(curl -sL https://vpn.imagitech.online/install.sh)
 [*] Detected OS: Ubuntu 20.04.3 LTS | Arch: amd64 | Interface: eth0
 [*] Checking server IP license...
@@ -103,16 +103,16 @@ const base = `/${lang}`;
     </div>
   </section>
 
-  <section class="py-14 sm:py-16 px-4 sm:px-6 border-b border-[#D6D3C9]">
+  <section class="py-14 sm:py-16 px-4 sm:px-6 border-b border-[var(--border-rule)]">
     <div class="max-w-6xl mx-auto">
       <h2 class="t-h2 mb-8">{t.home.limitsHeading}</h2>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="paper-card rounded-xl p-6">
-          <h3 class="text-[17px] font-bold text-[#111315]">{t.home.touchesTitle}</h3>
-          <ul class="mt-4 space-y-2.5 text-[14.5px] text-[#52525B]">
+          <h3 class="text-[17px] font-bold text-[var(--ink-primary)]">{t.home.touchesTitle}</h3>
+          <ul class="mt-4 space-y-2.5 text-[14.5px] text-[var(--ink-muted)]">
             {t.home.touchesList.map((item) => (
               <li class="flex items-start gap-2.5">
-                <span class="font-mono text-[#111315] mt-0.5">+</span>
+                <span class="font-mono text-[var(--ink-primary)] mt-0.5">+</span>
                 <span>{item}</span>
               </li>
             ))}
@@ -120,11 +120,11 @@ const base = `/${lang}`;
         </div>
 
         <div class="paper-card rounded-xl p-6">
-          <h3 class="text-[17px] font-bold text-[#111315]">{t.home.notForTitle}</h3>
-          <ul class="mt-4 space-y-2.5 text-[14.5px] text-[#52525B]">
+          <h3 class="text-[17px] font-bold text-[var(--ink-primary)]">{t.home.notForTitle}</h3>
+          <ul class="mt-4 space-y-2.5 text-[14.5px] text-[var(--ink-muted)]">
             {t.home.notForList.map((item) => (
               <li class="flex items-start gap-2.5">
-                <span class="font-mono text-[#D94E28] mt-0.5">-</span>
+                <span class="font-mono text-[var(--accent-signal)] mt-0.5">-</span>
                 <span>{item}</span>
               </li>
             ))}
@@ -134,11 +134,11 @@ const base = `/${lang}`;
     </div>
   </section>
 
-  <section class="py-14 sm:py-16 px-4 sm:px-6 border-b border-[#D6D3C9]">
+  <section class="py-14 sm:py-16 px-4 sm:px-6 border-b border-[var(--border-rule)]">
     <div class="max-w-6xl mx-auto">
       <div class="max-w-2xl mb-6">
         <h2 class="t-h2">{t.home.refHeading}</h2>
-        <p class="mt-2 t-body text-[#52525B]">{t.home.refSub}</p>
+        <p class="mt-2 t-body text-[var(--ink-muted)]">{t.home.refSub}</p>
       </div>
       <TerminalHud lang={lang} />
     </div>
@@ -149,11 +149,11 @@ const base = `/${lang}`;
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
           <h2 class="t-h2">{t.home.pricingHeading}</h2>
-          <p class="mt-2 t-body text-[#52525B] max-w-2xl">{t.home.pricingSub}</p>
+          <p class="mt-2 t-body text-[var(--ink-muted)] max-w-2xl">{t.home.pricingSub}</p>
         </div>
         <a
           href={`${base}/pricing/`}
-          class="text-[14px] font-semibold text-[#1D4ED8] hover:underline whitespace-nowrap"
+          class="text-[14px] font-semibold text-[var(--accent-cobalt)] hover:underline whitespace-nowrap"
         >
           {t.home.pricingLink} -&gt;
         </a>
@@ -163,11 +163,11 @@ const base = `/${lang}`;
         {t.home.plans.map((plan) => (
           <div class="paper-card rounded-xl p-6 flex flex-col justify-between">
             <div>
-              <h3 class="text-[16px] font-bold text-[#111315]">{plan.name}</h3>
-              <p class="mt-3 text-[22px] font-bold text-[#111315] tabular-nums">{plan.price}</p>
-              <p class="mt-1 font-mono text-[12.5px] text-[#52525B]">{plan.meta}</p>
+              <h3 class="text-[16px] font-bold text-[var(--ink-primary)]">{plan.name}</h3>
+              <p class="mt-3 text-[22px] font-bold text-[var(--ink-primary)] tabular-nums">{plan.price}</p>
+              <p class="mt-1 font-mono text-[12.5px] text-[var(--ink-muted)]">{plan.meta}</p>
             </div>
-            <p class="mt-4 pt-4 border-t border-[#D6D3C9] text-[14px] text-[#52525B]">{plan.note}</p>
+            <p class="mt-4 pt-4 border-t border-[var(--border-rule)] text-[14px] text-[var(--ink-muted)]">{plan.note}</p>
           </div>
         ))}
       </div>

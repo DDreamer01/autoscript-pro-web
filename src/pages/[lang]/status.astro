@@ -12,30 +12,30 @@ const t = translations[lang];
 
 <Layout lang={lang} title={t.status.title} description={t.meta.statusDesc} currentPath="status">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-24 pb-20 space-y-12">
-    <header class="border-b border-[#D6D3C9] pb-6">
-      <h1 class="text-[28px] sm:text-[36px] font-bold tracking-tight text-[#111315]">
+    <header class="border-b border-[var(--border-rule)] pb-6">
+      <h1 class="text-[28px] sm:text-[36px] font-bold tracking-tight text-[var(--ink-primary)]">
         {t.status.title}
       </h1>
-      <p class="mt-2 t-body text-[#52525B]">{t.status.sub}</p>
+      <p class="mt-2 t-body text-[var(--ink-muted)]">{t.status.sub}</p>
     </header>
 
-    <section class="paper-card divide-y divide-[#D6D3C9] rounded-xl">
+    <section class="paper-card divide-y divide-[var(--border-rule)] rounded-xl">
       <div class="p-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-[16px] font-bold text-[#111315]">Portal &amp; Pricing Config API</h2>
-          <p class="font-mono text-[12.5px] text-[#52525B]">/api/v1/portal/config</p>
+          <h2 class="text-[16px] font-bold text-[var(--ink-primary)]">Portal &amp; Pricing Config API</h2>
+          <p class="font-mono text-[12.5px] text-[var(--ink-muted)]">/api/v1/portal/config</p>
         </div>
-        <span id="check-config" class="font-mono text-[13px] px-2.5 py-1 rounded bg-[#EFECE4] border border-[#D6D3C9] text-[#52525B]">
+        <span id="check-config" class="font-mono text-[13px] px-2.5 py-1 rounded bg-[var(--bg-subtle)] border border-[var(--border-rule)] text-[var(--ink-muted)]">
           Checking...
         </span>
       </div>
 
       <div class="p-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-[16px] font-bold text-[#111315]">License Edge Lookup (KV + D1)</h2>
-          <p class="font-mono text-[12.5px] text-[#52525B]">/api/v1/portal/lookup</p>
+          <h2 class="text-[16px] font-bold text-[var(--ink-primary)]">License Edge Lookup (KV + D1)</h2>
+          <p class="font-mono text-[12.5px] text-[var(--ink-muted)]">/api/v1/portal/lookup</p>
         </div>
-        <span id="check-verify" class="font-mono text-[13px] px-2.5 py-1 rounded bg-[#EFECE4] border border-[#D6D3C9] text-[#52525B]">
+        <span id="check-verify" class="font-mono text-[13px] px-2.5 py-1 rounded bg-[var(--bg-subtle)] border border-[var(--border-rule)] text-[var(--ink-muted)]">
           Checking...
         </span>
       </div>
@@ -43,14 +43,14 @@ const t = translations[lang];
 
     <section class="space-y-4">
       <h2 class="t-h2">{t.status.incidentsTitle}</h2>
-      <div class="paper-card divide-y divide-[#D6D3C9] rounded-xl">
+      <div class="paper-card divide-y divide-[var(--border-rule)] rounded-xl">
         {t.status.incidents.map((inc) => (
           <article class="p-5 sm:p-6 space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-[16px] font-bold text-[#111315]">{inc.title}</h3>
-              <time class="font-mono text-[13px] text-[#52525B] tabular-nums">{inc.date}</time>
+              <h3 class="text-[16px] font-bold text-[var(--ink-primary)]">{inc.title}</h3>
+              <time class="font-mono text-[13px] text-[var(--ink-muted)] tabular-nums">{inc.date}</time>
             </div>
-            <p class="t-body text-[#52525B]">{inc.detail}</p>
+            <p class="t-body text-[var(--ink-muted)]">{inc.detail}</p>
           </article>
         ))}
       </div>
@@ -73,14 +73,14 @@ const t = translations[lang];
       const ms = Math.round(performance.now() - start);
       if (res.ok) {
         el.textContent = `OPERATIONAL (${ms} ms)`;
-        el.className = 'font-mono text-[13px] px-2.5 py-1 rounded bg-[#ECFDF5] border border-[#86EFAC] text-[#15803D] font-semibold';
+        el.className = 'font-mono text-[13px] px-2.5 py-1 rounded bg-[var(--badge-ok-bg)] border border-[var(--badge-ok-border)] text-[var(--accent-ok)] font-semibold';
       } else {
         el.textContent = `DEGRADED (${res.status})`;
-        el.className = 'font-mono text-[13px] px-2.5 py-1 rounded bg-[#FEF2F2] border border-[#FCA5A5] text-[#991B1B] font-semibold';
+        el.className = 'font-mono text-[13px] px-2.5 py-1 rounded bg-[var(--badge-err-bg)] border border-[var(--badge-err-border)] text-[var(--badge-err-text)] font-semibold';
       }
     } catch {
       el.textContent = 'UNREACHABLE';
-      el.className = 'font-mono text-[13px] px-2.5 py-1 rounded bg-[#FEF2F2] border border-[#FCA5A5] text-[#991B1B] font-semibold';
+      el.className = 'font-mono text-[13px] px-2.5 py-1 rounded bg-[var(--badge-err-bg)] border border-[var(--badge-err-border)] text-[var(--badge-err-text)] font-semibold';
     }
   }
 

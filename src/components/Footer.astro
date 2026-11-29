@@ -11,20 +11,20 @@ const t = translations[lang];
 const base = `/${lang}`;
 ---
 
-<footer class="border-t border-[#D6D3C9] bg-[#F6F4EF]">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-[14px] text-[#52525B]">
+<footer class="border-t border-[var(--border-rule)] bg-[var(--bg-paper)]">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-[14px] text-[var(--ink-muted)]">
     <div>
-      <p class="font-semibold text-[#111315]">{t.footer.rights}</p>
-      <p class="mt-1 text-[#71717A]">{t.footer.maintainer}</p>
+      <p class="font-semibold text-[var(--ink-primary)]">{t.footer.rights}</p>
+      <p class="mt-1 text-[var(--ink-dim)]">{t.footer.maintainer}</p>
     </div>
 
     <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-      <a href={`${base}/changelog/`} class="hover:text-[#111315] transition-colors duration-150">{t.nav.changelog}</a>
-      <a href={`${base}/status/`} class="hover:text-[#111315] transition-colors duration-150">{t.nav.status}</a>
-      <a href={`${base}/pricing/`} class="hover:text-[#111315] transition-colors duration-150">{t.nav.pricing}</a>
-      <a href={`${base}/about/`} class="hover:text-[#111315] transition-colors duration-150">{t.nav.about}</a>
-      <a href="https://t.me/imagivpnbot" target="_blank" rel="noopener noreferrer" class="hover:text-[#1D4ED8] transition-colors duration-150">@imagivpnbot</a>
-      <a href="mailto:vpn@imagitech.online" class="text-[#D94E28] font-medium hover:underline">vpn@imagitech.online</a>
+      <a href={`${base}/changelog/`} class="hover:text-[var(--ink-primary)] transition-colors duration-150">{t.nav.changelog}</a>
+      <a href={`${base}/status/`} class="hover:text-[var(--ink-primary)] transition-colors duration-150">{t.nav.status}</a>
+      <a href={`${base}/pricing/`} class="hover:text-[var(--ink-primary)] transition-colors duration-150">{t.nav.pricing}</a>
+      <a href={`${base}/about/`} class="hover:text-[var(--ink-primary)] transition-colors duration-150">{t.nav.about}</a>
+      <a href="https://t.me/imagivpnbot" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-cobalt)] transition-colors duration-150">@imagivpnbot</a>
+      <a href="mailto:vpn@imagitech.online" class="text-[var(--accent-signal)] font-medium hover:underline">vpn@imagitech.online</a>
     </div>
   </div>
 </footer>

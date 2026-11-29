@@ -12,25 +12,25 @@ const t = translations[lang];
 
 <div class="w-full max-w-5xl">
   <div class="paper-card rounded-xl overflow-hidden text-left">
-    <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-[#D6D3C9] bg-[#EFECE4]">
+    <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-[var(--border-rule)] bg-[var(--bg-subtle)]">
       <div class="flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-[#D6D3C9]" aria-hidden="true"></span>
-        <span class="w-2.5 h-2.5 rounded-full bg-[#D6D3C9]" aria-hidden="true"></span>
-        <span class="w-2.5 h-2.5 rounded-full bg-[#D6D3C9]" aria-hidden="true"></span>
-        <span class="ml-2 font-mono text-[13px] text-[#52525B]">root@ubuntu20-vps:~</span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[var(--border-rule)]" aria-hidden="true"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[var(--border-rule)]" aria-hidden="true"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[var(--border-rule)]" aria-hidden="true"></span>
+        <span class="ml-2 font-mono text-[13px] text-[var(--ink-muted)]">root@ubuntu20-vps:~</span>
       </div>
 
       <div
         role="tablist"
         aria-label="Terminal views"
-        class="no-scrollbar inline-flex rounded-lg border border-[#D6D3C9] bg-[#F6F4EF] p-0.5 overflow-x-auto max-w-full"
+        class="no-scrollbar inline-flex rounded-lg border border-[var(--border-rule)] bg-[var(--bg-paper)] p-0.5 overflow-x-auto max-w-full"
       >
         <button
           type="button"
           role="tab"
           aria-selected="true"
           data-tab="install"
-          class="hud-tab px-3 py-1 rounded-md text-[13px] font-mono cursor-pointer transition-[background-color,color] duration-150 bg-[#111315] text-[#F6F4EF] whitespace-nowrap"
+          class="hud-tab tab-pill is-active px-3 py-1 rounded-md text-[13px] font-mono cursor-pointer transition-[background-color,color] duration-150 whitespace-nowrap"
         >
           install.sh
         </button>
@@ -39,7 +39,7 @@ const t = translations[lang];
           role="tab"
           aria-selected="false"
           data-tab="menu"
-          class="hud-tab px-3 py-1 rounded-md text-[13px] font-mono cursor-pointer transition-[background-color,color] duration-150 text-[#52525B] hover:text-[#111315] whitespace-nowrap"
+          class="hud-tab tab-pill px-3 py-1 rounded-md text-[13px] font-mono cursor-pointer transition-[background-color,color] duration-150 whitespace-nowrap"
         >
           menu
         </button>
@@ -48,7 +48,7 @@ const t = translations[lang];
           role="tab"
           aria-selected="false"
           data-tab="cli"
-          class="hud-tab px-3 py-1 rounded-md text-[13px] font-mono cursor-pointer transition-[background-color,color] duration-150 text-[#52525B] hover:text-[#111315] whitespace-nowrap"
+          class="hud-tab tab-pill px-3 py-1 rounded-md text-[13px] font-mono cursor-pointer transition-[background-color,color] duration-150 whitespace-nowrap"
         >
           user add
         </button>
@@ -57,14 +57,14 @@ const t = translations[lang];
           role="tab"
           aria-selected="false"
           data-tab="backup"
-          class="hud-tab px-3 py-1 rounded-md text-[13px] font-mono cursor-pointer transition-[background-color,color] duration-150 text-[#52525B] hover:text-[#111315] whitespace-nowrap"
+          class="hud-tab tab-pill px-3 py-1 rounded-md text-[13px] font-mono cursor-pointer transition-[background-color,color] duration-150 whitespace-nowrap"
         >
           backup
         </button>
       </div>
     </div>
 
-    <div class="bg-[#14171A] text-[#E6E4DD] p-4 sm:p-6 font-mono text-[12.5px] sm:text-[13.5px] leading-relaxed overflow-x-auto min-h-[290px]">
+    <div class="bg-[var(--bg-terminal)] text-[#E6E4DD] p-4 sm:p-6 font-mono text-[12.5px] sm:text-[13.5px] leading-relaxed overflow-x-auto min-h-[290px]">
       <div class="hud-panel" data-panel="install">
         <div class="text-[#9CA3AF] mb-2">$ bash &lt;(curl -sL https://vpn.imagitech.online/install.sh)</div>
         <div class="text-[#7DD3FC]">[*] Detected OS: Ubuntu 20.04.3 LTS | Arch: amd64 | Interface: eth0</div>
@@ -87,7 +87,7 @@ const t = translations[lang];
             src="/images/menu-dashboard.png"
             alt="Screenshot of the ImagiTech autoscript-pro live terminal menu running on Ubuntu 20.04 showing active SSH, Dropbear, WebSocket, Xray, and bandwidth telemetry"
             loading="lazy"
-            class="w-full max-w-md rounded-lg border border-[#2D3239] h-auto"
+            class="w-full max-w-md rounded-lg border border-[var(--border-terminal)] h-auto"
           />
         </div>
       </div>
@@ -125,13 +125,7 @@ const t = translations[lang];
       tabs.forEach((el) => {
         const isTarget = el === tab;
         el.setAttribute('aria-selected', String(isTarget));
-        if (isTarget) {
-          el.classList.add('bg-[#111315]', 'text-[#F6F4EF]');
-          el.classList.remove('text-[#52525B]');
-        } else {
-          el.classList.remove('bg-[#111315]', 'text-[#F6F4EF]');
-          el.classList.add('text-[#52525B]');
-        }
+        el.classList.toggle('is-active', isTarget);
       });
 
       panels.forEach((panel) => {

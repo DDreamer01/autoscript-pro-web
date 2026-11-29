@@ -12,23 +12,23 @@ const t = translations[lang];
 
 <Layout lang={lang} title={t.about.title} description={t.meta.aboutDesc} currentPath="about">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-24 pb-20 space-y-12">
-    <header class="border-b border-[#D6D3C9] pb-6">
-      <h1 class="text-[28px] sm:text-[36px] font-bold tracking-tight text-[#111315]">
+    <header class="border-b border-[var(--border-rule)] pb-6">
+      <h1 class="text-[28px] sm:text-[36px] font-bold tracking-tight text-[var(--ink-primary)]">
         {t.about.title}
       </h1>
-      <p class="mt-2 t-body text-[#52525B]">{t.about.sub}</p>
+      <p class="mt-2 t-body text-[var(--ink-muted)]">{t.about.sub}</p>
     </header>
 
     <section class="paper-card rounded-xl p-6 sm:p-8 space-y-3">
       <h2 class="t-h2">{t.about.maintainerTitle}</h2>
-      <p class="t-body text-[#52525B]">{t.about.maintainerBody}</p>
+      <p class="t-body text-[var(--ink-muted)]">{t.about.maintainerBody}</p>
     </section>
 
     <section class="space-y-4">
       <h2 class="t-h2">{t.about.termsTitle}</h2>
-      <div class="paper-card divide-y divide-[#D6D3C9] rounded-xl">
+      <div class="paper-card divide-y divide-[var(--border-rule)] rounded-xl">
         {t.about.termsList.map((term) => (
-          <div class="p-5 sm:p-6 t-body text-[#52525B]">{term}</div>
+          <div class="p-5 sm:p-6 t-body text-[var(--ink-muted)]">{term}</div>
         ))}
       </div>
     </section>

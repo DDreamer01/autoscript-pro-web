@@ -12,11 +12,11 @@ const t = translations[lang];
 
 <Layout lang={lang} title={t.protocols.title} description={t.meta.protocolsDesc} currentPath="protocols">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-20 space-y-14">
-    <header class="border-b border-[#D6D3C9] pb-6">
-      <h1 class="text-[28px] sm:text-[36px] font-bold tracking-tight text-[#111315]">
+    <header class="border-b border-[var(--border-rule)] pb-6">
+      <h1 class="text-[28px] sm:text-[36px] font-bold tracking-tight text-[var(--ink-primary)]">
         {t.protocols.title}
       </h1>
-      <p class="mt-2 t-body text-[#52525B]">{t.protocols.sub}</p>
+      <p class="mt-2 t-body text-[var(--ink-muted)]">{t.protocols.sub}</p>
     </header>
 
     <section class="space-y-4">
@@ -24,18 +24,18 @@ const t = translations[lang];
       <div class="paper-card rounded-xl overflow-x-auto">
         <table class="w-full text-left border-collapse min-w-[520px]">
           <thead>
-            <tr class="border-b border-[#D6D3C9] bg-[#EFECE4] text-[14px] text-[#111315]">
+            <tr class="border-b border-[var(--border-rule)] bg-[var(--bg-subtle)] text-[14px] text-[var(--ink-primary)]">
               <th class="p-4 font-semibold">Distribution</th>
               <th class="p-4 font-semibold">Status</th>
               <th class="p-4 font-semibold">Architecture notes</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-[#D6D3C9] text-[14px]">
+          <tbody class="divide-y divide-[var(--border-rule)] text-[14px]">
             {t.protocols.distros.map((d) => (
               <tr>
-                <td class="p-4 font-semibold text-[#111315] whitespace-nowrap">{d.os}</td>
-                <td class="p-4 font-mono text-[#15803D] font-medium whitespace-nowrap">{d.status}</td>
-                <td class="p-4 text-[#52525B]">{d.note}</td>
+                <td class="p-4 font-semibold text-[var(--ink-primary)] whitespace-nowrap">{d.os}</td>
+                <td class="p-4 font-mono text-[var(--accent-ok)] font-medium whitespace-nowrap">{d.status}</td>
+                <td class="p-4 text-[var(--ink-muted)]">{d.note}</td>
               </tr>
             ))}
           </tbody>
@@ -48,18 +48,18 @@ const t = translations[lang];
       <div class="paper-card rounded-xl overflow-x-auto">
         <table class="w-full text-left border-collapse min-w-[560px]">
           <thead>
-            <tr class="border-b border-[#D6D3C9] bg-[#EFECE4] text-[14px] text-[#111315]">
+            <tr class="border-b border-[var(--border-rule)] bg-[var(--bg-subtle)] text-[14px] text-[var(--ink-primary)]">
               <th class="p-4 font-semibold">Service</th>
               <th class="p-4 font-semibold">Port binding</th>
               <th class="p-4 font-semibold">Role</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-[#D6D3C9] text-[14px]">
+          <tbody class="divide-y divide-[var(--border-rule)] text-[14px]">
             {t.protocols.ports.map((p) => (
               <tr>
-                <td class="p-4 font-semibold text-[#111315] whitespace-nowrap">{p.service}</td>
-                <td class="p-4 font-mono text-[#1D4ED8] whitespace-nowrap tabular-nums">{p.ports}</td>
-                <td class="p-4 text-[#52525B]">{p.role}</td>
+                <td class="p-4 font-semibold text-[var(--ink-primary)] whitespace-nowrap">{p.service}</td>
+                <td class="p-4 font-mono text-[var(--accent-cobalt)] whitespace-nowrap tabular-nums">{p.ports}</td>
+                <td class="p-4 text-[var(--ink-muted)]">{p.role}</td>
               </tr>
             ))}
           </tbody>

@@ -25,12 +25,12 @@ const sections = [
 <Layout lang={lang} title={pageTitle} description={description || t.meta.docsDesc} currentPath={currentPath}>
   <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-20">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-      <aside class="hidden lg:block lg:col-span-3 lg:sticky lg:top-24 lg:self-start space-y-6 lg:border-r border-[#D6D3C9] lg:pr-6">
+      <aside class="hidden lg:block lg:col-span-3 lg:sticky lg:top-24 lg:self-start space-y-6 lg:border-r border-[var(--border-rule)] lg:pr-6">
         <div>
           <a
             href={`${docsBase}/`}
             class={`block py-1.5 text-[14px] font-bold transition-colors duration-150 ${
-              activeSection === 'overview' ? 'text-[#D94E28]' : 'text-[#111315] hover:text-[#D94E28]'
+              activeSection === 'overview' ? 'text-[var(--accent-signal)]' : 'text-[var(--ink-primary)] hover:text-[var(--accent-signal)]'
             }`}
           >
             {t.docs.sidebarOverview}
@@ -41,7 +41,7 @@ const sections = [
           <a
             href={`${docsBase}/learn/`}
             class={`block text-[14px] font-bold mb-2 transition-colors duration-150 ${
-              activeSection === 'learn' ? 'text-[#D94E28]' : 'text-[#111315] hover:text-[#D94E28]'
+              activeSection === 'learn' ? 'text-[var(--accent-signal)]' : 'text-[var(--ink-primary)] hover:text-[var(--accent-signal)]'
             }`}
           >
             {t.docs.sidebarLearn}
@@ -49,7 +49,7 @@ const sections = [
           <ul class="space-y-1.5 text-[14px]">
             {t.docs.learnItems.map((item) => (
               <li>
-                <a href={`${docsBase}/learn/#${item.id}`} class="doc-nav-link block py-1 text-[#52525B] hover:text-[#111315] transition-colors duration-150">
+                <a href={`${docsBase}/learn/#${item.id}`} class="doc-nav-link block py-1 text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors duration-150">
                   {item.label}
                 </a>
               </li>
@@ -61,7 +61,7 @@ const sections = [
           <a
             href={`${docsBase}/deployment/`}
             class={`block text-[14px] font-bold mb-2 transition-colors duration-150 ${
-              activeSection === 'deployment' ? 'text-[#D94E28]' : 'text-[#111315] hover:text-[#D94E28]'
+              activeSection === 'deployment' ? 'text-[var(--accent-signal)]' : 'text-[var(--ink-primary)] hover:text-[var(--accent-signal)]'
             }`}
           >
             {t.docs.sidebarGuides}
@@ -69,7 +69,7 @@ const sections = [
           <ul class="space-y-1.5 text-[14px]">
             {t.docs.guideItems.map((item) => (
               <li>
-                <a href={`${docsBase}/deployment/#${item.id}`} class="doc-nav-link block py-1 text-[#52525B] hover:text-[#111315] transition-colors duration-150">
+                <a href={`${docsBase}/deployment/#${item.id}`} class="doc-nav-link block py-1 text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors duration-150">
                   {item.label}
                 </a>
               </li>
@@ -81,7 +81,7 @@ const sections = [
           <a
             href={`${docsBase}/clients/`}
             class={`block text-[14px] font-bold mb-2 transition-colors duration-150 ${
-              activeSection === 'clients' ? 'text-[#D94E28]' : 'text-[#111315] hover:text-[#D94E28]'
+              activeSection === 'clients' ? 'text-[var(--accent-signal)]' : 'text-[var(--ink-primary)] hover:text-[var(--accent-signal)]'
             }`}
           >
             {t.docs.sidebarClients}
@@ -89,7 +89,7 @@ const sections = [
           <ul class="space-y-1.5 text-[14px]">
             {t.docs.clientItems.map((item) => (
               <li>
-                <a href={`${docsBase}/clients/#${item.id}`} class="doc-nav-link block py-1 text-[#52525B] hover:text-[#111315] transition-colors duration-150">
+                <a href={`${docsBase}/clients/#${item.id}`} class="doc-nav-link block py-1 text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors duration-150">
                   {item.label}
                 </a>
               </li>
@@ -99,8 +99,8 @@ const sections = [
       </aside>
 
       <article class="lg:col-span-9 space-y-10 min-w-0">
-        <header class="border-b border-[#D6D3C9] pb-6 space-y-5">
-          <h1 class="text-[28px] sm:text-[36px] font-bold tracking-tight text-[#111315]">
+        <header class="border-b border-[var(--border-rule)] pb-6 space-y-5">
+          <h1 class="text-[28px] sm:text-[36px] font-bold tracking-tight text-[var(--ink-primary)]">
             {pageTitle}
           </h1>
 
@@ -112,8 +112,8 @@ const sections = [
                   href={sec.href}
                   class={`doc-section-btn px-4 py-2 rounded-lg text-[14px] font-medium border transition-[background-color,border-color,color] duration-150 ${
                     isActive
-                      ? 'bg-[#D94E28] text-white border-[#D94E28] font-semibold'
-                      : 'bg-white text-[#111315] border-[#D6D3C9] hover:border-[#111315]'
+                      ? 'bg-[var(--accent-signal)] text-white border-[var(--accent-signal)] font-semibold'
+                      : 'bg-[var(--bg-card)] text-[var(--ink-primary)] border-[var(--border-rule)] hover:border-[var(--border-strong)]'
                   }`}
                 >
                   {sec.label}
@@ -127,11 +127,11 @@ const sections = [
 
         <span id="docs-copy-status" class="sr-only" aria-live="polite"></span>
 
-        <footer class="pt-6 border-t border-[#D6D3C9] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13px] text-[#52525B]">
+        <footer class="pt-6 border-t border-[var(--border-rule)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13px] text-[var(--ink-muted)]">
           <span>{t.docs.lastUpdated}</span>
           <span>
             {t.docs.feedbackText}{' '}
-            <a href="mailto:vpn@imagitech.online?subject=Docs%20feedback" class="text-[#1D4ED8] hover:underline font-medium">
+            <a href="mailto:vpn@imagitech.online?subject=Docs%20feedback" class="text-[var(--accent-cobalt)] hover:underline font-medium">
               {t.docs.feedbackAction} (vpn@imagitech.online)
             </a>
           </span>

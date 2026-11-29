@@ -3,21 +3,62 @@
 :root {
   --bg-paper: #f6f4ef;
   --bg-card: #ffffff;
-  --bg-subtle: #edeae2;
+  --bg-subtle: #efece4;
   --bg-terminal: #14171a;
+  --bg-terminal-btn: #1d2227;
+  --bg-header-blur: rgba(246, 244, 239, 0.94);
   --border-rule: #d6d3c9;
   --border-strong: #b8b4a6;
+  --border-terminal: #2d3239;
   --ink-primary: #111315;
   --ink-muted: #52525b;
   --ink-dim: #71717a;
+  --ink-inverse: #f6f4ef;
   --accent-signal: #d94e28;
   --accent-signal-hover: #b93c1a;
   --accent-cobalt: #1d4ed8;
   --accent-ok: #15803d;
+  --promo-bg: #efece4;
+  --promo-text: #7c2d12;
+  --promo-border: rgba(217, 78, 40, 0.35);
+  --badge-ok-bg: #ecfdf5;
+  --badge-ok-border: #86efac;
+  --badge-err-bg: #fef2f2;
+  --badge-err-border: #fca5a5;
+  --badge-err-text: #991b1b;
 
   --text-h2: clamp(1.5rem, 2.2vw, 2.125rem);
   --text-body: 1rem;
   --text-sm: 0.875rem;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-paper: #0e1522;
+  --bg-card: #151f31;
+  --bg-subtle: #1c283e;
+  --bg-terminal: #080d16;
+  --bg-terminal-btn: #151f31;
+  --bg-header-blur: rgba(14, 21, 34, 0.92);
+  --border-rule: #27354d;
+  --border-strong: #3b4f73;
+  --border-terminal: #27354d;
+  --ink-primary: #eef2f7;
+  --ink-muted: #a3b3c9;
+  --ink-dim: #7b8fa8;
+  --ink-inverse: #0e1522;
+  --accent-signal: #e85a32;
+  --accent-signal-hover: #f26f49;
+  --accent-cobalt: #60a5fa;
+  --accent-ok: #34d399;
+  --promo-bg: #1b2333;
+  --promo-text: #fdba74;
+  --promo-border: rgba(232, 90, 50, 0.45);
+  --badge-ok-bg: #064e3b;
+  --badge-ok-border: #059669;
+  --badge-err-bg: #450a0a;
+  --badge-err-border: #991b1b;
+  --badge-err-text: #fca5a5;
 }
 
 @layer base {
@@ -94,6 +135,25 @@
 
 .btn-signal:active {
   transform: translateY(1px);
+}
+
+.site-header-scrolled {
+  background-color: var(--bg-header-blur);
+  backdrop-filter: blur(12px);
+  border-color: var(--border-rule) !important;
+}
+
+.tab-pill {
+  color: var(--ink-muted);
+}
+
+.tab-pill:hover {
+  color: var(--ink-primary);
+}
+
+.tab-pill.is-active {
+  background-color: var(--ink-primary);
+  color: var(--ink-inverse);
 }
 
 .nav-link {

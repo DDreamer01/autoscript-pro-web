@@ -13,11 +13,11 @@ const t = translations[lang];
 
 <Layout lang={lang} title={t.portal.title} description={t.meta.portalDesc} currentPath="portal">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-20 space-y-8">
-    <header class="border-b border-[#D6D3C9] pb-6">
-      <h1 class="text-[28px] sm:text-[36px] font-bold tracking-tight text-[#111315]">
+    <header class="border-b border-[var(--border-rule)] pb-6">
+      <h1 class="text-[28px] sm:text-[36px] font-bold tracking-tight text-[var(--ink-primary)]">
         {t.portal.title}
       </h1>
-      <p class="mt-2 t-body text-[#52525B]">{t.portal.sub}</p>
+      <p class="mt-2 t-body text-[var(--ink-muted)]">{t.portal.sub}</p>
     </header>
 
     <PortalApp lang={lang} />

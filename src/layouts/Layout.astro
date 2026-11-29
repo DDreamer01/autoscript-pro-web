@@ -32,7 +32,7 @@ const canonicalUrl = `https://pro.imagitech.online${canonicalPath}`;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#F6F4EF" />
+    <meta id="meta-theme-color" name="theme-color" content="#F6F4EF" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
@@ -40,8 +40,19 @@ const canonicalUrl = `https://pro.imagitech.online${canonicalPath}`;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content="https://pro.imagitech.online/og-image.svg" />
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('imagitech-theme');
+          var dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', dark);
+          var m = document.getElementById('meta-theme-color');
+          if (m) m.setAttribute('content', dark ? '#0E1522' : '#F6F4EF');
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#F6F4EF] text-[#111315] antialiased flex flex-col min-h-dvh">
+  <body class="bg-[var(--bg-paper)] text-[var(--ink-primary)] antialiased flex flex-col min-h-dvh">
     <Navbar lang={lang} currentPath={currentPath} />
     <main class="flex-1">
       <slot />
