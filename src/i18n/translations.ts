@@ -257,7 +257,9 @@ export const translations = {
     portal: {
       title: 'Licensing portal',
       sub: 'Sign up with email and a 6-digit code to manage your VPS licenses and auto-generated Host/NS domains.',
+      authSub: 'Manage your licensed VPS IPs, domain records, and IP swaps.',
       promoNotice: 'December 2026 access active: register and whitelist up to 2 public VPS IPs free until January 1.',
+      authPromoNotice: 'December 2026 access active: up to 2 public VPS IPs can be managed free until January 1.',
       tabs: {
         login: 'Sign in',
         signup: 'Create account',
@@ -565,7 +567,9 @@ export const translations = {
     portal: {
       title: '授权中心',
       sub: '使用邮箱和 6 位验证码创建账户，管理服务器 IP 与自动域名。',
+      authSub: '管理已授权的 VPS IP、Host/NS 域名以及自助更换 IP。',
       promoNotice: '2026 年 12 月免费开放中：1 月 1 日前可免费绑定最多 2 个公网 VPS IP。',
+      authPromoNotice: '2026 年 12 月免费开放中：当前可免费管理最多 2 个公网 VPS IP 至 1 月 1 日。',
       tabs: { login: '登录', signup: '注册账号', reset: '重置密码' },
       emailLabel: '邮箱地址',
       nicknameLabel: '昵称（例如 Xoxo）',
@@ -857,7 +861,9 @@ export const translations = {
     portal: {
       title: 'Личный кабинет',
       sub: 'Регистрация по email с 6-значным кодом для управления серверами и авто-доменами.',
+      authSub: 'Управление привязанными IP серверов, доменами Host/NS и заменой IP.',
       promoNotice: 'Декабрь 2026: до 1 января доступно до 2 бесплатных IPv4 на аккаунт.',
+      authPromoNotice: 'Декабрь 2026: до 1 января доступно управление до 2 бесплатных IPv4 на аккаунт.',
       tabs: { login: 'Вход', signup: 'Регистрация', reset: 'Сброс пароля' },
       emailLabel: 'Электронная почта',
       nicknameLabel: 'Никнейм (напр. Xoxo)',
