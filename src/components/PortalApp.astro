@@ -193,24 +193,31 @@ const t = translations[lang];
     el?.classList.add('hidden');
   }
 
+  const portalCopyStatus = document.getElementById('portal-copy-status');
+
   async function copyText(val: string): Promise<boolean> {
-    try {
-      await navigator.clipboard.writeText(val);
-      return true;
-    } catch {
-      const ta = document.createElement('textarea');
-      ta.value = val;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      let ok = false;
+    if (navigator.clipboard && document.hasFocus()) {
       try {
-        ok = document.execCommand('copy');
+        await Promise.race([
+          navigator.clipboard.writeText(val),
+          new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 150)),
+        ]);
+        return true;
       } catch {}
-      ta.remove();
-      return ok;
     }
+    const ta = document.createElement('textarea');
+    ta.value = val;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {}
+    ta.remove();
+    return ok;
   }
 
   async function apiFetch(path: string, opts: RequestInit = {}) {
@@ -531,7 +538,6 @@ const t = translations[lang];
     await loadSessionAndIps();
   });
 
-  const portalCopyStatus = document.getElementById('portal-copy-status');
   document.querySelectorAll('.copy-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const val = (btn as HTMLElement).dataset.copy || '';
