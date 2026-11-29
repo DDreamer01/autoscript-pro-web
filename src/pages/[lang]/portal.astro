@@ -1,0 +1,25 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PortalApp from '../../components/PortalApp.astro';
+import { LOCALES, translations, type Locale } from '../../i18n/translations';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const t = translations[lang];
+---
+
+<Layout lang={lang} title={t.portal.title} currentPath="portal">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-20 space-y-8">
+    <header class="border-b border-[#222229] pb-6">
+      <h1 class="text-[30px] sm:text-[38px] font-extrabold tracking-tight text-[#F4F4F5]">
+        {t.portal.title}
+      </h1>
+      <p class="mt-2 t-body text-[#A1A1AA]">{t.portal.sub}</p>
+    </header>
+
+    <PortalApp lang={lang} />
+  </div>
+</Layout>

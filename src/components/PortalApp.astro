@@ -1,0 +1,432 @@
+---
+import type { Locale } from '../i18n/translations';
+import { translations } from '../i18n/translations';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+---
+
+<div
+  id="portal-root"
+  data-lang={lang}
+  data-i18n={JSON.stringify(t.portal)}
+  class="space-y-8"
+>
+  <div id="promo-strip" class="rounded-xl border border-[#F59E0B]/40 bg-[#111114] px-5 py-4 text-[14px] text-[#FDE68A]">
+    {t.portal.promoNotice}
+  </div>
+
+  <!-- Auth Section -->
+  <section id="portal-auth" class="rounded-xl border border-[#222229] bg-[#111114] p-6 sm:p-8 max-w-xl">
+    <div role="tablist" class="inline-flex rounded-lg border border-[#222229] bg-[#09090B] p-1 mb-6 max-w-full overflow-x-auto">
+      <button type="button" data-auth-mode="login" class="auth-tab px-3.5 py-1.5 rounded-md text-[14px] font-medium bg-[#1F2937] text-[#F4F4F5] cursor-pointer">
+        {t.portal.tabs.login}
+      </button>
+      <button type="button" data-auth-mode="signup" class="auth-tab px-3.5 py-1.5 rounded-md text-[14px] font-medium text-[#A1A1AA] hover:text-[#F4F4F5] cursor-pointer">
+        {t.portal.tabs.signup}
+      </button>
+      <button type="button" data-auth-mode="reset" class="auth-tab px-3.5 py-1.5 rounded-md text-[14px] font-medium text-[#A1A1AA] hover:text-[#F4F4F5] cursor-pointer">
+        {t.portal.tabs.reset}
+      </button>
+    </div>
+
+    <div id="auth-alert" class="hidden mb-4 rounded-lg px-4 py-3 text-[14px]"></div>
+
+    <!-- Login Form -->
+    <form id="form-login" class="space-y-4">
+      <div>
+        <label for="login-email" class="block text-[14px] font-medium text-[#F4F4F5] mb-1.5">{t.portal.emailLabel}</label>
+        <input id="login-email" type="email" required autocomplete="email" class="w-full rounded-lg bg-[#09090B] border border-[#222229] px-3.5 py-2.5 text-[15px] text-[#F4F4F5] focus:outline-none focus:border-[#10B981]" placeholder="you@example.com" />
+      </div>
+      <div>
+        <label for="login-password" class="block text-[14px] font-medium text-[#F4F4F5] mb-1.5">{t.portal.passwordLabel}</label>
+        <input id="login-password" type="password" required autocomplete="current-password" class="w-full rounded-lg bg-[#09090B] border border-[#222229] px-3.5 py-2.5 text-[15px] text-[#F4F4F5] focus:outline-none focus:border-[#10B981]" />
+      </div>
+      <button type="submit" class="btn-primary px-5 py-2.5 rounded-lg text-[14px] cursor-pointer">
+        {t.portal.loginBtn}
+      </button>
+    </form>
+
+    <!-- Signup / Reset OTP Form -->
+    <form id="form-otp" class="hidden space-y-4">
+      <div>
+        <label for="otp-email" class="block text-[14px] font-medium text-[#F4F4F5] mb-1.5">{t.portal.emailLabel}</label>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="otp-email" type="email" required autocomplete="email" class="flex-1 rounded-lg bg-[#09090B] border border-[#222229] px-3.5 py-2.5 text-[15px] text-[#F4F4F5] focus:outline-none focus:border-[#10B981]" placeholder="you@example.com" />
+          <button id="btn-send-otp" type="button" class="px-4 py-2.5 rounded-lg border border-[#32323D] bg-[#0D0E12] text-[14px] font-medium text-[#38BDF8] hover:border-[#38BDF8] cursor-pointer whitespace-nowrap">
+            {t.portal.sendOtpBtn}
+          </button>
+        </div>
+      </div>
+
+      <div id="otp-step-2" class="hidden space-y-4 pt-2 border-t border-[#222229]">
+        <div>
+          <label for="otp-code" class="block text-[14px] font-medium text-[#F4F4F5] mb-1.5">{t.portal.otpLabel}</label>
+          <input id="otp-code" type="text" inputmode="numeric" maxlength="6" pattern="\d{6}" required class="w-full rounded-lg bg-[#09090B] border border-[#222229] px-3.5 py-2.5 font-mono text-[16px] tracking-widest text-[#38BDF8] focus:outline-none focus:border-[#10B981]" placeholder="123456" />
+        </div>
+        <div>
+          <label for="otp-password" class="block text-[14px] font-medium text-[#F4F4F5] mb-1.5">{t.portal.passwordLabel}</label>
+          <input id="otp-password" type="password" minlength="8" required autocomplete="new-password" class="w-full rounded-lg bg-[#09090B] border border-[#222229] px-3.5 py-2.5 text-[15px] text-[#F4F4F5] focus:outline-none focus:border-[#10B981]" />
+        </div>
+        <button type="submit" class="btn-primary px-5 py-2.5 rounded-lg text-[14px] cursor-pointer">
+          {t.portal.verifyBtn}
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Authenticated Dashboard -->
+  <section id="portal-dashboard" class="hidden space-y-8">
+    <div class="rounded-xl border border-[#222229] bg-[#111114] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <p id="dash-user-email" class="font-mono text-[15px] text-[#F4F4F5] font-semibold"></p>
+        <p id="dash-quota-text" class="text-[14px] text-[#10B981] mt-1 tabular-nums"></p>
+      </div>
+      <button id="btn-logout" type="button" class="px-4 py-2 rounded-lg border border-[#32323D] bg-[#09090B] text-[14px] text-[#A1A1AA] hover:text-[#F4F4F5] cursor-pointer self-start sm:self-auto">
+        {t.portal.logoutBtn}
+      </button>
+    </div>
+
+    <div id="dash-alert" class="hidden rounded-lg px-4 py-3 text-[14px]"></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Add IP Form -->
+      <div class="lg:col-span-5 rounded-xl border border-[#222229] bg-[#111114] p-6">
+        <h2 class="text-[18px] font-bold text-[#F4F4F5] mb-4">{t.portal.addTitle}</h2>
+        <form id="form-add-ip" class="space-y-3.5">
+          <div>
+            <input id="add-ip-input" type="text" required class="w-full rounded-lg bg-[#09090B] border border-[#222229] px-3.5 py-2.5 font-mono text-[14px] text-[#F4F4F5] focus:outline-none focus:border-[#10B981]" placeholder={t.portal.ipPlaceholder} />
+          </div>
+          <div>
+            <input id="add-name-input" type="text" maxlength="20" class="w-full rounded-lg bg-[#09090B] border border-[#222229] px-3.5 py-2.5 text-[14px] text-[#F4F4F5] focus:outline-none focus:border-[#10B981]" placeholder={t.portal.namePlaceholder} />
+          </div>
+          <button type="submit" class="btn-primary w-full px-4 py-2.5 rounded-lg text-[14px] cursor-pointer">
+            {t.portal.addBtn}
+          </button>
+        </form>
+
+        <div class="mt-6 pt-5 border-t border-[#222229]">
+          <p class="text-[14px] font-medium text-[#F4F4F5] mb-2">{t.portal.installBoxTitle}</p>
+          <div class="flex items-center justify-between gap-2 rounded-lg bg-[#09090B] border border-[#222229] px-3 py-2.5">
+            <code class="font-mono text-[13px] text-[#38BDF8] overflow-x-auto whitespace-nowrap">bash &lt;(curl -sL https://vpn.imagitech.online/install.sh)</code>
+            <button type="button" data-copy="bash <(curl -sL https://vpn.imagitech.online/install.sh)" class="copy-btn shrink-0 px-2.5 py-1 rounded bg-[#1F2937] text-[13px] text-[#F4F4F5] hover:bg-[#374151] cursor-pointer">
+              Copy
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Licensed IPs List -->
+      <div class="lg:col-span-7 rounded-xl border border-[#222229] bg-[#111114] p-6">
+        <h2 class="text-[18px] font-bold text-[#F4F4F5] mb-4">{t.portal.yourIpsTitle}</h2>
+        <div id="ips-list" class="space-y-3">
+          <p class="text-[14px] text-[#A1A1AA]">{t.portal.emptyIps}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Public License Status Lookup -->
+  <section class="rounded-xl border border-[#222229] bg-[#111114] p-6">
+    <h2 class="text-[18px] font-bold text-[#F4F4F5] mb-3">{t.portal.lookupTitle}</h2>
+    <form id="form-lookup" class="flex flex-col sm:flex-row gap-3 max-w-xl">
+      <input id="lookup-ip" type="text" required class="flex-1 rounded-lg bg-[#09090B] border border-[#222229] px-3.5 py-2.5 font-mono text-[14px] text-[#F4F4F5] focus:outline-none focus:border-[#10B981]" placeholder={t.portal.lookupPlaceholder} />
+      <button type="submit" class="px-5 py-2.5 rounded-lg border border-[#32323D] bg-[#0D0E12] text-[14px] font-medium text-[#F4F4F5] hover:border-[#10B981] cursor-pointer whitespace-nowrap">
+        {t.portal.lookupBtn}
+      </button>
+    </form>
+    <div id="lookup-result" class="hidden mt-4 rounded-lg bg-[#09090B] border border-[#222229] p-4 text-[14px]"></div>
+  </section>
+</div>
+
+<script>
+  import { playClick } from '../lib/audio';
+
+  const root = document.getElementById('portal-root');
+  const lang = root?.dataset.lang || 'en';
+  const i18n = JSON.parse(root?.dataset.i18n || '{}');
+  const API_BASE =
+    window.location.hostname === 'pro.imagitech.online'
+      ? '/api/v1'
+      : 'https://imagitech-api.imagitech.workers.dev/api/v1';
+
+  let currentAuthMode: 'login' | 'signup' | 'reset' = 'login';
+
+  const authBox = document.getElementById('portal-auth');
+  const dashBox = document.getElementById('portal-dashboard');
+  const authAlert = document.getElementById('auth-alert');
+  const dashAlert = document.getElementById('dash-alert');
+
+  function showAlert(el: HTMLElement | null, msg: string, isError = false) {
+    if (!el) return;
+    el.textContent = msg;
+    el.className = isError
+      ? 'mb-4 rounded-lg px-4 py-3 text-[14px] bg-[#450A0A] border border-[#991B1B] text-[#FCA5A5]'
+      : 'mb-4 rounded-lg px-4 py-3 text-[14px] bg-[#052E16] border border-[#166534] text-[#86EFAC]';
+    el.classList.remove('hidden');
+  }
+
+  function hideAlert(el: HTMLElement | null) {
+    el?.classList.add('hidden');
+  }
+
+  async function apiFetch(path: string, opts: RequestInit = {}) {
+    const res = await fetch(`${API_BASE}${path}`, {
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+      ...opts,
+    });
+    const data = await res.json().catch(() => ({}));
+    return { ok: res.ok, status: res.status, data };
+  }
+
+  // Auth mode switching
+  document.querySelectorAll('.auth-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      playClick(1.0);
+      hideAlert(authAlert);
+      currentAuthMode = ((btn as HTMLElement).dataset.authMode as 'login' | 'signup' | 'reset') || 'login';
+
+      document.querySelectorAll('.auth-tab').forEach((el) => {
+        const active = el === btn;
+        el.classList.toggle('bg-[#1F2937]', active);
+        el.classList.toggle('text-[#F4F4F5]', active);
+        el.classList.toggle('text-[#A1A1AA]', !active);
+      });
+
+      const loginForm = document.getElementById('form-login');
+      const otpForm = document.getElementById('form-otp');
+      const step2 = document.getElementById('otp-step-2');
+      if (currentAuthMode === 'login') {
+        loginForm?.classList.remove('hidden');
+        otpForm?.classList.add('hidden');
+      } else {
+        loginForm?.classList.add('hidden');
+        otpForm?.classList.remove('hidden');
+        step2?.classList.add('hidden');
+      }
+    });
+  });
+
+  // Send 6-digit OTP
+  document.getElementById('btn-send-otp')?.addEventListener('click', async () => {
+    playClick(1.1);
+    hideAlert(authAlert);
+    const emailInput = document.getElementById('otp-email') as HTMLInputElement;
+    const email = emailInput?.value.trim();
+    if (!email) return showAlert(authAlert, 'Please enter your email address.', true);
+
+    const { ok, data } = await apiFetch('/auth/request-otp', {
+      method: 'POST',
+      body: JSON.stringify({ email, purpose: currentAuthMode === 'reset' ? 'reset' : 'signup' }),
+    });
+
+    if (!ok) return showAlert(authAlert, data.message || 'Unable to send code.', true);
+    showAlert(authAlert, data.message || 'Verification code sent.');
+    document.getElementById('otp-step-2')?.classList.remove('hidden');
+  });
+
+  // Verify OTP + set password
+  document.getElementById('form-otp')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    playClick(1.15);
+    hideAlert(authAlert);
+    const email = (document.getElementById('otp-email') as HTMLInputElement).value.trim();
+    const otp = (document.getElementById('otp-code') as HTMLInputElement).value.trim();
+    const password = (document.getElementById('otp-password') as HTMLInputElement).value;
+
+    const { ok, data } = await apiFetch('/auth/verify-otp', {
+      method: 'POST',
+      body: JSON.stringify({ email, otp, password, lang }),
+    });
+
+    if (!ok) return showAlert(authAlert, data.message || 'Verification failed.', true);
+    await loadSessionAndIps();
+  });
+
+  // Login
+  document.getElementById('form-login')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    playClick(1.1);
+    hideAlert(authAlert);
+    const email = (document.getElementById('login-email') as HTMLInputElement).value.trim();
+    const password = (document.getElementById('login-password') as HTMLInputElement).value;
+
+    const { ok, data } = await apiFetch('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password }),
+    });
+
+    if (!ok) return showAlert(authAlert, data.message || 'Invalid login.', true);
+    await loadSessionAndIps();
+  });
+
+  // Logout
+  document.getElementById('btn-logout')?.addEventListener('click', async () => {
+    playClick(0.95);
+    await apiFetch('/auth/logout', { method: 'POST' });
+    dashBox?.classList.add('hidden');
+    authBox?.classList.remove('hidden');
+  });
+
+  // Load session + IPs
+  async function loadSessionAndIps() {
+    const me = await apiFetch('/auth/me');
+    if (!me.ok || !me.data.user) {
+      authBox?.classList.remove('hidden');
+      dashBox?.classList.add('hidden');
+      return;
+    }
+
+    authBox?.classList.add('hidden');
+    dashBox?.classList.remove('hidden');
+    const emailEl = document.getElementById('dash-user-email');
+    if (emailEl) emailEl.textContent = me.data.user.email;
+
+    const ipsRes = await apiFetch('/portal/ips');
+    if (ipsRes.ok) {
+      const { promoMode, freeIpLimit, activeCount, licenses } = ipsRes.data;
+      const quotaEl = document.getElementById('dash-quota-text');
+      if (quotaEl) {
+        quotaEl.textContent =
+          promoMode === 'december_free'
+            ? `December Promo: ${activeCount} / ${freeIpLimit} free IP slots used`
+            : `Active servers: ${activeCount}`;
+      }
+      renderLicenses(licenses || []);
+    }
+  }
+
+  function renderLicenses(licenses: any[]) {
+    const container = document.getElementById('ips-list');
+    if (!container) return;
+    if (!licenses.length) {
+      container.innerHTML = `<p class="text-[14px] text-[#A1A1AA]">${i18n.emptyIps || 'No VPS IPs whitelisted yet.'}</p>`;
+      return;
+    }
+
+    container.innerHTML = licenses
+      .map(
+        (lic) => `
+      <div class="rounded-lg bg-[#09090B] border border-[#222229] p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-[15px] font-semibold text-[#F4F4F5]">${lic.ip_address}</span>
+            ${lic.name ? `<span class="text-[13px] text-[#A1A1AA]">(${lic.name})</span>` : ''}
+          </div>
+          <span class="font-mono text-[13px] ${lic.status === 'active' ? 'text-[#10B981]' : 'text-[#F59E0B]'}">${lic.status}</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[13px]">
+          <div class="text-[#A1A1AA]">${i18n.hostLabel || 'Host'}: <code class="text-[#38BDF8]">${lic.domain || 'N/A'}</code></div>
+          <div class="text-[#A1A1AA]">${i18n.nsLabel || 'NS'}: <code class="text-[#38BDF8]">${lic.ns_domain || 'N/A'}</code></div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#222229] text-[13px]">
+          <span class="text-[#71717A] tabular-nums">${i18n.expiresLabel || 'Expires'}: ${String(lic.expires_at).split('T')[0]}</span>
+          <div class="flex items-center gap-3">
+            <button type="button" data-swap-ip="${lic.ip_address}" class="swap-ip-btn text-[#38BDF8] hover:underline cursor-pointer">${i18n.swapBtn || 'Swap IP'}</button>
+            <button type="button" data-del-ip="${lic.ip_address}" class="del-ip-btn text-[#F87171] hover:underline cursor-pointer">${i18n.deleteBtn || 'Remove'}</button>
+          </div>
+        </div>
+      </div>`
+      )
+      .join('');
+
+    container.querySelectorAll('.del-ip-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        playClick(0.9);
+        const ip = (btn as HTMLElement).dataset.delIp;
+        if (!ip || !confirm(`Remove license and DNS records for ${ip}?`)) return;
+        const res = await apiFetch(`/portal/ips/${encodeURIComponent(ip)}`, { method: 'DELETE' });
+        if (!res.ok) return showAlert(dashAlert, res.data.message || 'Failed to remove IP.', true);
+        showAlert(dashAlert, res.data.message || 'License removed.');
+        await loadSessionAndIps();
+      });
+    });
+
+    container.querySelectorAll('.swap-ip-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        playClick(1.0);
+        const oldIp = (btn as HTMLElement).dataset.swapIp;
+        const newIp = prompt(`Enter the new public IPv4 to replace ${oldIp}:`);
+        if (!newIp) return;
+        const res = await apiFetch('/portal/ips/swap', {
+          method: 'POST',
+          body: JSON.stringify({ old_ip: oldIp, new_ip: newIp.trim() }),
+        });
+        if (!res.ok) return showAlert(dashAlert, res.data.message || 'Swap failed.', true);
+        showAlert(dashAlert, `Swapped ${oldIp} to ${newIp.trim()} and updated DNS records.`);
+        await loadSessionAndIps();
+      });
+    });
+  }
+
+  // Add IP
+  document.getElementById('form-add-ip')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    playClick(1.15);
+    hideAlert(dashAlert);
+    const ip = (document.getElementById('add-ip-input') as HTMLInputElement).value.trim();
+    const name = (document.getElementById('add-name-input') as HTMLInputElement).value.trim();
+
+    const { ok, data } = await apiFetch('/portal/ips', {
+      method: 'POST',
+      body: JSON.stringify({ ip, name }),
+    });
+    if (!ok) return showAlert(dashAlert, data.message || 'Could not whitelist IP.', true);
+
+    (document.getElementById('add-ip-input') as HTMLInputElement).value = '';
+    (document.getElementById('add-name-input') as HTMLInputElement).value = '';
+    showAlert(dashAlert, `Activated ${ip} with Host ${data.license?.domain || ''}`);
+    await loadSessionAndIps();
+  });
+
+  // Copy buttons
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      playClick(1.2);
+      const val = (btn as HTMLElement).dataset.copy || '';
+      await navigator.clipboard.writeText(val);
+      const prev = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(() => {
+        btn.textContent = prev;
+      }, 1600);
+    });
+  });
+
+  // Public lookup
+  document.getElementById('form-lookup')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    playClick(1.0);
+    const ip = (document.getElementById('lookup-ip') as HTMLInputElement).value.trim();
+    const box = document.getElementById('lookup-result');
+    if (!box) return;
+
+    const { ok, data } = await apiFetch(`/portal/lookup?ip=${encodeURIComponent(ip)}`);
+    box.classList.remove('hidden');
+    if (!ok) {
+      box.innerHTML = `<span class="text-[#F87171]">${data.message || 'Invalid IP.'}</span>`;
+      return;
+    }
+    if (!data.found) {
+      box.innerHTML = `<span class="text-[#A1A1AA]">No license found for <code class="text-[#F4F4F5]">${ip}</code>.</span>`;
+      return;
+    }
+    const l = data.license;
+    box.innerHTML = `
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div>IP: <code class="text-[#F4F4F5]">${l.ip_address}</code></div>
+        <div>Status: <span class="${l.status === 'active' ? 'text-[#10B981]' : 'text-[#F87171]'} font-semibold">${l.status}</span></div>
+        <div>Host: <code class="text-[#38BDF8]">${l.domain || 'N/A'}</code></div>
+        <div>SlowDNS NS: <code class="text-[#38BDF8]">${l.ns_domain || 'N/A'}</code></div>
+        <div>Expires: <span class="tabular-nums">${String(l.expires_at).split('T')[0]}</span></div>
+      </div>
+    `;
+  });
+
+  loadSessionAndIps();
+</script>

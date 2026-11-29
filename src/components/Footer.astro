@@ -1,0 +1,29 @@
+---
+import type { Locale } from '../i18n/translations';
+import { translations } from '../i18n/translations';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+const base = `/${lang}`;
+---
+
+<footer class="border-t border-[#222229] bg-[#09090B]">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-[14px] text-[#A1A1AA]">
+    <div>
+      <p class="font-semibold text-[#F4F4F5]">{t.footer.rights}</p>
+      <p class="mt-1 text-[#71717A]">{t.footer.mirrorNote}</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+      <a href={`${base}/docs/`} class="hover:text-[#F4F4F5] transition-colors duration-150">{t.nav.docs}</a>
+      <a href={`${base}/protocols/`} class="hover:text-[#F4F4F5] transition-colors duration-150">{t.nav.protocols}</a>
+      <a href={`${base}/portal/`} class="hover:text-[#F4F4F5] transition-colors duration-150">{t.nav.portal}</a>
+      <a href="https://t.me/imagivpnbot" target="_blank" rel="noopener noreferrer" class="hover:text-[#38BDF8] transition-colors duration-150">@imagivpnbot</a>
+      <a href={`mailto:${t.footer.supportEmail}`} class="text-[#10B981] hover:underline">{t.footer.supportEmail}</a>
+    </div>
+  </div>
+</footer>

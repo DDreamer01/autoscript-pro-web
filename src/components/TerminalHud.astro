@@ -1,0 +1,150 @@
+---
+import type { Locale } from '../i18n/translations';
+import { translations } from '../i18n/translations';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+---
+
+<div class="w-full max-w-4xl mx-auto">
+  <div class="rounded-xl border border-[#222229] bg-[#0D0E12] shadow-2xl overflow-hidden text-left">
+    <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-[#222229] bg-[#111114]">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#3F3F46]" aria-hidden="true"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#3F3F46]" aria-hidden="true"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#3F3F46]" aria-hidden="true"></span>
+        <span class="ml-2 font-mono text-[13px] text-[#A1A1AA]">root@vps-01:~</span>
+      </div>
+
+      <div
+        role="tablist"
+        aria-label="Terminal views"
+        class="no-scrollbar inline-flex rounded-lg border border-[#222229] bg-[#09090B] p-0.5 overflow-x-auto max-w-full"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-tab="install"
+          class="hud-tab px-3 py-1 rounded-md text-[13px] font-mono cursor-pointer transition-[background-color,color] duration-150 bg-[#1F2937] text-[#F4F4F5]"
+        >
+          install.sh
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-tab="menu"
+          class="hud-tab px-3 py-1 rounded-md text-[13px] font-mono cursor-pointer transition-[background-color,color] duration-150 text-[#A1A1AA] hover:text-[#F4F4F5]"
+        >
+          menu
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-tab="cli"
+          class="hud-tab px-3 py-1 rounded-md text-[13px] font-mono cursor-pointer transition-[background-color,color] duration-150 text-[#A1A1AA] hover:text-[#F4F4F5]"
+        >
+          user add
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-tab="backup"
+          class="hud-tab px-3 py-1 rounded-md text-[13px] font-mono cursor-pointer transition-[background-color,color] duration-150 text-[#A1A1AA] hover:text-[#F4F4F5]"
+        >
+          backup
+        </button>
+      </div>
+    </div>
+
+    <div class="p-4 sm:p-6 font-mono text-[13px] sm:text-[13.5px] leading-relaxed overflow-x-auto min-h-[280px]">
+      <div class="hud-panel" data-panel="install">
+        <div class="text-[#71717A] mb-2">$ bash &lt;(curl -sL https://vpn.imagitech.online/install.sh)</div>
+        <div class="text-[#38BDF8]">[*] Verifying server IP license...</div>
+        <div class="text-[#10B981]">[ok] License active until: 2027-01-01</div>
+        <div class="text-[#10B981]">[ok] Auto-provisioned Host: xox412.imagitech.online</div>
+        <div class="text-[#10B981]">[ok] Auto-provisioned NS:   ns-xox412.imagitech.online</div>
+        <div class="text-[#A1A1AA] mt-2">[INFO] Phase 1: Core setup (sqlite3, python3, dropbear, haproxy, nginx)</div>
+        <div class="text-[#A1A1AA]">[INFO] Phase 2: Data plane (OpenSSH, Dropbear, WS/WSS, HAProxy TLS, ACME ECDSA)</div>
+        <div class="text-[#A1A1AA]">[INFO] Phase 3: Extended protocols (Dante SOCKS5, UDP Custom, DNSTT SlowDNS)</div>
+        <div class="text-[#A1A1AA]">[INFO] Phase 4: Xray Core (VLESS REALITY Vision/xHTTP, VMess, Trojan)</div>
+        <div class="text-[#A1A1AA]">[INFO] Phase 5: Real-time quota &amp; multi-login monitor daemon</div>
+        <div class="text-[#10B981] mt-2">[ok] Deployment complete. Type <span class="text-[#F4F4F5]">menu</span> or <span class="text-[#F4F4F5]">imagitech</span>.</div>
+      </div>
+
+      <div class="hud-panel hidden" data-panel="menu">
+        <div class="text-[#71717A] mb-2">$ menu</div>
+        <div class="text-[#38BDF8]">IMAGITECH AUTOSCRIPT-PRO DASHBOARD</div>
+        <div class="text-[#A1A1AA]">Host: xox412.imagitech.online   NS: ns-xox412.imagitech.online</div>
+        <div class="text-[#A1A1AA] mt-2">
+          SSH/WS: <span class="text-[#10B981]">[ON]</span>   Dropbear: <span class="text-[#10B981]">[ON]</span>   Xray: <span class="text-[#10B981]">[ON]</span>   Monitor: <span class="text-[#10B981]">[ON]</span>   SlowDNS: <span class="text-[#10B981]">[ON]</span>
+        </div>
+        <div class="mt-3 text-[#F4F4F5] grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1">
+          <div>[01] SSH &amp; WebSocket Manager</div>
+          <div>[04] Monitoring &amp; Data Leaderboard</div>
+          <div>[02] Xray (REALITY / VMess / Trojan)</div>
+          <div>[05] Settings (SNI, Telegram, Backup)</div>
+          <div>[03] UDP Custom &amp; SlowDNS</div>
+          <div>[06] Service Health &amp; Restarts</div>
+        </div>
+      </div>
+
+      <div class="hud-panel hidden" data-panel="cli">
+        <div class="text-[#71717A] mb-2">$ imagitech user add alice Pass99! 30 2 50</div>
+        <div class="text-[#10B981]">[ok] Account created in SQLite &amp; OS shadow</div>
+        <div class="text-[#A1A1AA] mt-2">Username   : <span class="text-[#F4F4F5]">alice</span></div>
+        <div class="text-[#A1A1AA]">Expires    : <span class="text-[#F4F4F5]">30 days</span></div>
+        <div class="text-[#A1A1AA]">Max logins : <span class="text-[#F4F4F5]">2 concurrent devices</span></div>
+        <div class="text-[#A1A1AA]">Data quota : <span class="text-[#F4F4F5]">50 GB</span></div>
+        <div class="text-[#38BDF8] mt-2">VLESS REALITY: vless://a83e...@xox412.imagitech.online:443?sni=www.yahoo.com#alice</div>
+      </div>
+
+      <div class="hud-panel hidden" data-panel="backup">
+        <div class="text-[#71717A] mb-2">$ imagitech sys backup</div>
+        <div class="text-[#A1A1AA]">[*] Exporting SQLite database, Xray keys, and TLS certificates...</div>
+        <div class="text-[#A1A1AA]">[*] Encrypting archive with AES-256-CBC...</div>
+        <div class="text-[#10B981]">[ok] Saved: /opt/imagitech/backups/imagitech_backup_20261129.tar.gz.enc</div>
+        <div class="text-[#71717A] mt-3">$ imagitech sys restore imagitech_backup_20261129.tar.gz.enc</div>
+        <div class="text-[#10B981]">[ok] All user accounts, quotas, and keys restored cleanly.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { playClick } from '../lib/audio';
+
+  const tabs = document.querySelectorAll('.hud-tab');
+  const panels = document.querySelectorAll('.hud-panel');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = (tab as HTMLElement).dataset.tab;
+      playClick(1.05);
+
+      tabs.forEach((el) => {
+        const isTarget = el === tab;
+        el.setAttribute('aria-selected', String(isTarget));
+        if (isTarget) {
+          el.classList.add('bg-[#1F2937]', 'text-[#F4F4F5]');
+          el.classList.remove('text-[#A1A1AA]');
+        } else {
+          el.classList.remove('bg-[#1F2937]', 'text-[#F4F4F5]');
+          el.classList.add('text-[#A1A1AA]');
+        }
+      });
+
+      panels.forEach((panel) => {
+        const match = (panel as HTMLElement).dataset.panel === target;
+        panel.classList.toggle('hidden', !match);
+      });
+    });
+  });
+</script>

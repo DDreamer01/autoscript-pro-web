@@ -1,0 +1,192 @@
+---
+import type { Locale } from '../i18n/translations';
+import { LOCALES, LOCALE_NAMES, translations } from '../i18n/translations';
+
+interface Props {
+  lang: Locale;
+  currentPath: string; // e.g. '', 'docs', 'protocols', 'portal', 'support'
+}
+
+const { lang, currentPath } = Astro.props;
+const t = translations[lang];
+const base = `/${lang}`;
+const subPath = currentPath ? `/${currentPath}` : '';
+---
+
+<header
+  id="site-header"
+  data-sound-on={t.nav.soundOn}
+  data-sound-off={t.nav.soundOff}
+  class="fixed top-0 inset-x-0 z-50 transition-[background-color,border-color] duration-200 border-b border-transparent"
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <a
+      href={`${base}/`}
+      class="flex items-center gap-2.5 text-[18px] sm:text-[19px] font-bold tracking-tight text-[#F4F4F5] whitespace-nowrap"
+    >
+      <svg class="w-5 h-5 text-[#10B981] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 17l6-6-6-6M12 19h8" />
+      </svg>
+      <span>ImagiTech</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-7 text-[14px] font-medium" aria-label="Main navigation">
+      <a href={`${base}/docs/`} class="nav-link" aria-current={currentPath === 'docs' ? 'page' : undefined}>
+        {t.nav.docs}
+      </a>
+      <a href={`${base}/protocols/`} class="nav-link" aria-current={currentPath === 'protocols' ? 'page' : undefined}>
+        {t.nav.protocols}
+      </a>
+      <a href={`${base}/support/`} class="nav-link" aria-current={currentPath === 'support' ? 'page' : undefined}>
+        {t.nav.support}
+      </a>
+    </nav>
+
+    <div class="hidden md:flex items-center gap-3">
+      <button
+        id="sound-toggle-desktop"
+        type="button"
+        class="sound-toggle-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[13px] text-[#A1A1AA] hover:text-[#F4F4F5] border border-[#222229] hover:border-[#32323D] bg-[#111114] cursor-pointer transition-[color,border-color] duration-150 whitespace-nowrap"
+        title="Toggle terminal click sound"
+      >
+        <svg class="w-3.5 h-3.5 sound-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        </svg>
+        <svg class="w-3.5 h-3.5 sound-icon-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+        <span class="sound-label">{t.nav.soundOn}</span>
+      </button>
+
+      <label class="sr-only" for="lang-select-desktop">Language</label>
+      <select
+        id="lang-select-desktop"
+        data-subpath={subPath}
+        class="lang-switcher bg-[#111114] text-[#F4F4F5] text-[13px] px-2.5 py-1.5 rounded-lg border border-[#222229] hover:border-[#32323D] cursor-pointer focus:outline-none focus:border-[#10B981]"
+      >
+        {LOCALES.map((loc) => (
+          <option value={loc} selected={loc === lang}>{LOCALE_NAMES[loc]}</option>
+        ))}
+      </select>
+
+      <a
+        href={`${base}/portal/`}
+        class="btn-primary px-4 py-1.5 rounded-lg text-[14px] whitespace-nowrap"
+      >
+        {t.nav.portal}
+      </a>
+    </div>
+
+    <div class="flex md:hidden items-center gap-2">
+      <a
+        href={`${base}/portal/`}
+        class="btn-primary px-3 py-1.5 rounded-lg text-[13px] whitespace-nowrap"
+      >
+        {t.nav.portal}
+      </a>
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="p-2 rounded-lg border border-[#222229] bg-[#111114] text-[#F4F4F5]"
+      >
+        <span class="sr-only">{t.nav.menu}</span>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden bg-[#0D0E12] border-b border-[#222229] px-4 py-4 space-y-3"
+  >
+    <div class="flex flex-col space-y-2 text-[15px] font-medium">
+      <a href={`${base}/docs/`} class="py-2 text-[#F4F4F5] border-b border-[#222229]/60">{t.nav.docs}</a>
+      <a href={`${base}/protocols/`} class="py-2 text-[#F4F4F5] border-b border-[#222229]/60">{t.nav.protocols}</a>
+      <a href={`${base}/support/`} class="py-2 text-[#F4F4F5] border-b border-[#222229]/60">{t.nav.support}</a>
+    </div>
+    <div class="flex items-center justify-between pt-2 gap-3">
+      <button
+        type="button"
+        class="sound-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] text-[#A1A1AA] border border-[#222229] bg-[#111114]"
+      >
+        <span class="sound-label">{t.nav.soundOn}</span>
+      </button>
+      <select
+        data-subpath={subPath}
+        class="lang-switcher bg-[#111114] text-[#F4F4F5] text-[13px] px-3 py-1.5 rounded-lg border border-[#222229]"
+      >
+        {LOCALES.map((loc) => (
+          <option value={loc} selected={loc === lang}>{LOCALE_NAMES[loc]}</option>
+        ))}
+      </select>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { isSoundEnabled, setSoundEnabled, playClick } from '../lib/audio';
+
+  const header = document.getElementById('site-header');
+  const soundOnLabel = header?.dataset.soundOn || 'Sound on';
+  const soundOffLabel = header?.dataset.soundOff || 'Muted';
+  const onScroll = () => {
+    if (!header) return;
+    if (window.scrollY > 12) {
+      header.classList.add('bg-[#09090B]/90', 'backdrop-blur-md', 'border-[#222229]');
+      header.classList.remove('border-transparent');
+    } else {
+      header.classList.remove('bg-[#09090B]/90', 'backdrop-blur-md', 'border-[#222229]');
+      header.classList.add('border-transparent');
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  mobileBtn?.addEventListener('click', () => {
+    playClick(1.1);
+    const expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+    mobileBtn.setAttribute('aria-expanded', String(!expanded));
+    mobileMenu?.classList.toggle('hidden');
+  });
+
+  const syncSoundUI = () => {
+    const enabled = isSoundEnabled();
+    document.querySelectorAll('.sound-toggle-btn').forEach((btn) => {
+      const label = btn.querySelector('.sound-label');
+      const iconOn = btn.querySelector('.sound-icon-on');
+      const iconOff = btn.querySelector('.sound-icon-off');
+      if (label) label.textContent = enabled ? soundOnLabel : soundOffLabel;
+      iconOn?.classList.toggle('hidden', !enabled);
+      iconOff?.classList.toggle('hidden', enabled);
+    });
+  };
+  syncSoundUI();
+
+  document.querySelectorAll('.sound-toggle-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = !isSoundEnabled();
+      setSoundEnabled(next);
+      syncSoundUI();
+      if (next) playClick(1.2);
+    });
+  });
+
+  document.querySelectorAll('.lang-switcher').forEach((sel) => {
+    sel.addEventListener('change', (e) => {
+      playClick(1.0);
+      const target = e.target;
+      const nextLang = target.value;
+      const sub = target.dataset.subpath || '';
+      window.location.href = `/${nextLang}${sub}/`;
+    });
+  });
+</script>

@@ -1,0 +1,70 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { LOCALES, translations, type Locale } from '../../i18n/translations';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const t = translations[lang];
+---
+
+<Layout lang={lang} title={t.protocols.title} currentPath="protocols">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-20 space-y-14">
+    <header class="border-b border-[#222229] pb-6">
+      <h1 class="text-[30px] sm:text-[38px] font-extrabold tracking-tight text-[#F4F4F5]">
+        {t.protocols.title}
+      </h1>
+      <p class="mt-2 t-body text-[#A1A1AA]">{t.protocols.sub}</p>
+    </header>
+
+    <section class="space-y-4">
+      <h2 class="t-h2">{t.protocols.distrosTitle}</h2>
+      <div class="rounded-xl border border-[#222229] bg-[#111114] overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[520px]">
+          <thead>
+            <tr class="border-b border-[#222229] text-[14px] text-[#F4F4F5]">
+              <th class="p-4 font-semibold">Distribution</th>
+              <th class="p-4 font-semibold">Status</th>
+              <th class="p-4 font-semibold">Architecture notes</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222229] text-[14px]">
+            {t.protocols.distros.map((d) => (
+              <tr>
+                <td class="p-4 font-semibold text-[#F4F4F5] whitespace-nowrap">{d.os}</td>
+                <td class="p-4 font-mono text-[#10B981] whitespace-nowrap">{d.status}</td>
+                <td class="p-4 text-[#A1A1AA]">{d.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="t-h2">{t.protocols.portsTitle}</h2>
+      <div class="rounded-xl border border-[#222229] bg-[#111114] overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[560px]">
+          <thead>
+            <tr class="border-b border-[#222229] text-[14px] text-[#F4F4F5]">
+              <th class="p-4 font-semibold">Service</th>
+              <th class="p-4 font-semibold">Port binding</th>
+              <th class="p-4 font-semibold">Role</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#222229] text-[14px]">
+            {t.protocols.ports.map((p) => (
+              <tr>
+                <td class="p-4 font-semibold text-[#F4F4F5] whitespace-nowrap">{p.service}</td>
+                <td class="p-4 font-mono text-[#38BDF8] whitespace-nowrap tabular-nums">{p.ports}</td>
+                <td class="p-4 text-[#A1A1AA]">{p.role}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</Layout>
