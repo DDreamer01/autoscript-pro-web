@@ -42,7 +42,18 @@ const t = translations[lang];
       </div>
       <div>
         <label for="login-password" class="block text-[14px] font-medium text-[var(--ink-primary)] mb-1.5">{t.portal.passwordLabel}</label>
-        <input id="login-password" type="password" required autocomplete="current-password" class="w-full rounded-lg bg-[var(--bg-paper)] border border-[var(--border-rule)] px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] focus:border-[var(--border-strong)]" />
+        <div class="relative">
+          <input id="login-password" type="password" required autocomplete="current-password" class="w-full rounded-lg bg-[var(--bg-paper)] border border-[var(--border-rule)] pl-3.5 pr-11 py-2.5 text-[15px] text-[var(--ink-primary)] focus:border-[var(--border-strong)]" />
+          <button type="button" data-pw-target="login-password" aria-label="Show password" aria-pressed="false" class="pw-toggle-btn absolute inset-y-0 right-0 px-3 flex items-center text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer">
+            <svg class="w-5 h-5 pw-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12s3.75-6.75 9.75-6.75S21.75 12 21.75 12s-3.75 6.75-9.75 6.75S2.25 12 2.25 12z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <svg class="w-5 h-5 pw-eye-closed hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.58 10.58A3 3 0 0014.42 14.42M9.88 5.09A9.77 9.77 0 0112 4.88c6 0 9.75 7.12 9.75 7.12a17.3 17.3 0 01-3.11 4.19M6.23 6.23A17.1 17.1 0 002.25 12s3.75 7.12 9.75 7.12c1.48 0 2.86-.35 4.08-.95" />
+            </svg>
+          </button>
+        </div>
       </div>
       <button type="submit" class="btn-signal px-5 py-2.5 rounded-lg text-[14px] cursor-pointer">
         {t.portal.loginBtn}
@@ -54,7 +65,7 @@ const t = translations[lang];
         <label for="otp-email" class="block text-[14px] font-medium text-[var(--ink-primary)] mb-1.5">{t.portal.emailLabel}</label>
         <div class="flex flex-col sm:flex-row gap-2.5">
           <input id="otp-email" type="email" required autocomplete="email" class="flex-1 rounded-lg bg-[var(--bg-paper)] border border-[var(--border-rule)] px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] focus:border-[var(--border-strong)]" placeholder="you@example.com" />
-          <button id="btn-send-otp" type="button" class="btn-signal px-5 py-2.5 rounded-lg text-[14px] cursor-pointer whitespace-nowrap">
+          <button id="btn-send-otp" type="button" data-default-label={t.portal.sendOtpBtn} class="btn-signal px-5 py-2.5 rounded-lg text-[14px] cursor-pointer whitespace-nowrap disabled:opacity-55 disabled:cursor-not-allowed">
             {t.portal.sendOtpBtn}
           </button>
         </div>
@@ -67,11 +78,22 @@ const t = translations[lang];
         </div>
         <div>
           <label for="otp-code" class="block text-[14px] font-medium text-[var(--ink-primary)] mb-1.5">{t.portal.otpLabel}</label>
-          <input id="otp-code" type="text" inputmode="numeric" maxlength="6" pattern="\d{6}" required class="w-full rounded-lg bg-[var(--bg-paper)] border border-[var(--border-rule)] px-3.5 py-2.5 font-mono text-[16px] tracking-widest text-[var(--accent-cobalt)] focus:border-[var(--border-strong)]" placeholder="123456" />
+          <input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required class="w-full rounded-lg bg-[var(--bg-paper)] border border-[var(--border-rule)] px-3.5 py-2.5 font-mono text-[16px] tracking-widest text-[var(--accent-cobalt)] focus:border-[var(--border-strong)]" placeholder="123456" />
         </div>
         <div>
           <label for="otp-password" class="block text-[14px] font-medium text-[var(--ink-primary)] mb-1.5">{t.portal.passwordLabel}</label>
-          <input id="otp-password" type="password" minlength="8" required autocomplete="new-password" class="w-full rounded-lg bg-[var(--bg-paper)] border border-[var(--border-rule)] px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] focus:border-[var(--border-strong)]" />
+          <div class="relative">
+            <input id="otp-password" type="password" minlength="8" required autocomplete="new-password" class="w-full rounded-lg bg-[var(--bg-paper)] border border-[var(--border-rule)] pl-3.5 pr-11 py-2.5 text-[15px] text-[var(--ink-primary)] focus:border-[var(--border-strong)]" />
+            <button type="button" data-pw-target="otp-password" aria-label="Show password" aria-pressed="false" class="pw-toggle-btn absolute inset-y-0 right-0 px-3 flex items-center text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer">
+              <svg class="w-5 h-5 pw-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12s3.75-6.75 9.75-6.75S21.75 12 21.75 12s-3.75 6.75-9.75 6.75S2.25 12 2.25 12z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <svg class="w-5 h-5 pw-eye-closed hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.58 10.58A3 3 0 0014.42 14.42M9.88 5.09A9.77 9.77 0 0112 4.88c6 0 9.75 7.12 9.75 7.12a17.3 17.3 0 01-3.11 4.19M6.23 6.23A17.1 17.1 0 002.25 12s3.75 7.12 9.75 7.12c1.48 0 2.86-.35 4.08-.95" />
+              </svg>
+            </button>
+          </div>
         </div>
         <button type="submit" class="btn-signal px-5 py-2.5 rounded-lg text-[14px] cursor-pointer">
           {t.portal.verifyBtn}
@@ -211,20 +233,93 @@ const t = translations[lang];
     });
   });
 
-  document.getElementById('btn-send-otp')?.addEventListener('click', async () => {
+  document.querySelectorAll('.pw-toggle-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = (btn as HTMLElement).dataset.pwTarget;
+      const input = targetId ? (document.getElementById(targetId) as HTMLInputElement | null) : null;
+      if (!input) return;
+      const reveal = input.type === 'password';
+      input.type = reveal ? 'text' : 'password';
+      btn.setAttribute('aria-pressed', String(reveal));
+      btn.setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
+      btn.querySelector('.pw-eye-open')?.classList.toggle('hidden', reveal);
+      btn.querySelector('.pw-eye-closed')?.classList.toggle('hidden', !reveal);
+    });
+  });
+
+  const otpCodeInput = document.getElementById('otp-code') as HTMLInputElement | null;
+  otpCodeInput?.addEventListener('input', () => {
+    const clean = otpCodeInput.value.replace(/\D/g, '').slice(0, 6);
+    if (otpCodeInput.value !== clean) otpCodeInput.value = clean;
+  });
+
+  const sendOtpBtn = document.getElementById('btn-send-otp') as HTMLButtonElement | null;
+  const otpEmailInput = document.getElementById('otp-email') as HTMLInputElement | null;
+  let otpCooldownTimer: number | null = null;
+  let otpSending = false;
+
+  function resetOtpCooldown() {
+    if (otpCooldownTimer !== null) {
+      window.clearInterval(otpCooldownTimer);
+      otpCooldownTimer = null;
+    }
+    if (sendOtpBtn) {
+      sendOtpBtn.disabled = false;
+      sendOtpBtn.textContent = sendOtpBtn.dataset.defaultLabel || 'Continue';
+    }
+  }
+
+  function startOtpCooldown(seconds = 60) {
+    if (otpCooldownTimer !== null) window.clearInterval(otpCooldownTimer);
+    if (!sendOtpBtn) return;
+    let remaining = Math.max(1, seconds);
+    sendOtpBtn.disabled = true;
+    sendOtpBtn.textContent = `Sent (${remaining}s)`;
+    otpCooldownTimer = window.setInterval(() => {
+      remaining -= 1;
+      if (remaining <= 0) {
+        resetOtpCooldown();
+      } else if (sendOtpBtn) {
+        sendOtpBtn.textContent = `Resend (${remaining}s)`;
+      }
+    }, 1000);
+  }
+
+  otpEmailInput?.addEventListener('input', () => {
+    if (!otpSending) resetOtpCooldown();
+  });
+
+  sendOtpBtn?.addEventListener('click', async () => {
+    if (otpSending || sendOtpBtn.disabled) return;
     hideAlert(authAlert);
-    const emailInput = document.getElementById('otp-email') as HTMLInputElement;
-    const email = emailInput?.value.trim();
+    const email = otpEmailInput?.value.trim() || '';
     if (!email) return showAlert(authAlert, 'Please enter your email address.', true);
 
-    const { ok, data } = await apiFetch('/auth/request-otp', {
-      method: 'POST',
-      body: JSON.stringify({ email, purpose: currentAuthMode === 'reset' ? 'reset' : 'signup' }),
-    });
+    otpSending = true;
+    sendOtpBtn.disabled = true;
+    sendOtpBtn.textContent = 'Sending...';
+    try {
+      const { ok, status, data } = await apiFetch('/auth/request-otp', {
+        method: 'POST',
+        body: JSON.stringify({ email, purpose: currentAuthMode === 'reset' ? 'reset' : 'signup' }),
+      });
 
-    if (!ok) return showAlert(authAlert, data.message || 'Unable to send code.', true);
-    showAlert(authAlert, data.message || 'Verification code sent.');
-    document.getElementById('otp-step-2')?.classList.remove('hidden');
+      if (!ok) {
+        if (status === 429) {
+          const waitMatch = String(data.message || '').match(/(\d+)\s*s/);
+          startOtpCooldown(waitMatch ? Number(waitMatch[1]) : 60);
+        } else {
+          resetOtpCooldown();
+        }
+        return showAlert(authAlert, data.message || 'Unable to send code.', true);
+      }
+
+      showAlert(authAlert, data.message || 'Verification code sent.');
+      document.getElementById('otp-step-2')?.classList.remove('hidden');
+      startOtpCooldown(Number(data.cooldownSeconds) || 60);
+    } finally {
+      otpSending = false;
+    }
   });
 
   document.getElementById('form-otp')?.addEventListener('submit', async (e) => {
@@ -232,8 +327,12 @@ const t = translations[lang];
     hideAlert(authAlert);
     const email = (document.getElementById('otp-email') as HTMLInputElement).value.trim();
     const nickname = (document.getElementById('otp-nickname') as HTMLInputElement)?.value.trim() || '';
-    const otp = (document.getElementById('otp-code') as HTMLInputElement).value.trim();
+    const otp = (document.getElementById('otp-code') as HTMLInputElement).value.replace(/\D/g, '');
     const password = (document.getElementById('otp-password') as HTMLInputElement).value;
+
+    if (!/^\d{6}$/.test(otp)) {
+      return showAlert(authAlert, 'Please enter the 6-digit verification code from your email.', true);
+    }
 
     const { ok, data } = await apiFetch('/auth/verify-otp', {
       method: 'POST',
@@ -241,6 +340,7 @@ const t = translations[lang];
     });
 
     if (!ok) return showAlert(authAlert, data.message || 'Verification failed.', true);
+    resetOtpCooldown();
     await loadSessionAndIps();
   });
 

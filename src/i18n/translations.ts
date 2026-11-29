@@ -18,10 +18,10 @@ export const translations = {
       protocolsDesc: 'Port bindings and trade-offs across VLESS REALITY, VMess, Trojan, OpenSSH, Dropbear, UDP Custom, DNSTT SlowDNS, and Dante SOCKS5.',
       pricingDesc: 'December 2-IP free access, then $3/₦3,000 monthly, $7.50/₦7,500 for 3 IPs or 3 months, and $30/₦30,000 yearly via Paystack or USDT.',
       changelogDesc: 'Dated engineering fixes and releases for autoscript-pro and imagitech-api.',
-      statusDesc: 'Live API, D1 licensing, and DNS provisioning health plus recorded incident notes.',
+      statusDesc: 'Live health checks for the licensing portal, verification edge, and DNS services.',
       aboutDesc: 'Maintainer notes, why autoscript-pro exists, plain-language terms, refund policy, and human support via vpn@imagitech.online.',
       portalDesc: 'Sign up with email, 6-digit OTP, and nickname to whitelist VPS IPs, swap servers, and inspect license status.',
-      supportDesc: 'Troubleshooting common errors and reaching a human via vpn@imagitech.online or @imagivpnbot.',
+      supportDesc: 'Troubleshooting common errors and reaching support via vpn@imagitech.online or Telegram @DR34_M3R.',
     },
     nav: {
       quickstart: 'Quickstart',
@@ -167,11 +167,11 @@ export const translations = {
           'Check service health after reboot with systemctl is-active imagitech-monitor imagitech-xray haproxy dropbear imagitech-ws imagitech-wss imagitech-udp-custom imagitech-dnstt.',
         ],
         sniTitle: 'REALITY SNI & key rotation',
-        sniBody: 'Default REALITY SNI is www.yahoo.com (secondary www.apple.com). To change SNI when an ISP blocks a domain, open menu -> Settings -> Change REALITY SNI. To rotate DNSTT keys manually, run /opt/imagitech/bin/dnstt-server -gen-key inside /opt/imagitech/core/keys and restart imagitech-dnstt.',
+        sniBody: 'Default REALITY SNI is www.yahoo.com (secondary www.apple.com). To change SNI when an ISP blocks a domain, open menu -> 3. Domain & SSL -> 3. Change REALITY SNI Domain. To rotate SlowDNS keys, open menu -> 3. Domain & SSL -> 6. Generate New SlowDNS Key.',
         tgTitle: 'Telegram bot pairing',
-        tgBody: 'Run menu -> Settings -> Telegram Controller and enter your @BotFather token and numeric Telegram chat ID. The daemon checks if imagitech-telegram is active before sending expiry alerts.',
+        tgBody: 'Run menu -> 7. Settings -> 7. Configure Telegram Bot Controller and enter your @BotFather token and numeric Telegram chat ID. The daemon checks if imagitech-telegram is active before sending expiry alerts.',
         backupTitle: 'Backup, restore & clean uninstall (rollback)',
-        backupBody: 'Backups encrypt /opt/imagitech/core/database.db, Xray configs, and TLS/DNSTT keys with AES-256-CBC into /opt/imagitech/backups/. To remove autoscript-pro cleanly from a machine, run imagitech sys uninstall.',
+        backupBody: 'Open menu -> 6. Backup & Restore to create an encrypted local backup (01), restore from backup (02), or configure Telegram/cloud backups (03 to 05), or run imagitech sys backup from CLI. To remove autoscript-pro cleanly, open menu -> 7. Settings -> 4. Uninstall Script (or run imagitech sys uninstall).',
       },
       clientsTitle: 'Recommended client apps',
       clientsSub: 'Match your operating system and import the URI or payload parameters printed after creating a user.',
@@ -234,12 +234,12 @@ export const translations = {
     },
     status: {
       title: 'System status',
-      sub: 'Live edge checks for licensing, D1 database, and DNS endpoints.',
+      sub: 'Live health checks for the licensing portal, verification edge, and DNS services.',
       incidentsTitle: 'Recorded incident & maintenance notes',
       incidents: [
-        { date: '2026-11-29', title: 'Moved bot conversation states from KV to D1', detail: 'Resolved intermittent September/October KV daily write quota errors by migrating state keys to Cloudflare D1 (100k writes/day allowance).' },
-        { date: '2026-07-26', title: 'Static binary rebuild for Ubuntu 20.04', detail: 'Eliminated GLIBC_2.34 startup failures on older LTS nodes; verified across live Ubuntu 20.04.3 LTS lifecycle test.' },
-        { date: '2026-07-14', title: 'Expired license alert deduplication', detail: 'Marked terminated rows before cleanup in cron.ts to prevent repeated hourly expiration messages.' },
+        { date: '2026-11-29', title: 'Bot state storage upgrade', detail: 'Migrated Telegram bot session state to a higher-capacity backend to eliminate intermittent rate-limit errors.' },
+        { date: '2026-07-26', title: 'Ubuntu 20.04 LTS compatibility fix', detail: 'Rebuilt core binaries statically to resolve startup errors on older Ubuntu 20.04 LTS nodes.' },
+        { date: '2026-07-14', title: 'Expired license alert deduplication', detail: 'Updated automated license cleanup to prevent duplicate expiration notifications.' },
       ],
     },
     about: {
@@ -251,7 +251,7 @@ export const translations = {
       termsList: [
         'Acceptable use: do not use licensed nodes for spam, malware distribution, phishing, or DDoS. Abuse reports against *.imagitech.online subdomains result in immediate license and DNS revocation.',
         'Privacy: the web portal stores only your email, nickname, PBKDF2 password hash, and licensed VPS IPs. VPN user credentials and bandwidth logs stay strictly on your own VPS SQLite database.',
-        'Human contact: email vpn@imagitech.online (monitored inbox) or reach the bot at @imagivpnbot.',
+        'Human contact: email vpn@imagitech.online or message @DR34_M3R on Telegram (use @imagivpnbot for automated license actions).',
       ],
     },
     portal: {
@@ -291,8 +291,8 @@ export const translations = {
     support: {
       title: 'Troubleshooting & support',
       sub: 'Answers for common server issues and how to reach a human.',
-      contactTitle: 'Human support',
-      contactBody: 'Email vpn@imagitech.online with your VPS OS version and any error output, or manage active IPs in @imagivpnbot.',
+      contactTitle: 'Support',
+      contactBody: 'Message @DR34_M3R on Telegram or email vpn@imagitech.online with your VPS OS version and any error output (use @imagivpnbot for automated license actions).',
       faqs: [
         {
           q: 'Why does Dropbear return "incorrect password" when I log in as root?',
@@ -326,10 +326,10 @@ export const translations = {
       protocolsDesc: 'VLESS REALITY、VMess、Trojan、OpenSSH、Dropbear、UDP Custom、SlowDNS 与 SOCKS5 端口与场景说明。',
       pricingDesc: '十二月免费绑定 2 个 IP；一月起月付 $3/₦3,000，3 IP 或季付 $7.50/₦7,500，年付 $30/₦30,000。',
       changelogDesc: 'autoscript-pro 与 imagitech-api 的版本更新记录与缺陷修复日志。',
-      statusDesc: '授权接口、D1 数据库与 DNS 解析的实时健康状态及历史记录。',
+      statusDesc: '授权门户、边缘验证服务与 DNS 的实时健康检查及历史记录。',
       aboutDesc: '维护者说明、项目背景、使用条款、退款政策以及 vpn@imagitech.online 人工支持。',
       portalDesc: '使用邮箱 6 位验证码与昵称注册，绑定或更换 VPS IP，并查询授权状态。',
-      supportDesc: '常见问题排查以及通过 vpn@imagitech.online 或 @imagivpnbot 联系人工支持。',
+      supportDesc: '常见问题排查以及通过 Telegram @DR34_M3R 或 vpn@imagitech.online 联系支持。',
     },
     nav: {
       quickstart: '快速开始',
@@ -475,11 +475,11 @@ export const translations = {
           '重启后检查服务状态：systemctl is-active imagitech-monitor imagitech-xray haproxy dropbear imagitech-ws imagitech-wss imagitech-udp-custom imagitech-dnstt。',
         ],
         sniTitle: 'REALITY SNI 与密钥轮换',
-        sniBody: '默认 SNI 为 www.yahoo.com（备用 www.apple.com）。如遇屏蔽可在 menu -> Settings 随时切换。如需轮换 DNSTT 密钥，在 /opt/imagitech/core/keys 下运行 dnstt-server -gen-key 并重启 imagitech-dnstt。',
+        sniBody: '默认 SNI 为 www.yahoo.com（备用 www.apple.com）。如需切换 SNI，请进入 menu -> 3. Domain & SSL -> 3. Change REALITY SNI Domain；如需轮换 SlowDNS 密钥，请进入 menu -> 3. Domain & SSL -> 6. Generate New SlowDNS Key。',
         tgTitle: '绑定 Telegram 机器人',
-        tgBody: '在 menu -> Settings -> Telegram Controller 填入 @BotFather Token 与您的数字 ID，即可远程开关账号与接收告警。',
-        backupTitle: '备份、迁移与彻底卸载',
-        backupBody: '运行 imagitech sys backup 可将数据库、Xray 配置与证书加密打包至 /opt/imagitech/backups/。如需完整卸载清理，运行 imagitech sys uninstall。',
+        tgBody: '在 menu -> 7. Settings -> 7. Configure Telegram Bot Controller 填入 @BotFather Token 与您的数字 ID，即可远程开关账号与接收告警。',
+        backupTitle: '备份、恢复与彻底卸载',
+        backupBody: '可在终端交互菜单进入 menu -> 6. Backup & Restore（支持本地加密备份 01、恢复 02 及 Telegram/云端备份 03-05），或运行 imagitech sys backup。如需完整卸载清理，进入 menu -> 7. Settings -> 4. Uninstall Script 或运行 imagitech sys uninstall。',
       },
       clientsTitle: '推荐客户端列表',
       clientsSub: '根据设备系统选择客户端并导入面板生成的配置链接。',
@@ -542,12 +542,12 @@ export const translations = {
     },
     status: {
       title: '服务状态',
-      sub: '实时检测授权接口、D1 数据库与 DNS 自动配置健康度。',
+      sub: '授权门户、验证边缘节点与 DNS 服务的实时健康检查。',
       incidentsTitle: '历史故障与维护记录',
       incidents: [
-        { date: '2026-11-29', title: '将机器人会话状态从 KV 迁至 D1', detail: '消除了高并发下 Cloudflare KV 每日写入限额报错。' },
-        { date: '2026-07-26', title: 'Ubuntu 20.04 静态二进制兼容修复', detail: '解决旧版 glibc 2.31 找不到 GLIBC_2.34 的问题。' },
-        { date: '2026-07-14', title: '修复到期提醒重复推送', detail: '在 cron.ts 删除记录前先标记 terminated，避免每小时重复提醒。' },
+        { date: '2026-11-29', title: '机器人会话存储升级', detail: '将 Telegram 机器人会话状态迁移至更高容量后端，消除了高并发下的间歇性限流报错。' },
+        { date: '2026-07-26', title: 'Ubuntu 20.04 LTS 兼容性修复', detail: '采用静态编译重建核心二进制，解决早期 Ubuntu 20.04 LTS 节点上的启动异常。' },
+        { date: '2026-07-14', title: '到期提醒去重优化', detail: '优化自动清理任务，避免同一服务器到期时重复发送提醒通知。' },
       ],
     },
     about: {
@@ -559,7 +559,7 @@ export const translations = {
       termsList: [
         '禁止滥用：严禁将授权节点用于垃圾邮件、恶意软件、钓鱼或 DDoS。针对 *.imagitech.online 子域名的滥用投诉将导致授权与 DNS 立即吊销。',
         '隐私保护：官网仅保存您的邮箱、昵称、PBKDF2 密码哈希与授权 VPS IP；所有 VPN 账号与流量明细仅保存在您自己的 VPS 本地 SQLite 中。',
-        '人工联系：vpn@imagitech.online 或 @imagivpnbot。',
+        '人工联系：vpn@imagitech.online 或 Telegram @DR34_M3R（自动化授权请使用 @imagivpnbot）。',
       ],
     },
     portal: {
@@ -595,8 +595,8 @@ export const translations = {
     support: {
       title: '故障排查与支持',
       sub: '常见问题说明与人工联系渠道。',
-      contactTitle: '联系我们',
-      contactBody: '请发送系统版本与报错截图至 vpn@imagitech.online，或使用 @imagivpnbot。',
+      contactTitle: '联系支持',
+      contactBody: '请通过 Telegram 联系 @DR34_M3R 或发送系统版本与报错至 vpn@imagitech.online（自助授权管理请用 @imagivpnbot）。',
       faqs: [
         { q: '为什么用 root 登录 Dropbear 提示密码错误？', a: 'Dropbear 开启了 -w 与 -g 禁用了 root 登录以防暴力破解。root 管理请走 OpenSSH 22 端口，109/143 仅用于 VPN 用户账号。' },
         { q: 'VLESS REALITY 安装后连不上怎么办？', a: '确认云厂商安全组已开放 TCP 443，并在 menu -> Settings 切换 SNI（默认 www.yahoo.com，备用 www.apple.com）。' },
@@ -618,10 +618,10 @@ export const translations = {
       protocolsDesc: 'Карта портов и сравнение VLESS REALITY, VMess, Trojan, OpenSSH, Dropbear, UDP Custom, SlowDNS и SOCKS5.',
       pricingDesc: 'Бесплатный декабрь на 2 IP; с 1 января $3/₦3,000 в месяц, $7.50/₦7,500 за 3 IP или 3 месяца, $30/₦30,000 в год.',
       changelogDesc: 'Датированный журнал исправлений и релизов autoscript-pro и imagitech-api.',
-      statusDesc: 'Текущий статус API, базы лицензий D1 и DNS, а также история инцидентов.',
+      statusDesc: 'Проверка состояния портала лицензирования, узла верификации и DNS-сервисов.',
       aboutDesc: 'О мейнтейнере, правилах сервиса, политике возврата и связи с человеком через vpn@imagitech.online.',
       portalDesc: 'Регистрация по email, 6-значному коду и никнейму для привязки и замены IP серверов.',
-      supportDesc: 'Диагностика ошибок и прямая поддержка по почте vpn@imagitech.online и в @imagivpnbot.',
+      supportDesc: 'Диагностика ошибок и поддержка через Telegram @DR34_M3R и почту vpn@imagitech.online.',
     },
     nav: {
       quickstart: 'Быстрый старт',
@@ -767,11 +767,11 @@ export const translations = {
           'Проверьте службы: systemctl is-active imagitech-monitor imagitech-xray haproxy dropbear imagitech-ws imagitech-wss imagitech-udp-custom imagitech-dnstt.',
         ],
         sniTitle: 'Смена SNI и ротация ключей',
-        sniBody: 'По умолчанию используется www.yahoo.com (резерв www.apple.com). Меняется в menu -> Settings. Для смены ключей DNSTT выполните dnstt-server -gen-key в /opt/imagitech/core/keys и перезапустите imagitech-dnstt.',
+        sniBody: 'По умолчанию используется www.yahoo.com (резерв www.apple.com); меняется в menu -> 3. Domain & SSL -> 3. Change REALITY SNI Domain. Для смены ключей SlowDNS перейдите в menu -> 3. Domain & SSL -> 6. Generate New SlowDNS Key.',
         tgTitle: 'Настройка Telegram-бота',
-        tgBody: 'Укажите токен от @BotFather и числовой ID в menu -> Settings -> Telegram Controller.',
-        backupTitle: 'Бэкап AES-256 и полное удаление',
-        backupBody: 'Команда imagitech sys backup сохраняет базу SQLite, ключи и сертификаты в /opt/imagitech/backups/. Для полного удаления выполните imagitech sys uninstall.',
+        tgBody: 'Укажите токен от @BotFather и числовой ID в menu -> 7. Settings -> 7. Configure Telegram Bot Controller.',
+        backupTitle: 'Бэкап AES-256, восстановление и удаление',
+        backupBody: 'В меню выберите menu -> 6. Backup & Restore (пункт 01 для создания бэкапа, 02 для восстановления, 03-05 для облака и Telegram) или выполните imagitech sys backup. Для полного удаления откройте menu -> 7. Settings -> 4. Uninstall Script или выполните imagitech sys uninstall.',
       },
       clientsTitle: 'Рекомендуемые клиенты',
       clientsSub: 'Установите приложение для вашей ОС и импортируйте конфиг из меню.',
@@ -834,12 +834,12 @@ export const translations = {
     },
     status: {
       title: 'Статус системы',
-      sub: 'Проверка доступности API лицензий, D1 и DNS в реальном времени.',
+      sub: 'Проверка работы портала лицензирования, узла верификации и DNS-сервисов.',
       incidentsTitle: 'Зафиксированные инциденты и работы',
       incidents: [
-        { date: '2026-11-29', title: 'Перенос состояний бота в Cloudflare D1', detail: 'Исключены сбои из-за дневного лимита записей KV.' },
-        { date: '2026-07-26', title: 'Статическая пересборка под Ubuntu 20.04', detail: 'Исправлен конфликт GLIBC_2.34 на старых хостах LTS.' },
-        { date: '2026-07-14', title: 'Исправление повторных уведомлений cron', detail: 'Записи помечаются как terminated до удаления.' },
+        { date: '2026-11-29', title: 'Обновление хранилища состояний бота', detail: 'Состояния сессий Telegram-бота перенесены на более производительный бэкенд для устранения периодических ограничений.' },
+        { date: '2026-07-26', title: 'Совместимость с Ubuntu 20.04 LTS', detail: 'Статическая пересборка основных бинарников устранила сбои запуска на старых узлах Ubuntu 20.04 LTS.' },
+        { date: '2026-07-14', title: 'Дедупликация уведомлений об истечении лицензии', detail: 'Обновлена автоматическая очистка лицензий для предотвращения повторных уведомлений.' },
       ],
     },
     about: {
@@ -851,7 +851,7 @@ export const translations = {
       termsList: [
         'Правила: запрещены спам, фишинг, вредоносное ПО и DDoS. При жалобах на поддомен *.imagitech.online лицензия и DNS отзываются немедленно.',
         'Данные: портал хранит только email, никнейм, хеш пароля PBKDF2 и привязанные IP. Пользователи VPN и трафик хранятся исключительно в вашей локальной базе SQLite.',
-        'Контакт: vpn@imagitech.online или бот @imagivpnbot.',
+        'Контакт: vpn@imagitech.online или Telegram @DR34_M3R (бот лицензирования: @imagivpnbot).',
       ],
     },
     portal: {
@@ -887,8 +887,8 @@ export const translations = {
     support: {
       title: 'Помощь и отладка',
       sub: 'Частые вопросы и прямая связь с разработчиком.',
-      contactTitle: 'Прямая связь',
-      contactBody: 'Отправьте версию ОС и текст ошибки на vpn@imagitech.online или откройте @imagivpnbot.',
+      contactTitle: 'Поддержка',
+      contactBody: 'Напишите @DR34_M3R в Telegram или отправьте версию ОС и текст ошибки на vpn@imagitech.online (авто-управление лицензиями: @imagivpnbot).',
       faqs: [
         { q: 'Почему Dropbear не пускает root?', a: 'Из-за флагов -w и -g для защиты от перебора. Используйте порт 22 (OpenSSH) для root и созданных VPN-пользователей для 109/143.' },
         { q: 'VLESS REALITY не соединяется после установки.', a: 'Откройте TCP 443 в файрволе провайдера и смените SNI на www.apple.com в menu -> Settings.' },
