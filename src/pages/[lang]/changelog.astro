@@ -22,13 +22,14 @@ const t = translations[lang];
     <div class="paper-card divide-y divide-[var(--border-rule)] rounded-xl">
       {t.changelog.entries.map((entry) => (
         <article class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
-          <div class="sm:col-span-3 flex sm:flex-col gap-2 items-baseline">
+          <div class="sm:col-span-4 flex flex-wrap sm:flex-col gap-2 items-baseline">
             <time class="font-mono text-[13.5px] font-semibold text-[var(--ink-primary)] tabular-nums">{entry.date}</time>
             <span class="inline-block px-2 py-0.5 rounded bg-[var(--bg-subtle)] border border-[var(--border-rule)] font-mono text-[12px] text-[var(--ink-muted)]">
               {entry.tag}
             </span>
+            <code class="font-mono text-[11.5px] text-[var(--accent-cobalt)] break-all">{entry.commit}</code>
           </div>
-          <p class="sm:col-span-9 t-body text-[var(--ink-muted)]">{entry.summary}</p>
+          <p class="sm:col-span-8 t-body text-[var(--ink-muted)]">{entry.summary}</p>
         </article>
       ))}
     </div>

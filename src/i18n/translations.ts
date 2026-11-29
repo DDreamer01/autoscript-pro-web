@@ -16,7 +16,7 @@ export const translations = {
       quickstartDesc: 'Copy-paste quickstart from a clean x86_64 VPS to your first working VLESS REALITY or SSH WebSocket connection, plus failure fixes.',
       docsDesc: 'Operational runbook for autoscript-pro: prerequisites, exact paths, rollback, key rotation, AES-256 backups, and client setup.',
       protocolsDesc: 'Port bindings and trade-offs across VLESS REALITY, VMess, Trojan, OpenSSH, Dropbear, UDP Custom, DNSTT SlowDNS, and Dante SOCKS5.',
-      pricingDesc: 'December 2-IP free access, then $3/N3,000 monthly, $7.50/N7,500 for 3 IPs or 3 months, and $30/N30,000 yearly via Paystack or USDT.',
+      pricingDesc: 'December 2-IP free access, then $3/₦3,000 monthly, $7.50/₦7,500 for 3 IPs or 3 months, and $30/₦30,000 yearly via Paystack or USDT.',
       changelogDesc: 'Dated engineering fixes and releases for autoscript-pro and imagitech-api.',
       statusDesc: 'Live API, D1 licensing, and DNS provisioning health plus recorded incident notes.',
       aboutDesc: 'Maintainer notes, why autoscript-pro exists, plain-language terms, refund policy, and human support via vpn@imagitech.online.',
@@ -222,14 +222,14 @@ export const translations = {
     },
     changelog: {
       title: 'Changelog',
-      sub: 'Dated fixes and releases pulled from repository history.',
+      sub: 'Dated commit log from our private autoscript-pro and imagitech-api repositories (delivered via /install.sh and live API).',
       entries: [
-        { date: '2026-11-29', tag: 'Web + API', summary: 'Launched pro.imagitech.online with 6-digit email OTP signup, nickname onboarding, IP swapping with automatic Cloudflare A/NS updates, and D1-backed bot state storage.' },
-        { date: '2026-11-05', tag: 'Monitoring', summary: 'Fixed Bash subshell counter reset on Top Users leaderboard and added journalctl fallback for Failed Login Attempts on systems without /var/log/auth.log.' },
-        { date: '2026-11-05', tag: 'Cloudflare KV', summary: 'Extended license cache TTL to 6h and migrated @imagivpnbot conversation state to D1, eliminating 1,000/day KV write-limit exhaustion.' },
-        { date: '2026-07-26', tag: 'Portability', summary: 'Compiled imagitech_core as a static binary (gcc -O3 -static) fixing GLIBC_2.34 errors on Ubuntu 20.04, and switched Python daemons off /tmp PyInstaller unpacking.' },
-        { date: '2026-07-23', tag: 'Xray REALITY', summary: 'Changed default VLESS REALITY SNI from www.microsoft.com to www.yahoo.com (secondary www.apple.com) so tunnels connect immediately post-install.' },
-        { date: '2026-07-16', tag: 'Installer', summary: 'Fixed DNSTT key generation stdout leak, duplicate logrotate rules, and missing ws-proxy/wss-injector restarts during sys update.' },
+        { date: '2026-11-29', tag: 'Web + API', commit: 'autoscript-pro-web@8aff894 / imagitech-api@bbfa76b', summary: 'Launched pro.imagitech.online with 6-digit email OTP signup, nickname onboarding, IP swapping with automatic Cloudflare A/NS updates, and D1-backed bot state storage.' },
+        { date: '2026-11-05', tag: 'Monitoring', commit: 'autoscript-pro@1cbde20', summary: 'Fixed Bash subshell counter reset on Top Users leaderboard and added journalctl fallback for Failed Login Attempts on systems without /var/log/auth.log.' },
+        { date: '2026-11-05', tag: 'Cloudflare KV', commit: 'imagitech-api@9c8e9eb', summary: 'Extended license cache TTL to 6h and migrated @imagivpnbot conversation state to D1, eliminating 1,000/day KV write-limit exhaustion.' },
+        { date: '2026-07-26', tag: 'Portability', commit: 'autoscript-pro@9e11a46', summary: 'Compiled imagitech_core as a static binary (gcc -O3 -static) fixing GLIBC_2.34 errors on Ubuntu 20.04, and switched Python daemons off /tmp PyInstaller unpacking.' },
+        { date: '2026-07-23', tag: 'Xray REALITY', commit: 'autoscript-pro@054845b', summary: 'Changed default VLESS REALITY SNI from www.microsoft.com to www.yahoo.com (secondary www.apple.com) so tunnels connect immediately post-install.' },
+        { date: '2026-07-16', tag: 'Installer', commit: 'autoscript-pro@324e0c0', summary: 'Fixed DNSTT key generation stdout leak, duplicate logrotate rules, and missing ws-proxy/wss-injector restarts during sys update.' },
       ],
     },
     status: {
@@ -246,7 +246,7 @@ export const translations = {
       title: 'About ImagiTech',
       sub: 'Who builds autoscript-pro, why it exists, and how to reach a human.',
       maintainerTitle: 'Maintainer',
-      maintainerBody: 'Built and maintained by †hε drεαmεr under ImagiTech. autoscript-pro started as an internal automation script for keeping personal SSH, Xray REALITY, and SlowDNS nodes reliable in censored networks without wrestling with Cloudflare DNS panels every time a VPS rotated.',
+      maintainerBody: 'Built and maintained by thedreamer at ImagiTech (vpn@imagitech.online). autoscript-pro started as an internal automation script for keeping personal SSH, Xray REALITY, and SlowDNS nodes reliable in censored networks without wrestling with Cloudflare DNS panels every time a VPS rotated.',
       termsTitle: 'Plain-language terms',
       termsList: [
         'Acceptable use: do not use licensed nodes for spam, malware distribution, phishing, or DDoS. Abuse reports against *.imagitech.online subdomains result in immediate license and DNS revocation.',
@@ -314,7 +314,7 @@ export const translations = {
     },
     footer: {
       rights: 'ImagiTech autoscript-pro',
-      maintainer: 'Maintained by †hε drεαmεr · Bring your own VPS',
+      maintainer: 'Maintained by thedreamer · Bring your own VPS',
     },
   },
   zh: {
@@ -530,14 +530,14 @@ export const translations = {
     },
     changelog: {
       title: '更新日志',
-      sub: '按日期记录的真实修复与版本发布。',
+      sub: '来自私有仓库 autoscript-pro 与 imagitech-api 的真实提交记录（通过 /install.sh 与在线 API 发布）。',
       entries: [
-        { date: '2026-11-29', tag: 'Web + API', summary: '上线 pro.imagitech.online，支持 6 位邮箱验证码、昵称欢迎页、自助换 IP 与 Cloudflare A/NS 联动以及 D1 状态存储。' },
-        { date: '2026-11-05', tag: 'Monitoring', summary: '修复 Top Users 排行榜子 Shell 计数重置 bug，并添加 journalctl 登录日志回退。' },
-        { date: '2026-11-05', tag: 'Cloudflare KV', summary: '将授权缓存 TTL 延长至 6 小时并把机器人状态迁入 D1，彻底解决 KV 每日 1,000 次写入上限问题。' },
-        { date: '2026-07-26', tag: 'Portability', summary: '使用 gcc -O3 -static 静态编译 imagitech_core，修复 Ubuntu 20.04 GLIBC_2.34 报错并去除 /tmp PyInstaller 解包依赖。' },
-        { date: '2026-07-23', tag: 'Xray REALITY', summary: '将默认 REALITY SNI 由 www.microsoft.com 调整为 www.yahoo.com，实现装完即连。' },
-        { date: '2026-07-16', tag: 'Installer', summary: '修复 DNSTT 密钥生成标准输出泄漏、重复 logrotate 配置以及更新未重启 WS 服务的问题。' },
+        { date: '2026-11-29', tag: 'Web + API', commit: 'autoscript-pro-web@8aff894 / imagitech-api@bbfa76b', summary: '上线 pro.imagitech.online，支持 6 位邮箱验证码、昵称欢迎页、自助换 IP 与 Cloudflare A/NS 联动以及 D1 状态存储。' },
+        { date: '2026-11-05', tag: 'Monitoring', commit: 'autoscript-pro@1cbde20', summary: '修复 Top Users 排行榜子 Shell 计数重置 bug，并添加 journalctl 登录日志回退。' },
+        { date: '2026-11-05', tag: 'Cloudflare KV', commit: 'imagitech-api@9c8e9eb', summary: '将授权缓存 TTL 延长至 6 小时并把机器人状态迁入 D1，彻底解决 KV 每日 1,000 次写入上限问题。' },
+        { date: '2026-07-26', tag: 'Portability', commit: 'autoscript-pro@9e11a46', summary: '使用 gcc -O3 -static 静态编译 imagitech_core，修复 Ubuntu 20.04 GLIBC_2.34 报错并去除 /tmp PyInstaller 解包依赖。' },
+        { date: '2026-07-23', tag: 'Xray REALITY', commit: 'autoscript-pro@054845b', summary: '将默认 REALITY SNI 由 www.microsoft.com 调整为 www.yahoo.com，实现装完即连。' },
+        { date: '2026-07-16', tag: 'Installer', commit: 'autoscript-pro@324e0c0', summary: '修复 DNSTT 密钥生成标准输出泄漏、重复 logrotate 配置以及更新未重启 WS 服务的问题。' },
       ],
     },
     status: {
@@ -554,7 +554,7 @@ export const translations = {
       title: '关于 ImagiTech',
       sub: '维护者信息、设计初衷与人工联系渠道。',
       maintainerTitle: '维护者',
-      maintainerBody: '由 †hε drεαmεr 维护。autoscript-pro 最初是为了在强封锁网络中快速部署高可用的 SSH、Xray REALITY 与 SlowDNS 节点，免去每次换 VPS 都手动配置 Cloudflare DNS 的麻烦。',
+      maintainerBody: '由 ImagiTech 团队成员 thedreamer 维护（vpn@imagitech.online）。autoscript-pro 最初是为了在强封锁网络中快速部署高可用的 SSH、Xray REALITY 与 SlowDNS 节点，免去每次换 VPS 都手动配置 Cloudflare DNS 的麻烦。',
       termsTitle: '简明使用条款',
       termsList: [
         '禁止滥用：严禁将授权节点用于垃圾邮件、恶意软件、钓鱼或 DDoS。针对 *.imagitech.online 子域名的滥用投诉将导致授权与 DNS 立即吊销。',
@@ -606,7 +606,7 @@ export const translations = {
     },
     footer: {
       rights: 'ImagiTech autoscript-pro',
-      maintainer: '由 †hε drεαmεr 维护 · 自备 VPS 方案',
+      maintainer: '由 thedreamer 维护 · 自备 VPS 方案',
     },
   },
   ru: {
@@ -822,14 +822,14 @@ export const translations = {
     },
     changelog: {
       title: 'Журнал изменений',
-      sub: 'Датированные исправления и релизы из истории репозитория.',
+      sub: 'Датированные коммиты из закрытых репозиториев autoscript-pro и imagitech-api (доставка через /install.sh и API).',
       entries: [
-        { date: '2026-11-29', tag: 'Web + API', summary: 'Запущен pro.imagitech.online: 6-значный email OTP, никнейм, замена IP с обновлением Cloudflare A/NS и хранение состояний бота в D1.' },
-        { date: '2026-11-05', tag: 'Monitoring', summary: 'Исправлен сброс счетчика в таблице лидеров трафика и добавлен fallback на journalctl при отсутствии /var/log/auth.log.' },
-        { date: '2026-11-05', tag: 'Cloudflare KV', summary: 'Кэш лицензий увеличен до 6 часов, состояния бота перенесены в D1 (решена проблема лимита 1 000 записей KV).' },
-        { date: '2026-07-26', tag: 'Portability', summary: 'Статическая сборка imagitech_core (-static) устранила сбои GLIBC_2.34 на Ubuntu 20.04.' },
-        { date: '2026-07-23', tag: 'Xray REALITY', summary: 'SNI по умолчанию изменен с www.microsoft.com на www.yahoo.com (резерв www.apple.com).' },
-        { date: '2026-07-16', tag: 'Installer', summary: 'Убрана утечка ключей DNSTT при генерации и добавлен перезапуск ws/wss при обновлении.' },
+        { date: '2026-11-29', tag: 'Web + API', commit: 'autoscript-pro-web@8aff894 / imagitech-api@bbfa76b', summary: 'Запущен pro.imagitech.online: 6-значный email OTP, никнейм, замена IP с обновлением Cloudflare A/NS и хранение состояний бота в D1.' },
+        { date: '2026-11-05', tag: 'Monitoring', commit: 'autoscript-pro@1cbde20', summary: 'Исправлен сброс счетчика в таблице лидеров трафика и добавлен fallback на journalctl при отсутствии /var/log/auth.log.' },
+        { date: '2026-11-05', tag: 'Cloudflare KV', commit: 'imagitech-api@9c8e9eb', summary: 'Кэш лицензий увеличен до 6 часов, состояния бота перенесены в D1 (решена проблема лимита 1 000 записей KV).' },
+        { date: '2026-07-26', tag: 'Portability', commit: 'autoscript-pro@9e11a46', summary: 'Статическая сборка imagitech_core (-static) устранила сбои GLIBC_2.34 на Ubuntu 20.04.' },
+        { date: '2026-07-23', tag: 'Xray REALITY', commit: 'autoscript-pro@054845b', summary: 'SNI по умолчанию изменен с www.microsoft.com на www.yahoo.com (резерв www.apple.com).' },
+        { date: '2026-07-16', tag: 'Installer', commit: 'autoscript-pro@324e0c0', summary: 'Убрана утечка ключей DNSTT при генерации и добавлен перезапуск ws/wss при обновлении.' },
       ],
     },
     status: {
@@ -846,7 +846,7 @@ export const translations = {
       title: 'О проекте ImagiTech',
       sub: 'Кто поддерживает скрипт, зачем он нужен и как связаться напрямую.',
       maintainerTitle: 'Мейнтейнер',
-      maintainerBody: 'Поддерживается †hε drεαmεr в рамках ImagiTech. autoscript-pro создан для быстрого развертывания личных узлов SSH, Xray REALITY и SlowDNS без ручной настройки DNS при каждом переезде сервера.',
+      maintainerBody: 'Поддерживается thedreamer в ImagiTech (vpn@imagitech.online). autoscript-pro создан для быстрого развертывания личных узлов SSH, Xray REALITY и SlowDNS без ручной настройки DNS при каждом переезде сервера.',
       termsTitle: 'Условия и приватность',
       termsList: [
         'Правила: запрещены спам, фишинг, вредоносное ПО и DDoS. При жалобах на поддомен *.imagitech.online лицензия и DNS отзываются немедленно.',
@@ -898,7 +898,7 @@ export const translations = {
     },
     footer: {
       rights: 'ImagiTech autoscript-pro',
-      maintainer: 'Поддержка: †hε drεαmεr · Собственный VPS',
+      maintainer: 'Поддержка: thedreamer · Собственный VPS',
     },
   },
 } as const;

@@ -1,28 +1,19 @@
 ---
 import type { Locale } from '../i18n/translations';
-import { translations } from '../i18n/translations';
 
 interface Props {
   lang: Locale;
 }
 
 const { lang } = Astro.props;
-const t = translations[lang];
 ---
 
-<div class="w-full max-w-5xl">
+<div class="w-full max-w-5xl" data-lang={lang}>
   <div class="paper-card rounded-xl overflow-hidden text-left">
     <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-[var(--border-rule)] bg-[var(--bg-subtle)]">
-      <div class="flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-[var(--border-rule)]" aria-hidden="true"></span>
-        <span class="w-2.5 h-2.5 rounded-full bg-[var(--border-rule)]" aria-hidden="true"></span>
-        <span class="w-2.5 h-2.5 rounded-full bg-[var(--border-rule)]" aria-hidden="true"></span>
-        <span class="ml-2 font-mono text-[13px] text-[var(--ink-muted)]">root@ubuntu20-vps:~</span>
-      </div>
-
       <div
         role="tablist"
-        aria-label="Terminal views"
+        aria-label="Command and output views"
         class="no-scrollbar inline-flex rounded-lg border border-[var(--border-rule)] bg-[var(--bg-paper)] p-0.5 overflow-x-auto max-w-full"
       >
         <button
@@ -32,7 +23,7 @@ const t = translations[lang];
           data-tab="install"
           class="hud-tab tab-pill is-active px-3 py-1 rounded-md text-[13px] font-mono cursor-pointer transition-[background-color,color] duration-150 whitespace-nowrap"
         >
-          install.sh
+          install.sh output
         </button>
         <button
           type="button"
@@ -41,7 +32,7 @@ const t = translations[lang];
           data-tab="menu"
           class="hud-tab tab-pill px-3 py-1 rounded-md text-[13px] font-mono cursor-pointer transition-[background-color,color] duration-150 whitespace-nowrap"
         >
-          menu
+          menu screenshot
         </button>
         <button
           type="button"
@@ -50,7 +41,7 @@ const t = translations[lang];
           data-tab="cli"
           class="hud-tab tab-pill px-3 py-1 rounded-md text-[13px] font-mono cursor-pointer transition-[background-color,color] duration-150 whitespace-nowrap"
         >
-          user add
+          imagitech user add
         </button>
         <button
           type="button"
@@ -59,14 +50,24 @@ const t = translations[lang];
           data-tab="backup"
           class="hud-tab tab-pill px-3 py-1 rounded-md text-[13px] font-mono cursor-pointer transition-[background-color,color] duration-150 whitespace-nowrap"
         >
-          backup
+          imagitech sys backup
         </button>
       </div>
+
+      <button
+        id="ref-copy-btn"
+        type="button"
+        data-cmd="bash <(curl -sL https://vpn.imagitech.online/install.sh)"
+        class="px-3 py-1 rounded-md border border-[var(--border-rule)] bg-[var(--bg-card)] text-[12.5px] font-mono text-[var(--ink-primary)] hover:border-[var(--border-strong)] cursor-pointer whitespace-nowrap"
+      >
+        Copy command
+      </button>
     </div>
+    <span id="ref-copy-status" class="sr-only" aria-live="polite"></span>
 
     <div class="bg-[var(--bg-terminal)] text-[#E6E4DD] p-4 sm:p-6 font-mono text-[12.5px] sm:text-[13.5px] leading-relaxed overflow-x-auto min-h-[290px]">
       <div class="hud-panel" data-panel="install">
-        <div class="text-[#9CA3AF] mb-2">$ bash &lt;(curl -sL https://vpn.imagitech.online/install.sh)</div>
+        <div class="text-[#9CA3AF] mb-2">bash &lt;(curl -sL https://vpn.imagitech.online/install.sh)</div>
         <div class="text-[#7DD3FC]">[*] Detected OS: Ubuntu 20.04.3 LTS | Arch: amd64 | Interface: eth0</div>
         <div class="text-[#7DD3FC]">[*] Checking server IP license...</div>
         <div class="text-[#6EE7B7]">[OK] License ACTIVE! Valid until 2027-01-01</div>
@@ -85,7 +86,7 @@ const t = translations[lang];
         <div class="flex justify-center">
           <img
             src="/images/menu-dashboard.png"
-            alt="Screenshot of the ImagiTech autoscript-pro live terminal menu running on Ubuntu 20.04 showing active SSH, Dropbear, WebSocket, Xray, and bandwidth telemetry"
+            alt="Screenshot of the ImagiTech autoscript-pro live terminal menu running on Ubuntu 24.04.4 LTS showing active SSH, Dropbear, WebSocket, Xray, and bandwidth telemetry"
             loading="lazy"
             class="w-full max-w-md rounded-lg border border-[var(--border-terminal)] h-auto"
           />
@@ -93,7 +94,7 @@ const t = translations[lang];
       </div>
 
       <div class="hud-panel hidden" data-panel="cli">
-        <div class="text-[#9CA3AF] mb-2">$ imagitech user add alice Pass99! 30 2 50</div>
+        <div class="text-[#9CA3AF] mb-2">imagitech user add alice Pass99! 30 2 50</div>
         <div class="text-[#6EE7B7]">[OK] Account created in SQLite &amp; OS shadow</div>
         <div class="text-[#D1D5DB] mt-2">Username   : <span class="text-[#F9FAFB]">alice</span></div>
         <div class="text-[#D1D5DB]">Expires    : <span class="text-[#F9FAFB]">30 days</span></div>
@@ -103,11 +104,11 @@ const t = translations[lang];
       </div>
 
       <div class="hud-panel hidden" data-panel="backup">
-        <div class="text-[#9CA3AF] mb-2">$ imagitech sys backup</div>
+        <div class="text-[#9CA3AF] mb-2">imagitech sys backup</div>
         <div class="text-[#D1D5DB]">[*] Exporting SQLite database, Xray keys, and TLS certificates...</div>
         <div class="text-[#D1D5DB]">[*] Encrypting archive with AES-256-CBC...</div>
         <div class="text-[#6EE7B7]">[OK] Saved: /opt/imagitech/backups/imagitech_backup_20261129.tar.gz.enc</div>
-        <div class="text-[#9CA3AF] mt-3">$ imagitech sys restore imagitech_backup_20261129.tar.gz.enc</div>
+        <div class="text-[#9CA3AF] mt-3">imagitech sys restore imagitech_backup_20261129.tar.gz.enc</div>
         <div class="text-[#6EE7B7]">[OK] All user accounts, quotas, and keys restored cleanly.</div>
       </div>
     </div>
@@ -117,10 +118,19 @@ const t = translations[lang];
 <script>
   const tabs = document.querySelectorAll('.hud-tab');
   const panels = document.querySelectorAll('.hud-panel');
+  const refCopyBtn = document.getElementById('ref-copy-btn') as HTMLButtonElement | null;
+  const refCopyStatus = document.getElementById('ref-copy-status');
+
+  const cmdByTab: Record<string, string> = {
+    install: 'bash <(curl -sL https://vpn.imagitech.online/install.sh)',
+    menu: 'menu',
+    cli: 'imagitech user add alice Pass99! 30 2 50',
+    backup: 'imagitech sys backup',
+  };
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      const target = (tab as HTMLElement).dataset.tab;
+      const target = (tab as HTMLElement).dataset.tab || 'install';
 
       tabs.forEach((el) => {
         const isTarget = el === tab;
@@ -132,6 +142,21 @@ const t = translations[lang];
         const match = (panel as HTMLElement).dataset.panel === target;
         panel.classList.toggle('hidden', !match);
       });
+
+      if (refCopyBtn && cmdByTab[target]) {
+        refCopyBtn.dataset.cmd = cmdByTab[target];
+      }
     });
+  });
+
+  refCopyBtn?.addEventListener('click', async () => {
+    const val = refCopyBtn.dataset.cmd || '';
+    await navigator.clipboard.writeText(val);
+    refCopyBtn.textContent = 'Copied';
+    if (refCopyStatus) refCopyStatus.textContent = 'Copied';
+    setTimeout(() => {
+      refCopyBtn.textContent = 'Copy command';
+      if (refCopyStatus) refCopyStatus.textContent = '';
+    }, 1600);
   });
 </script>
