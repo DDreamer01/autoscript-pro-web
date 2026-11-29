@@ -44,7 +44,7 @@ const canonicalUrl = `https://pro.imagitech.online${canonicalPath}`;
       (function () {
         try {
           var saved = localStorage.getItem('imagitech-theme');
-          var dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var dark = saved === 'dark';
           document.documentElement.classList.toggle('dark', dark);
           var m = document.getElementById('meta-theme-color');
           if (m) m.setAttribute('content', dark ? '#0E1522' : '#F6F4EF');
