@@ -9,6 +9,18 @@ export function getStaticPaths() {
 const { lang } = Astro.params as { lang: Locale };
 const t = translations[lang];
 const docsBase = `/${lang}/docs`;
+
+const PROVIDER_URLS: Record<string, string> = {
+  Datalix: 'https://datalix.de/',
+  DigitalOcean: 'https://www.digitalocean.com/',
+  Linode: 'https://www.linode.com/',
+  Azure: 'https://azure.microsoft.com/',
+  AWS: 'https://aws.amazon.com/',
+};
+
+function splitProviderHeading(name: string) {
+  return name.split(/(Datalix|DigitalOcean|Linode|Azure|AWS)/g).filter(Boolean);
+}
 ---
 
 <DocsShell lang={lang} activeSection="learn" pageTitle={t.docs.sidebarLearn} description={t.meta.docsDesc}>
@@ -24,7 +36,23 @@ const docsBase = `/${lang}/docs`;
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {t.docs.learnContent.providers.map((p) => (
           <div class="paper-card rounded-xl p-5">
-            <h3 class="text-[16px] font-bold text-[var(--ink-primary)]">{p.name}</h3>
+            <h3 class="text-[16px] font-bold text-[var(--ink-primary)]">
+              {splitProviderHeading(p.name).map((part) =>
+                PROVIDER_URLS[part] ? (
+                  <a
+                    href={PROVIDER_URLS[part]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent-cobalt)] hover:decoration-[var(--accent-cobalt)] transition-colors duration-150"
+                  >
+                    <span>{part}</span>
+                    <span aria-hidden="true" class="text-[12px] text-[var(--ink-muted)]">↗</span>
+                  </a>
+                ) : (
+                  <span>{part}</span>
+                )
+              )}
+            </h3>
             <p class="mt-1.5 t-sm text-[var(--ink-muted)]">{p.note}</p>
           </div>
         ))}

@@ -159,12 +159,12 @@ const base = `/${lang}`;
         </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-5">
         {t.home.plans.map((plan) => (
-          <div class="paper-card rounded-xl p-6 flex flex-col justify-between">
+          <div class="paper-card rounded-xl p-5 xl:p-6 flex flex-col justify-between">
             <div>
               <h3 class="text-[16px] font-bold text-[var(--ink-primary)]">{plan.name}</h3>
-              <p class="mt-3 text-[22px] font-bold text-[var(--ink-primary)] tabular-nums">{plan.price}</p>
+              <p class="mt-3 text-[19px] xl:text-[21px] font-bold text-[var(--ink-primary)] tabular-nums whitespace-nowrap">{plan.price}</p>
               <p class="mt-1 font-mono text-[12.5px] text-[var(--ink-muted)]">{plan.meta}</p>
             </div>
             <p class="mt-4 pt-4 border-t border-[var(--border-rule)] text-[14px] text-[var(--ink-muted)]">{plan.note}</p>
