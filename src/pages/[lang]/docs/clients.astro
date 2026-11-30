@@ -1,5 +1,6 @@
 ---
 import DocsShell from '../../../components/DocsShell.astro';
+import YouTubeWalkthrough from '../../../components/YouTubeWalkthrough.astro';
 import { LOCALES, translations, type Locale } from '../../../i18n/translations';
 
 export function getStaticPaths() {
@@ -38,19 +39,43 @@ const docsBase = `/${lang}/docs`;
       </div>
     </section>
 
-    <section id="video-demos" class="scroll-mt-24 space-y-4 pt-8 border-t border-[var(--border-rule)]">
-      <h2 class="t-h2">{t.docs.videosTitle}</h2>
-      <p class="t-body text-[var(--ink-muted)]">{t.docs.videosSub}</p>
+    <section id="video-demos" class="scroll-mt-24 space-y-6 pt-8 border-t border-[var(--border-rule)]">
+      <div>
+        <h2 class="t-h2">{t.docs.videosTitle}</h2>
+        <p class="mt-1 t-body text-[var(--ink-muted)]">{t.docs.videosSub}</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <YouTubeWalkthrough
+          videoId="yjg_QeqZ6JY"
+          badge={t.docs.walkthroughs.azureBadge}
+          title={t.docs.walkthroughs.azureTitle}
+          subtitle={t.docs.walkthroughs.azureSub}
+          duration="2:44"
+          posterSrc="/images/thumb-azure-vm.png"
+          watchLabel={t.docs.walkthroughs.watchOnYt}
+        />
+        <YouTubeWalkthrough
+          videoId="n7qCnfMJEC0"
+          badge={t.docs.walkthroughs.installBadge}
+          title={t.docs.walkthroughs.installTitle}
+          subtitle={t.docs.walkthroughs.installSub}
+          duration="3:15"
+          posterSrc="/images/thumb-install-vpn.png"
+          watchLabel={t.docs.walkthroughs.watchOnYt}
+        />
+      </div>
+
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {t.docs.videoSlots.map((slot) => (
-          <div class="paper-card rounded-xl p-5 flex flex-col justify-between min-h-[150px]">
-            <div class="w-10 h-10 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-rule)] flex items-center justify-center text-[var(--accent-signal)]">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <div class="paper-card rounded-xl p-5 flex flex-col justify-between min-h-[140px]">
+            <div class="w-9 h-9 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-rule)] flex items-center justify-center text-[var(--accent-signal)]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M8 5v14l11-7z" />
               </svg>
             </div>
-            <div class="mt-4">
-              <h3 class="text-[15px] font-semibold text-[var(--ink-primary)]">{slot.title}</h3>
+            <div class="mt-3">
+              <h3 class="text-[14.5px] font-semibold text-[var(--ink-primary)]">{slot.title}</h3>
               <p class="mt-1 t-sm text-[var(--ink-muted)]">{slot.status}</p>
             </div>
           </div>

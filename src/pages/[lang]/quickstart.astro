@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import YouTubeWalkthrough from '../../components/YouTubeWalkthrough.astro';
 import { LOCALES, translations, type Locale } from '../../i18n/translations';
 
 export function getStaticPaths() {
@@ -43,6 +44,33 @@ const t = translations[lang];
         </div>
       ))}
       <span id="qs-copy-status" class="sr-only" aria-live="polite"></span>
+    </section>
+
+    <section class="space-y-4">
+      <div>
+        <h2 class="t-h2">{t.docs.walkthroughs.sectionTitle}</h2>
+        <p class="mt-1 t-body text-[var(--ink-muted)]">{t.docs.walkthroughs.sectionSub}</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <YouTubeWalkthrough
+          videoId="yjg_QeqZ6JY"
+          badge={t.docs.walkthroughs.azureBadge}
+          title={t.docs.walkthroughs.azureTitle}
+          subtitle={t.docs.walkthroughs.azureSub}
+          duration="2:44"
+          posterSrc="/images/thumb-azure-vm.png"
+          watchLabel={t.docs.walkthroughs.watchOnYt}
+        />
+        <YouTubeWalkthrough
+          videoId="n7qCnfMJEC0"
+          badge={t.docs.walkthroughs.installBadge}
+          title={t.docs.walkthroughs.installTitle}
+          subtitle={t.docs.walkthroughs.installSub}
+          duration="3:15"
+          posterSrc="/images/thumb-install-vpn.png"
+          watchLabel={t.docs.walkthroughs.watchOnYt}
+        />
+      </div>
     </section>
 
     <section class="space-y-4">
