@@ -99,22 +99,42 @@ function splitClientApps(apps: string) {
           posterSrc="/images/thumb-install-vpn.png"
           watchLabel={t.docs.walkthroughs.watchOnYt}
         />
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        {t.docs.videoSlots.map((slot) => (
-          <div class="paper-card rounded-xl p-5 flex flex-col justify-between min-h-[140px]">
-            <div class="w-9 h-9 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-rule)] flex items-center justify-center text-[var(--accent-signal)]">
-              <svg width="16" height="16" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-            </div>
-            <div class="mt-3">
-              <h3 class="text-[14.5px] font-semibold text-[var(--ink-primary)]">{slot.title}</h3>
-              <p class="mt-1 t-sm text-[var(--ink-muted)]">{slot.status}</p>
-            </div>
-          </div>
-        ))}
+        <YouTubeWalkthrough
+          videoId="YrTdbk09IFY"
+          badge={t.docs.walkthroughs.linuxBadge}
+          title={t.docs.walkthroughs.linuxTitle}
+          subtitle={t.docs.walkthroughs.linuxSub}
+          duration="8:48"
+          posterSrc="/images/thumb-linux-v2rayn.png"
+          watchLabel={t.docs.walkthroughs.watchOnYt}
+        />
+        <YouTubeWalkthrough
+          videoId="I4QxEGeSbGI"
+          badge={t.docs.walkthroughs.androidBadge}
+          title={t.docs.walkthroughs.androidTitle}
+          subtitle={t.docs.walkthroughs.androidSub}
+          duration="11:11"
+          posterSrc="/images/thumb-android-clients.png"
+          watchLabel={t.docs.walkthroughs.watchOnYt}
+        />
+        <YouTubeWalkthrough
+          videoId="jfqCZWbXJsc"
+          badge={t.docs.walkthroughs.windowsBadge}
+          title={t.docs.walkthroughs.windowsTitle}
+          subtitle={t.docs.walkthroughs.windowsSub}
+          duration="5:39"
+          posterSrc="/images/thumb-windows-hiddify.png"
+          watchLabel={t.docs.walkthroughs.watchOnYt}
+        />
+        <YouTubeWalkthrough
+          videoId="dsxZuoqHnE4"
+          badge={t.docs.walkthroughs.telegramBadge}
+          title={t.docs.walkthroughs.telegramTitle}
+          subtitle={t.docs.walkthroughs.telegramSub}
+          duration="5:15"
+          posterSrc="/images/thumb-telegram-bot.png"
+          watchLabel={t.docs.walkthroughs.watchOnYt}
+        />
       </div>
     </section>
 
