@@ -10,6 +10,25 @@ export function getStaticPaths() {
 const { lang } = Astro.params as { lang: Locale };
 const t = translations[lang];
 const docsBase = `/${lang}/docs`;
+
+const CLIENT_URLS: Record<string, string> = {
+  NapsternetV: 'https://play.google.com/store/apps/details?id=com.napsternetlabs.napsternetv',
+  'HTTP Custom': 'https://play.google.com/store/apps/details?id=xyz.easypro.httpcustom',
+  'SSH Custom': 'https://play.google.com/store/apps/details?id=dev.epro.ssc',
+  Happ: 'https://www.happ.su/',
+  Tun2Socks5: 'https://play.google.com/store/apps/details?id=com.elseplus.tun2socks',
+  v2rayN: 'https://github.com/2dust/v2rayN',
+  Hiddify: 'https://hiddify.com/',
+  NetMod: 'https://sourceforge.net/projects/netmod/',
+  Nekoray: 'https://github.com/MatsuriDayo/nekoray',
+  Nekobox: 'https://github.com/MatsuriDayo/nekoray',
+};
+
+function splitClientApps(apps: string) {
+  return apps
+    .split(/(NapsternetV|HTTP Custom|SSH Custom|Tun2Socks5|Happ|v2rayN|Hiddify|NetMod|Nekoray|Nekobox)/g)
+    .filter(Boolean);
+}
 ---
 
 <DocsShell lang={lang} activeSection="clients" pageTitle={t.docs.sidebarClients} description={t.meta.docsDesc}>
@@ -30,7 +49,23 @@ const docsBase = `/${lang}/docs`;
             {t.docs.clients.map((c) => (
               <tr>
                 <td class="p-4 font-semibold text-[var(--accent-signal)] whitespace-nowrap">{c.os}</td>
-                <td class="p-4 font-mono text-[var(--ink-primary)]">{c.apps}</td>
+                <td class="p-4 font-mono text-[var(--ink-primary)]">
+                  {splitClientApps(c.apps).map((part) =>
+                    CLIENT_URLS[part] ? (
+                      <a
+                        href={CLIENT_URLS[part]}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-0.5 underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent-cobalt)] hover:decoration-[var(--accent-cobalt)] transition-colors duration-150"
+                      >
+                        <span>{part}</span>
+                        <span aria-hidden="true" class="text-[11px] text-[var(--ink-muted)]">↗</span>
+                      </a>
+                    ) : (
+                      <span>{part}</span>
+                    )
+                  )}
+                </td>
                 <td class="p-4 text-[var(--ink-muted)]">{c.support}</td>
               </tr>
             ))}
@@ -70,7 +105,7 @@ const docsBase = `/${lang}/docs`;
         {t.docs.videoSlots.map((slot) => (
           <div class="paper-card rounded-xl p-5 flex flex-col justify-between min-h-[140px]">
             <div class="w-9 h-9 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-rule)] flex items-center justify-center text-[var(--accent-signal)]">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <svg width="16" height="16" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M8 5v14l11-7z" />
               </svg>
             </div>

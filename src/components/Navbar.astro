@@ -23,7 +23,7 @@ const isDocs = currentPath === 'docs' || currentPath.startsWith('docs/');
       href={lang === 'en' ? '/' : `${base}/`}
       class="flex items-center gap-2.5 text-[18px] font-bold tracking-tight text-[var(--ink-primary)] whitespace-nowrap"
     >
-      <svg class="w-6 h-6 shrink-0 rounded-[7px] border border-[var(--border-rule)]" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <svg width="24" height="24" class="w-6 h-6 shrink-0 rounded-[7px] border border-[var(--border-rule)]" viewBox="0 0 32 32" fill="none" aria-hidden="true">
         <rect width="32" height="32" rx="7" fill="#111315" />
         <path d="M8 9.5L13.5 16L8 22.5" stroke="#F6F4EF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
         <path d="M18.5 9.5L24 16L18.5 22.5" stroke="#D94E28" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -56,10 +56,10 @@ const isDocs = currentPath === 'docs' || currentPath.startsWith('docs/');
         aria-label="Toggle dark mode"
         class="theme-toggle-btn p-2 rounded-lg border border-[var(--border-rule)] bg-[var(--bg-card)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)] cursor-pointer transition-[border-color,color] duration-150"
       >
-        <svg class="w-4 h-4 theme-icon-moon block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg width="16" height="16" class="w-4 h-4 theme-icon-moon block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
         </svg>
-        <svg class="w-4 h-4 theme-icon-sun hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg width="16" height="16" class="w-4 h-4 theme-icon-sun hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="12" r="4" />
           <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
         </svg>
@@ -73,7 +73,7 @@ const isDocs = currentPath === 'docs' || currentPath.startsWith('docs/');
           class="lang-dd-btn inline-flex items-center gap-1.5 bg-[var(--bg-card)] text-[var(--ink-primary)] text-[13px] px-3 py-1.5 rounded-lg border border-[var(--border-rule)] hover:border-[var(--border-strong)] cursor-pointer transition-[border-color] duration-150 whitespace-nowrap"
         >
           <span>{LOCALE_NAMES[lang]}</span>
-          <svg class="w-3.5 h-3.5 text-[var(--ink-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg width="14" height="14" class="w-3.5 h-3.5 text-[var(--ink-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
           </svg>
         </button>
@@ -109,10 +109,10 @@ const isDocs = currentPath === 'docs' || currentPath.startsWith('docs/');
         aria-label="Toggle dark mode"
         class="theme-toggle-btn p-2 rounded-lg border border-[var(--border-rule)] bg-[var(--bg-card)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer"
       >
-        <svg class="w-4 h-4 theme-icon-moon block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg width="16" height="16" class="w-4 h-4 theme-icon-moon block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
         </svg>
-        <svg class="w-4 h-4 theme-icon-sun hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg width="16" height="16" class="w-4 h-4 theme-icon-sun hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="12" r="4" />
           <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
         </svg>
@@ -132,7 +132,7 @@ const isDocs = currentPath === 'docs' || currentPath.startsWith('docs/');
         aria-controls="mobile-menu"
         class="p-2 rounded-lg border border-[var(--border-rule)] bg-[var(--bg-card)] text-[var(--ink-primary)] cursor-pointer"
       >
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg width="20" height="20" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
         </svg>
       </button>
@@ -163,7 +163,7 @@ const isDocs = currentPath === 'docs' || currentPath.startsWith('docs/');
           class="lang-dd-btn inline-flex items-center gap-1.5 bg-[var(--bg-card)] text-[var(--ink-primary)] text-[13px] px-3 py-1.5 rounded-lg border border-[var(--border-rule)] cursor-pointer whitespace-nowrap"
         >
           <span>{LOCALE_NAMES[lang]}</span>
-          <svg class="w-3.5 h-3.5 text-[var(--ink-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg width="14" height="14" class="w-3.5 h-3.5 text-[var(--ink-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
           </svg>
         </button>
