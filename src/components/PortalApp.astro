@@ -81,7 +81,7 @@ const t = translations[lang];
           <input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required class="w-full rounded-lg bg-[var(--bg-paper)] border border-[var(--border-rule)] px-3.5 py-2.5 font-mono text-[16px] tracking-widest text-[var(--accent-cobalt)] focus:border-[var(--border-strong)]" placeholder="123456" />
         </div>
         <div>
-          <label for="otp-password" class="block text-[14px] font-medium text-[var(--ink-primary)] mb-1.5">{t.portal.passwordLabel}</label>
+          <label id="otp-password-label" for="otp-password" class="block text-[14px] font-medium text-[var(--ink-primary)] mb-1.5">{t.portal.passwordLabel}</label>
           <div class="relative">
             <input id="otp-password" type="password" minlength="8" required autocomplete="new-password" class="w-full rounded-lg bg-[var(--bg-paper)] border border-[var(--border-rule)] pl-3.5 pr-11 py-2.5 text-[15px] text-[var(--ink-primary)] focus:border-[var(--border-strong)]" />
             <button type="button" data-pw-target="otp-password" aria-label="Show password" aria-pressed="false" class="pw-toggle-btn absolute inset-y-0 right-0 px-3 flex items-center text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer">
@@ -95,7 +95,7 @@ const t = translations[lang];
             </button>
           </div>
         </div>
-        <button type="submit" class="btn-signal px-5 py-2.5 rounded-lg text-[14px] cursor-pointer">
+        <button id="btn-otp-submit" type="submit" class="btn-signal px-5 py-2.5 rounded-lg text-[14px] cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed">
           {t.portal.verifyBtn}
         </button>
       </div>
@@ -315,6 +315,15 @@ const t = translations[lang];
     el?.classList.add('hidden');
   }
 
+  function esc(val: unknown): string {
+    return String(val ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   const portalCopyStatus = document.getElementById('portal-copy-status');
 
   async function copyText(val: string): Promise<boolean> {
@@ -367,6 +376,8 @@ const t = translations[lang];
       const step2 = document.getElementById('otp-step-2');
       const nickGroup = document.getElementById('nickname-group');
       const nickInput = document.getElementById('otp-nickname') as HTMLInputElement | null;
+      const otpPwLabel = document.getElementById('otp-password-label');
+      const otpSubmitBtn = document.getElementById('btn-otp-submit');
 
       if (currentAuthMode === 'login') {
         loginForm?.classList.remove('hidden');
@@ -378,6 +389,16 @@ const t = translations[lang];
         const isSignup = currentAuthMode === 'signup';
         nickGroup?.classList.toggle('hidden', !isSignup);
         if (nickInput) nickInput.required = isSignup;
+        if (otpPwLabel) {
+          otpPwLabel.textContent = isSignup
+            ? (i18n.passwordLabel || 'Password (minimum 8 characters)')
+            : (i18n.newPasswordLabel || 'New password (minimum 8 characters)');
+        }
+        if (otpSubmitBtn) {
+          otpSubmitBtn.textContent = isSignup
+            ? (i18n.verifyBtn || 'Verify code & create account')
+            : (i18n.resetBtn || 'Reset password & sign in');
+        }
       }
     });
   });
@@ -474,6 +495,8 @@ const t = translations[lang];
   document.getElementById('form-otp')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     hideAlert(authAlert);
+    const submitBtn = document.getElementById('btn-otp-submit') as HTMLButtonElement | null;
+    if (submitBtn?.disabled) return;
     const email = (document.getElementById('otp-email') as HTMLInputElement).value.trim();
     const nickname = (document.getElementById('otp-nickname') as HTMLInputElement)?.value.trim() || '';
     const otp = (document.getElementById('otp-code') as HTMLInputElement).value.replace(/\D/g, '');
@@ -483,29 +506,41 @@ const t = translations[lang];
       return showAlert(authAlert, 'Please enter the 6-digit verification code from your email.', true);
     }
 
-    const { ok, data } = await apiFetch('/auth/verify-otp', {
-      method: 'POST',
-      body: JSON.stringify({ email, nickname, otp, password, lang }),
-    });
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const { ok, data } = await apiFetch('/auth/verify-otp', {
+        method: 'POST',
+        body: JSON.stringify({ email, nickname, otp, password, lang }),
+      });
 
-    if (!ok) return showAlert(authAlert, data.message || 'Verification failed.', true);
-    resetOtpCooldown();
-    await loadSessionAndIps();
+      if (!ok) return showAlert(authAlert, data.message || 'Verification failed.', true);
+      resetOtpCooldown();
+      await loadSessionAndIps();
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 
   document.getElementById('form-login')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     hideAlert(authAlert);
+    const submitBtn = (e.currentTarget as HTMLFormElement)?.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+    if (submitBtn?.disabled) return;
     const email = (document.getElementById('login-email') as HTMLInputElement).value.trim();
     const password = (document.getElementById('login-password') as HTMLInputElement).value;
 
-    const { ok, data } = await apiFetch('/auth/login', {
-      method: 'POST',
-      body: JSON.stringify({ email, password }),
-    });
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const { ok, data } = await apiFetch('/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ email, password }),
+      });
 
-    if (!ok) return showAlert(authAlert, data.message || 'Invalid login.', true);
-    await loadSessionAndIps();
+      if (!ok) return showAlert(authAlert, data.message || 'Invalid login.', true);
+      await loadSessionAndIps();
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 
   const headerSub = document.getElementById('portal-header-sub');
@@ -582,28 +617,28 @@ const t = translations[lang];
       <div class="rounded-lg bg-[var(--bg-paper)] border border-[var(--border-rule)] p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-3">
-            <span class="font-mono text-[15px] font-semibold text-[var(--ink-primary)]">${lic.ip_address}</span>
-            ${lic.name ? `<span class="text-[13px] text-[var(--ink-muted)]">(${lic.name})</span>` : ''}
+            <span class="font-mono text-[15px] font-semibold text-[var(--ink-primary)]">${esc(lic.ip_address)}</span>
+            ${lic.name ? `<span class="text-[13px] text-[var(--ink-muted)]">(${esc(lic.name)})</span>` : ''}
           </div>
-          <span class="font-mono text-[13px] font-medium ${lic.status === 'active' ? 'text-[var(--accent-ok)]' : 'text-[var(--badge-err-text)]'}">${lic.status}</span>
+          <span class="font-mono text-[13px] font-medium ${lic.status === 'active' ? 'text-[var(--accent-ok)]' : 'text-[var(--badge-err-text)]'}">${esc(lic.status)}</span>
         </div>
         <div class="space-y-1.5 text-[13px]">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-[var(--ink-muted)]">${i18n.hostLabel || 'Host'}:</span>
+            <span class="text-[var(--ink-muted)]">${esc(i18n.hostLabel || 'Host')}:</span>
             ${lic.domain
-              ? `<button type="button" data-copy="${lic.domain}" title="Click to copy" class="copy-dns-btn inline-flex items-center gap-1.5 font-mono text-[var(--accent-cobalt)] font-medium hover:underline cursor-pointer break-all text-left"><span>${lic.domain}</span><span class="copy-feedback hidden text-[11px] font-sans text-[var(--accent-ok)] no-underline">Copied</span></button>`
+              ? `<button type="button" data-copy="${esc(lic.domain)}" title="Click to copy" class="copy-dns-btn inline-flex items-center gap-1.5 font-mono text-[var(--accent-cobalt)] font-medium hover:underline cursor-pointer break-all text-left"><span>${esc(lic.domain)}</span><span class="copy-feedback hidden text-[11px] font-sans text-[var(--accent-ok)] no-underline">Copied</span></button>`
               : `<span class="font-mono text-[var(--ink-muted)]">N/A</span>`}
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-[var(--ink-muted)]">${i18n.nsLabel || 'NS'}:</span>
+            <span class="text-[var(--ink-muted)]">${esc(i18n.nsLabel || 'NS')}:</span>
             ${lic.ns_domain
-              ? `<button type="button" data-copy="${lic.ns_domain}" title="Click to copy" class="copy-dns-btn inline-flex items-center gap-1.5 font-mono text-[var(--accent-cobalt)] font-medium hover:underline cursor-pointer break-all text-left"><span>${lic.ns_domain}</span><span class="copy-feedback hidden text-[11px] font-sans text-[var(--accent-ok)] no-underline">Copied</span></button>`
+              ? `<button type="button" data-copy="${esc(lic.ns_domain)}" title="Click to copy" class="copy-dns-btn inline-flex items-center gap-1.5 font-mono text-[var(--accent-cobalt)] font-medium hover:underline cursor-pointer break-all text-left"><span>${esc(lic.ns_domain)}</span><span class="copy-feedback hidden text-[11px] font-sans text-[var(--accent-ok)] no-underline">Copied</span></button>`
               : `<span class="font-mono text-[var(--ink-muted)]">N/A</span>`}
           </div>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-[var(--border-rule)] text-[13px]">
-          <span class="text-[var(--ink-muted)] tabular-nums">${i18n.expiresLabel || 'Expires'}: ${String(lic.expires_at).split('T')[0]}</span>
-          <button type="button" data-swap-ip="${lic.ip_address}" class="swap-ip-btn px-3 py-1 rounded-md border border-[var(--border-rule)] bg-[var(--bg-card)] text-[var(--accent-cobalt)] text-[12.5px] font-medium hover:border-[var(--border-strong)] cursor-pointer">${i18n.swapBtn || 'Swap IP'}</button>
+          <span class="text-[var(--ink-muted)] tabular-nums">${esc(i18n.expiresLabel || 'Expires')}: ${esc(String(lic.expires_at).split('T')[0])}</span>
+          <button type="button" data-swap-ip="${esc(lic.ip_address)}" class="swap-ip-btn px-3 py-1 rounded-md border border-[var(--border-rule)] bg-[var(--bg-card)] text-[var(--accent-cobalt)] text-[12.5px] font-medium hover:border-[var(--border-strong)] cursor-pointer">${esc(i18n.swapBtn || 'Swap IP')}</button>
         </div>
       </div>`
       )
@@ -641,15 +676,22 @@ const t = translations[lang];
         `;
         form.addEventListener('submit', async (ev) => {
           ev.preventDefault();
+          const confirmBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+          if (confirmBtn?.disabled) return;
           const newIp = (form.querySelector('input') as HTMLInputElement).value.trim();
           if (!newIp) return;
-          const res = await apiFetch('/portal/ips/swap', {
-            method: 'POST',
-            body: JSON.stringify({ old_ip: oldIp, new_ip: newIp }),
-          });
-          if (!res.ok) return showAlert(dashAlert, res.data.message || 'Swap failed.', true);
-          showAlert(dashAlert, `Swapped ${oldIp} to ${newIp} and updated DNS records.`);
-          await loadSessionAndIps();
+          if (confirmBtn) confirmBtn.disabled = true;
+          try {
+            const res = await apiFetch('/portal/ips/swap', {
+              method: 'POST',
+              body: JSON.stringify({ old_ip: oldIp, new_ip: newIp }),
+            });
+            if (!res.ok) return showAlert(dashAlert, res.data.message || 'Swap failed.', true);
+            showAlert(dashAlert, `Swapped ${oldIp} to ${newIp} and updated DNS records.`);
+            await loadSessionAndIps();
+          } finally {
+            if (confirmBtn) confirmBtn.disabled = false;
+          }
         });
         card.appendChild(form);
       });
@@ -659,19 +701,26 @@ const t = translations[lang];
   document.getElementById('form-add-ip')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     hideAlert(dashAlert);
+    const submitBtn = (e.currentTarget as HTMLFormElement)?.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+    if (submitBtn?.disabled) return;
     const ip = (document.getElementById('add-ip-input') as HTMLInputElement).value.trim();
     const name = (document.getElementById('add-name-input') as HTMLInputElement).value.trim();
 
-    const { ok, data } = await apiFetch('/portal/ips', {
-      method: 'POST',
-      body: JSON.stringify({ ip, name }),
-    });
-    if (!ok) return showAlert(dashAlert, data.message || 'Could not whitelist IP.', true);
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const { ok, data } = await apiFetch('/portal/ips', {
+        method: 'POST',
+        body: JSON.stringify({ ip, name }),
+      });
+      if (!ok) return showAlert(dashAlert, data.message || 'Could not whitelist IP.', true);
 
-    (document.getElementById('add-ip-input') as HTMLInputElement).value = '';
-    (document.getElementById('add-name-input') as HTMLInputElement).value = '';
-    showAlert(dashAlert, `Activated ${ip} with Host ${data.license?.domain || ''}`);
-    await loadSessionAndIps();
+      (document.getElementById('add-ip-input') as HTMLInputElement).value = '';
+      (document.getElementById('add-name-input') as HTMLInputElement).value = '';
+      showAlert(dashAlert, `Activated ${ip} with Host ${data.license?.domain || ''}`);
+      await loadSessionAndIps();
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 
   document.querySelectorAll('.copy-btn').forEach((btn) => {
@@ -697,21 +746,21 @@ const t = translations[lang];
     const { ok, data } = await apiFetch(`/portal/lookup?ip=${encodeURIComponent(ip)}`);
     box.classList.remove('hidden');
     if (!ok) {
-      box.innerHTML = `<span class="text-[var(--badge-err-text)]">${data.message || 'Invalid IP.'}</span>`;
+      box.innerHTML = `<span class="text-[var(--badge-err-text)]">${esc(data.message || 'Invalid IP.')}</span>`;
       return;
     }
     if (!data.found) {
-      box.innerHTML = `<span class="text-[var(--ink-muted)]">No license found for <code class="text-[var(--ink-primary)] font-medium">${ip}</code>.</span>`;
+      box.innerHTML = `<span class="text-[var(--ink-muted)]">No license found for <code class="text-[var(--ink-primary)] font-medium">${esc(ip)}</code>.</span>`;
       return;
     }
     const l = data.license;
     box.innerHTML = `
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <div>IP: <code class="text-[var(--ink-primary)] font-medium">${l.ip_address}</code></div>
-        <div>Status: <span class="${l.status === 'active' ? 'text-[var(--accent-ok)]' : 'text-[var(--badge-err-text)]'} font-semibold">${l.status}</span></div>
-        <div>Host: <code class="text-[var(--accent-cobalt)]">${l.domain || 'N/A'}</code></div>
-        <div>SlowDNS NS: <code class="text-[var(--accent-cobalt)]">${l.ns_domain || 'N/A'}</code></div>
-        <div>Expires: <span class="tabular-nums">${String(l.expires_at).split('T')[0]}</span></div>
+        <div>IP: <code class="text-[var(--ink-primary)] font-medium">${esc(l.ip_address)}</code></div>
+        <div>Status: <span class="${l.status === 'active' ? 'text-[var(--accent-ok)]' : 'text-[var(--badge-err-text)]'} font-semibold">${esc(l.status)}</span></div>
+        <div>Host: <code class="text-[var(--accent-cobalt)]">${esc(l.domain || 'N/A')}</code></div>
+        <div>SlowDNS NS: <code class="text-[var(--accent-cobalt)]">${esc(l.ns_domain || 'N/A')}</code></div>
+        <div>Expires: <span class="tabular-nums">${esc(String(l.expires_at).split('T')[0])}</span></div>
       </div>
     `;
   });
